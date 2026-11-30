@@ -724,7 +724,7 @@ function handleWhatsAppFormSubmit(e?: Event, mode: 'whatsapp' | 'email' = 'whats
   lastFormSubmitTime = now;
 
   const message =
-    `Hello Al Bakhsh,\n\n` +
+    `Hello Albakhsh,\n\n` +
     `I visited your portfolio and would like to explore working with you.\n\n` +
     `Name: ${name}\n` +
     `Email: ${email}\n\n` +
