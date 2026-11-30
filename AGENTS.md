@@ -11,3 +11,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Site UI & Design Changes Workflow
 - Always generate/show visual mockup previews and obtain the user's explicit approval **before** editing any files on the website (`index.html`, `src/`, `public/`, styles, or layout).
 - Do not modify site code for visual/UI/layout changes until the user confirms the visual preview.
+
+## GitHub Repository Import / Export Hygiene
+- Whenever importing, exporting, or pushing a project to a new GitHub repository, always remove generic deployment guide sections (such as `Free One-Click Deployment`, `Deploy on Vercel`, and `Deploy on Netlify`) from `README.md` so they are never published to the repo.

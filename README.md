@@ -78,23 +78,3 @@ Each certificate entry contains:
    npm run build
    ```
    Outputs optimized, minified production assets to the `dist/` directory.
-
----
-
-## 🌐 Free One-Click Deployment
-
-### Deploy on Vercel
-1. Push your repository to GitHub.
-2. Go to [Vercel Dashboard](https://vercel.com/new).
-3. Import your repository.
-4. Framework Preset: **Vite**
-5. Build Command: `npm run build`
-6. Output Directory: `dist`
-7. Click **Deploy**.
-
-### Deploy on Netlify
-1. Go to [Netlify Dashboard](https://app.netlify.com/).
-2. Select **Add new site** > **Import an existing project** (from GitHub).
-3. Build Command: `npm run build`
-4. Publish directory: `dist`
-5. Click **Deploy site**.
