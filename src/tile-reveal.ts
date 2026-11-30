@@ -1,6 +1,6 @@
 // -------------------------------------------------------------
-// TILE REVEAL SCROLL CONTROLLER FOR SKILLS & SYSTEMS MATRIX (OPTIMIZED)
-// 10 Core Skill Cards flying in on scroll with Idle Loop Gating
+// TILE REVEAL SCROLL CONTROLLER FOR SKILLS MATRIX (OPTIMIZED)
+// Reversible 60FPS scroll-driven flight/jump reveal on scroll UP & DOWN
 // -------------------------------------------------------------
 
 export class SkillTileRevealEngine {
@@ -17,33 +17,40 @@ export class SkillTileRevealEngine {
 
   constructor(container: HTMLElement) {
     this.container = container;
-    this.cards = Array.from(this.container.querySelectorAll('.skill-card-tile'));
+    this.cards = Array.from(
+      this.container.querySelectorAll('.skill-card-tile, .skill-cat-card')
+    );
     this.bars = Array.from(this.container.querySelectorAll('.skill-card-bar-fill'));
 
     this.tick = this.tick.bind(this);
+    this.applyProgress(0);
     this.setupEvents();
   }
 
   setupEvents() {
     const onScroll = () => {
       this.scrollScheduled = false;
-      if (!this.isVisible) return;
-
       const rect = this.container.getBoundingClientRect();
       const vh = window.innerHeight;
 
       // 1. Entrance from bottom (scrolling down into #skills)
-      const enterStart = vh * 0.95;
-      const enterEnd = vh * 0.25;
-      const enterProgress = Math.max(0, Math.min(1, (enterStart - rect.top) / (enterStart - enterEnd)));
+      const enterStart = vh * 0.98;
+      const enterEnd = vh * 0.52;
+      const enterProgress = Math.max(
+        0,
+        Math.min(1, (enterStart - rect.top) / Math.max(1, enterStart - enterEnd))
+      );
 
-      // 2. Exit through top (scrolling down past #skills into #capstone)
-      const exitStart = vh * 0.70;
+      // 2. Exit through top (scrolling down past #skills or back up from below)
+      const exitStart = vh * 0.32;
       const exitEnd = -60;
-      const exitProgress = Math.max(0, Math.min(1, (exitStart - rect.bottom) / (exitStart - exitEnd)));
+      const exitProgress = Math.max(
+        0,
+        Math.min(1, (exitStart - rect.bottom) / Math.max(1, exitStart - exitEnd))
+      );
 
       const netProgress = enterProgress * (1 - exitProgress);
-      if (Math.abs(netProgress - this.targetProgress) > 0.005) {
+      if (Math.abs(netProgress - this.targetProgress) > 0.002) {
         this.targetProgress = netProgress;
         this.requestTick();
       }
@@ -56,21 +63,46 @@ export class SkillTileRevealEngine {
       }
     };
 
-    // Viewport gating
-    const observer = new IntersectionObserver((entries) => {
-      this.isVisible = entries[0].isIntersecting;
-      if (this.isVisible) {
-        onScroll();
-      } else {
-        this.isTicking = false;
-        cancelAnimationFrame(this.animId);
-      }
-    }, { rootMargin: '100px 0px 100px 0px' });
+    // Viewport gating (re-activates cleanly on both scroll down and scroll up)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        this.isVisible = entries[0].isIntersecting;
+        if (this.isVisible) {
+          onScroll();
+          this.requestTick();
+        } else {
+          const rect = this.container.getBoundingClientRect();
+          const vh = window.innerHeight;
+          // Reset progress to 0 whenever completely out of view so re-entry always jumps in
+          if (rect.top >= vh || rect.bottom <= 0) {
+            this.targetProgress = 0;
+            this.progress = 0;
+            this.applyProgress(0);
+          }
+          this.isTicking = false;
+          cancelAnimationFrame(this.animId);
+        }
+      },
+      { rootMargin: '120px 0px 120px 0px' }
+    );
 
     observer.observe(this.container);
 
     window.addEventListener('scroll', scheduleScroll, { passive: true });
     window.addEventListener('resize', scheduleScroll, { passive: true });
+
+    // Also subscribe to Lenis scroll events if mounted
+    const attachLenis = () => {
+      const lenis = (window as any).__lenis;
+      if (lenis && typeof lenis.on === 'function') {
+        lenis.on('scroll', scheduleScroll);
+        return true;
+      }
+      return false;
+    };
+    if (!attachLenis()) {
+      window.setTimeout(attachLenis, 150);
+    }
   }
 
   requestTick() {
@@ -82,8 +114,18 @@ export class SkillTileRevealEngine {
   }
 
   applyProgress(p: number) {
-    const isMobile = window.innerWidth < 768;
-    const cols = isMobile ? 1 : (window.innerWidth < 1200 ? 2 : 4);
+    const w = window.innerWidth;
+    const isMobile = w < 700;
+    const is3Grid = this.container.classList.contains('skills-3grid');
+    const cols = isMobile
+      ? 1
+      : is3Grid
+        ? w < 1080
+          ? 2
+          : 3
+        : w < 1200
+          ? 2
+          : 4;
 
     for (let i = 0; i < this.cards.length; i++) {
       const card = this.cards[i];
@@ -94,22 +136,23 @@ export class SkillTileRevealEngine {
       const row = Math.floor(i / cols);
 
       const enterFromTop = col % 2 === 1;
-      const flightDistance = isMobile ? 160 : (enterFromTop ? -320 : 320);
-      const flightRotation = isMobile ? 0 : (enterFromTop ? 3.0 : -3.0);
+      const flightDistance = isMobile ? 140 : enterFromTop ? -260 : 260;
+      const flightRotation = isMobile ? 0 : enterFromTop ? 3.2 : -3.2;
 
-      const delay = (col * 0.07) + (row * 0.05);
-      const cardProgress = Math.max(0, Math.min(1, (p - delay) / (1 - delay)));
+      const delay = col * 0.08 + row * 0.05;
+      const cardProgress = Math.max(0, Math.min(1, (p - delay) / Math.max(0.01, 1 - delay)));
       const ease = 1 - Math.pow(1 - cardProgress, 3);
 
       const currentY = (1 - ease) * flightDistance;
       const currentRot = (1 - ease) * flightRotation;
-      const opacity = Math.min(1, ease * 1.6);
+      const currentScale = 0.92 + ease * 0.08;
+      const opacity = Math.min(1, ease * 1.55);
 
-      card.style.transform = `translate3d(0, ${currentY.toFixed(2)}px, 0) rotate(${currentRot.toFixed(2)}deg)`;
+      card.style.transform = `translate3d(0, ${currentY.toFixed(2)}px, 0) rotate(${currentRot.toFixed(2)}deg) scale(${currentScale.toFixed(4)})`;
       card.style.opacity = opacity.toFixed(3);
 
       if (bar) {
-        const barProgress = Math.max(0, (cardProgress - 0.40) / 0.60);
+        const barProgress = Math.max(0, (cardProgress - 0.4) / 0.6);
         const currentBarWidth = (barProgress * targetPct).toFixed(1);
         bar.style.width = `${currentBarWidth}%`;
       }
@@ -123,14 +166,14 @@ export class SkillTileRevealEngine {
     }
 
     const diff = this.targetProgress - this.progress;
-    if (Math.abs(diff) < 0.001) {
+    if (Math.abs(diff) < 0.0015) {
       this.progress = this.targetProgress;
       this.applyProgress(this.progress);
       this.isTicking = false;
-      return; // Sleep loop when settled!
+      return;
     }
 
-    this.progress += diff * 0.12;
+    this.progress += diff * 0.14;
     this.applyProgress(this.progress);
 
     this.animId = requestAnimationFrame(this.tick);
@@ -140,13 +183,13 @@ export class SkillTileRevealEngine {
 // -------------------------------------------------------------
 // Auto-Init on DOM Ready
 // -------------------------------------------------------------
-let skillTileRevealInstance: SkillTileRevealEngine | null = null;
-
 function initSkillTileReveal() {
-  const container = document.getElementById('skills-tile-grid');
+  const container =
+    document.getElementById('skills-3grid') ||
+    document.getElementById('skills-tile-grid');
   if (!container) return;
 
-  skillTileRevealInstance = new SkillTileRevealEngine(container);
+  (window as any).__skillTileReveal = new SkillTileRevealEngine(container);
 }
 
 if (document.readyState === 'loading') {

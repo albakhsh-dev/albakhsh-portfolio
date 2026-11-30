@@ -172,38 +172,37 @@ export class ThermaMotionEngine {
         50% { opacity: 0.4; transform: scale(0.85); }
       }
 
-      /* Pure GPU-Accelerated Scroll Reveal (NO expensive blur filter) */
-      .therma-reveal {
-        opacity: 0;
-        transform: translate3d(0, 22px, 0);
-        transition: opacity 0.65s var(--ease-expo), transform 0.65s var(--ease-expo);
-        will-change: opacity, transform;
-      }
-      .therma-reveal.in-view {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-
-      /* Stagger delays */
-      .therma-delay-1 { transition-delay: 0.05s; }
-      .therma-delay-2 { transition-delay: 0.10s; }
-      .therma-delay-3 { transition-delay: 0.15s; }
-      .therma-delay-4 { transition-delay: 0.20s; }
-
-      /* 3D Card Hover Physics */
-      .metric-card, .timeline-item, .skill-cat-card, .thought-card {
-        transition: transform 0.18s var(--ease-magic), border-color 0.25s ease, box-shadow 0.25s ease;
+      /* 3D Card Hover Physics (placed before .therma-reveal so scroll reveal transform takes precedence) */
+      .metric-card, .thought-card {
+        transition: transform 0.22s var(--ease-magic), border-color 0.25s ease, box-shadow 0.25s ease;
         transform: translateZ(0);
       }
       .metric-card:active, .timeline-item:active, .skill-cat-card:active, .thought-card:active {
         transform: scale(0.985) !important;
       }
 
+      /* Pure GPU-Accelerated Scroll Reveal (Reversible jump-in on Scroll UP & DOWN) */
+      .therma-reveal {
+        opacity: 0;
+        transform: perspective(900px) rotateX(10deg) translate3d(0, 48px, 0) scale(0.95);
+        transition: opacity 0.62s var(--ease-expo), transform 0.72s cubic-bezier(0.22, 1.28, 0.36, 1);
+        will-change: opacity, transform;
+      }
+      .therma-reveal.in-view {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+      }
+
+      /* Stagger delays */
+      .therma-delay-1 { transition-delay: 0.04s; }
+      .therma-delay-2 { transition-delay: 0.10s; }
+      .therma-delay-3 { transition-delay: 0.16s; }
+      .therma-delay-4 { transition-delay: 0.22s; }
+
       @media (max-width: 768px) {
         .therma-chapter-hud {
-          top: auto;
           bottom: 16px;
-          right: 16px;
+          left: 16px;
           font-size: 10px;
           padding: 5px 12px;
         }
@@ -373,8 +372,7 @@ export class ThermaMotionEngine {
       .bio-lead,
       .bio-sub,
       .metric-card,
-      .skill-cat-card,
-      .timeline-item,
+      .carousel-section,
       .thought-card,
       .contact-wrap
     `);
@@ -393,11 +391,14 @@ export class ThermaMotionEngine {
           if (el.classList.contains('metric-card')) {
             this.animateMetricNumber(el, true);
           }
+        } else {
+          // Reversible reveal so scrolling UP or DOWN re-animates every section
+          el.classList.remove('in-view');
         }
       });
     }, {
-      threshold: 0.08,
-      rootMargin: '40px 0px -20px 0px',
+      threshold: 0.06,
+      rootMargin: '20px 0px -10px 0px',
     });
 
     targets.forEach((el) => observer.observe(el));
@@ -441,27 +442,30 @@ export class ThermaMotionEngine {
   }
 
   private setupCapstoneOpenAnimation() {
-    const flow = document.querySelector<HTMLElement>('.capstone-flow');
-    if (!flow) return;
+    const flows = document.querySelectorAll<HTMLElement>('.capstone-flow, .timeline-list');
+    if (flows.length === 0) return;
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        const el = entry.target as HTMLElement;
         if (entry.isIntersecting) {
-          flow.classList.add('is-opened');
+          el.classList.add('is-opened');
+        } else {
+          el.classList.remove('is-opened');
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px',
+      threshold: 0.08,
+      rootMargin: '0px 0px -20px 0px',
     });
 
-    observer.observe(flow);
+    flows.forEach((flow) => observer.observe(flow));
   }
 
   private setup3DCardTilt() {
     if (!window.matchMedia('(pointer: fine)').matches) return;
 
-    const cards = document.querySelectorAll<HTMLElement>('.metric-card, .stage-card, .timeline-item, .skill-cat-card, .thought-card');
+    const cards = document.querySelectorAll<HTMLElement>('.metric-card, .stage-card, .timeline-item, .thought-card');
 
     cards.forEach((card) => {
       let rect: DOMRect | null = null;
@@ -472,6 +476,7 @@ export class ThermaMotionEngine {
 
       card.addEventListener('mousemove', (e) => {
         if (card.classList.contains('stage-card') && !card.closest('.capstone-flow.is-opened')) return;
+        if (card.classList.contains('timeline-item') && !card.closest('.timeline-list.is-opened')) return;
 
         if (!rect) rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;

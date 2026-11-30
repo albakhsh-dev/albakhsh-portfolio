@@ -1157,10 +1157,13 @@
       color:var(--mid);
     }
 
-    /* Timeline */
+    /* Timeline — 3D Quantum Aperture Open Animation */
     .timeline-list{
       border-top:1px solid var(--line);
+      padding-top:20px;
       margin-bottom:120px;
+      perspective:1200px;
+      position:relative;
     }
     .timeline-item{
       display:grid;
@@ -1170,9 +1173,41 @@
       border:1px solid var(--line);
       border-radius:8px;
       background:#0c0e14;
-      transform:translateZ(0);
       align-items:start;
+      position:relative;
+      overflow:hidden;
+      opacity:0;
+      transform:perspective(1000px) rotateX(18deg) translateY(52px) scale(0.94);
+      will-change:opacity,transform;
+      transition:
+        opacity 0.78s cubic-bezier(0.22, 1.32, 0.36, 1),
+        transform 0.78s cubic-bezier(0.22, 1.32, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
+    .timeline-list.is-opened .timeline-item{
+      opacity:1;
+      transform:perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    }
+    .timeline-list.is-opened .timeline-item:nth-child(1){transition-delay:0.05s}
+    .timeline-list.is-opened .timeline-item:nth-child(2){transition-delay:0.17s}
+    .timeline-list.is-opened .timeline-item:nth-child(3){transition-delay:0.29s}
+    .timeline-list.is-opened .timeline-item:nth-child(4){transition-delay:0.41s}
+    .timeline-item::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:2px;
+      background:linear-gradient(90deg, transparent, var(--ink), var(--accent), transparent);
+      opacity:0;
+      pointer-events:none;
+    }
+    .timeline-list.is-opened .timeline-item:nth-child(1)::before{animation:stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards}
+    .timeline-list.is-opened .timeline-item:nth-child(2)::before{animation:stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards}
+    .timeline-list.is-opened .timeline-item:nth-child(3)::before{animation:stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.40s forwards}
+    .timeline-list.is-opened .timeline-item:nth-child(4)::before{animation:stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards}
     @media(max-width:650px){.timeline-item{grid-template-columns:1fr;gap:12px}}
     .timeline-date{
       font:400 12px 'IBM Plex Mono',monospace;
@@ -1679,7 +1714,7 @@
       background:rgba(244,241,234,.08);
     }
 
-    /* ── CATEGORIZED 3-CARD SKILLS LAYOUT ────────────────────── */
+    /* ── CATEGORIZED 3-CARD SKILLS LAYOUT (SCROLL FLIGHT REVEAL) ── */
     .skills-3grid{
       display:grid;
       grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1695,13 +1730,15 @@
       border:1px solid var(--card-border);
       border-radius:18px;
       padding:28px;
+      position:relative;
+      overflow:hidden;
       backdrop-filter:blur(12px);
       -webkit-backdrop-filter:blur(12px);
       box-shadow:0 20px 50px rgba(0,0,0,0.42);
-      transition:transform .28s cubic-bezier(0.16,1,0.3,1),border-color .28s ease,box-shadow .28s ease;
+      will-change:transform,opacity;
+      transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
     }
     .skill-cat-card:hover{
-      transform:translateY(-6px);
       border-color:var(--accent);
       box-shadow:0 26px 56px rgba(0,0,0,0.52),0 0 28px var(--accent-glow);
     }
@@ -1753,15 +1790,16 @@
       font-size:13px;
       font-weight:500;
       color:var(--ink);
-      transition:transform .2s ease,border-color .2s ease,background .2s ease;
+      transition:transform .25s cubic-bezier(0.34, 1.56, 0.64, 1),border-color .2s ease,background .2s ease,box-shadow .2s ease;
     }
     html[data-theme="light"] .skill-chip{
       background:rgba(15,23,42,0.04);
     }
     .skill-chip:hover{
-      transform:translateY(-2px);
+      transform:translateY(-4px) scale(1.04);
       border-color:var(--accent);
-      background:rgba(0,240,255,0.08);
+      background:rgba(0,240,255,0.10);
+      box-shadow:0 6px 18px var(--accent-glow);
     }
     .skill-chip svg{
       width:15px;
@@ -2270,7 +2308,7 @@
       Core technologies organized across frontend architecture, resilient backend &amp; database systems, and cloud DevOps workflows.
     </p>
 
-    <div class="skills-3grid">
+    <div class="skills-3grid" id="skills-3grid">
       <!-- Card 1: Frontend -->
       <article class="skill-cat-card">
         <div class="skill-cat-header">
@@ -2707,6 +2745,7 @@
 <script type="module" src="/src/portfolio-ui.ts"></script>
 <script type="module" src="/src/concave-carousel.ts"></script>
 <script type="module" src="/src/dolly-gallery.ts"></script>
+<script type="module" src="/src/tile-reveal.ts"></script>
 <script type="module" src="/src/shatter-type.ts"></script>
 <script type="module" src="/src/arc-cursor.ts"></script>
 <script type="module" src="/src/therma-motion.ts"></script>
