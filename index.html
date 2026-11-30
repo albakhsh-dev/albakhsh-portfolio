@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Albakhsh Khan — AI Generalist Portfolio</title>
+  <meta name="description" content="Albakhsh Khan — AI Generalist specializing in AI Agents, n8n Automation, AI Products, and Intelligent Systems. Certified by be10x & AI for Techies.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--bg:#07080c;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);--cyan:#00f0ff;--lime:#ccff00}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+    /* ── Option A: Technical AI Blueprint Grid + Crosshairs + Ambient Glow ── */
+    #blueprint-backdrop{
+      position:fixed;
+      inset:0;
+      width:100vw;
+      height:100vh;
+      z-index:0;
+      pointer-events:none;
+      overflow:hidden;
+      background:var(--bg);
+      transform:translateZ(0);
+    }
+    .bp-glow{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    .bp-glow-1{
+      background:radial-gradient(ellipse 60% 55% at 14% 16%, rgba(168,192,224,0.12) 0%, rgba(56,86,128,0.05) 45%, transparent 76%);
+    }
+    .bp-glow-2{
+      background:radial-gradient(ellipse 52% 52% at 78% 52%, rgba(0,210,255,0.095) 0%, rgba(36,78,122,0.055) 42%, transparent 74%);
+    }
+    .bp-glow-3{
+      background:radial-gradient(ellipse 68% 46% at 45% 94%, rgba(140,175,220,0.065) 0%, transparent 70%);
+    }
+    .bp-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(226,232,245,0.044) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226,232,245,0.044) 1px, transparent 1px);
+      background-size:48px 48px;
+      background-position:0 0;
+      -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 45%, rgba(0,0,0,0.96) 28%, rgba(0,0,0,0.38) 76%, transparent 100%);
+      mask-image:radial-gradient(ellipse 88% 82% at 50% 45%, rgba(0,0,0,0.96) 28%, rgba(0,0,0,0.38) 76%, transparent 100%);
+    }
+    .bp-crosshairs{
+      position:absolute;
+      inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M48.5 44.5v8M44.5 48.5h8' stroke='rgba(226,232,245,0.22)' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+      background-size:96px 96px;
+      background-position:0 0;
+      -webkit-mask-image:radial-gradient(ellipse 82% 76% at 50% 46%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,0.3) 72%, transparent 100%);
+      mask-image:radial-gradient(ellipse 82% 76% at 50% 46%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,0.3) 72%, transparent 100%);
+    }
+    
+    /* Interactive Elements Cursor Pointer Enforcement (Hand cursor on hover) */
+    a, a *, button, button *, [role="button"], [role="button"] *,
+    .dolly-card, .dolly-card *, .stage-card, .stage-card *, [data-cert-index], [data-cert-index] *,
+    .cert-btn, .cert-btn *, .cert-filter, .cert-filter *,
+    .stage-nav-arrow, .stage-nav-arrow *, .carousel-status-pill, .carousel-status-pill *,
+    .carousel-pill-arrow, .carousel-pill-arrow *, .carousel-dot, .carousel-dot *,
+    .whatsapp-action-card, .whatsapp-action-card *, .whatsapp-main-submit-btn, .whatsapp-main-submit-btn *,
+    #floating-whatsapp-btn, #floating-whatsapp-btn *,
+    .lightbox-close-btn, .lightbox-close-btn *, .lightbox-nav-btn, .lightbox-nav-btn *,
+    .modal-close-btn, .modal-close-btn *, .modal-nav-btn, .modal-nav-btn *,
+    #modal-card-hires, #modal-card-hires *,
+    #hero-cta a, #hero-cta a *, #hero-scroll-hint, #hero-scroll-hint *,
+    .clickable, .clickable *, .hover-trigger, .hover-trigger *,
+    [onclick], [onclick] * {
+      cursor: pointer !important;
+    }
+    input, textarea, select, [contenteditable="true"] {
+      cursor: text !important;
+    }
+    
+    /* ── AI HERO ─────────────────────────────────────────────── */
+    #ai-hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background:transparent}
+    #hero-canvas{display:none}
+    #liquid-chrome-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+    #hero-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:26px 32px;z-index:20;pointer-events:none}
+    #hero-nav .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:.09em;color:var(--ink);text-decoration:none;pointer-events:auto}
+    #hero-nav .logo svg{width:22px;height:18px;fill:var(--ink)}
+    #hero-nav .acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
+    #hero-nav .acts a{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid rgba(244,241,234,.55);border-radius:99px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.06em;transition:background .2s,color .2s}
+    #hero-nav .acts a:hover{background:var(--ink);color:var(--bg)}
+    #hero-nav .acts a i{width:6px;height:6px;border-radius:50%;background:currentColor}
+    #hero-nav .acts a b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+    #hero-center{position:relative;z-index:20;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;width:100%;padding:0 24px}
+    #hero-eyebrow{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#00f0ff;margin-bottom:20px;text-shadow:0 0 16px rgba(0,240,255,.5)}
+    
+    /* ── Shatter Type Engine for Hero Name (React Bits Pro) ─── */
+    #shatter-hero-container{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:24px;
+      user-select:none;
+      z-index:25;
+      filter:drop-shadow(0 6px 32px rgba(0,0,0,.95));
+    }
+    .shatter-canvas-wrapper{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      cursor:default;
+    }
+    #shatter-type-canvas{
+      display:block;
+      width:clamp(340px,84vw,1060px);
+      height:clamp(110px,17.5vw,210px);
+      touch-action:none;
+    }
+
+    #hero-role{font:400 clamp(14px,1.4vw,20px) 'Inter Tight',sans-serif;letter-spacing:.01em;color:#f4f1ea;margin-bottom:48px;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+    #hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;z-index:25}
+    #hero-cta a{display:flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:99px;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:all .22s}
+    #hero-cta .cta-primary{background:#00f0ff;color:#050508;font-weight:700;box-shadow:0 4px 20px rgba(0,240,255,.5)}
+    #hero-cta .cta-primary:hover{background:#ccff00;color:#0a0a0b;box-shadow:0 4px 24px rgba(204,255,0,.6)}
+    #hero-cta .cta-ghost{background:#0e121c;color:#f4f1ea;border:1px solid rgba(0,240,255,.45)}
+    #hero-cta .cta-ghost:hover{background:rgba(0,240,255,.15);border-color:#00f0ff;color:#00f0ff}
+
+    /* ── Three-panel showcase below hero name (Separated Floating Glass Cards) ─── */
+    #hero-panels{position:relative;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:1180px;margin:56px auto 0;background:transparent;border:none;border-radius:0;overflow:visible;transform:translateZ(0)}
+    .hero-panel{
+      padding:22px 22px 20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      background:rgba(12,15,24,0.78);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border:1px solid rgba(226,232,245,0.14);
+      border-radius:16px;
+      box-shadow:0 20px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      position:relative;
+      overflow:hidden;
+      transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+    .hero-panel:hover{
+      background:rgba(15,19,30,0.86);
+      border-color:rgba(226,232,245,0.28);
+      box-shadow:0 24px 54px rgba(0,0,0,0.65), 0 0 24px rgba(0,240,255,0.06), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .hp-tag{font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8e97a8}
+    .hp-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.22);font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#8be9ff;white-space:nowrap}
+    .hp-badge i{width:5px;height:5px;border-radius:50%;background:#00f0ff;box-shadow:0 0 8px #00f0ff;display:inline-block}
+    .hp-title{font:600 16px 'Inter Tight',sans-serif;color:#f4f1ea;letter-spacing:-.015em;margin-bottom:2px}
+    .hp-body{flex:1}
+
+    /* ── n8n workflow canvas ─── */
+    #n8n-canvas{width:100%;height:156px;position:relative;overflow:hidden}
+    .n8n-node{
+      position:absolute;
+      border-radius:8px;
+      padding:4px 7px;
+      display:flex;
+      align-items:center;
+      gap:5px;
+      font:500 clamp(8.5px,0.7vw,10px) 'IBM Plex Mono',monospace;
+      letter-spacing:.02em;
+      border:1px solid rgba(226,232,245,0.18);
+      background:rgba(16,21,34,0.92);
+      color:#dbe3f0;
+      white-space:nowrap;
+      transition:border-color .28s ease, box-shadow .28s ease, background .28s ease, color .28s ease;
+      cursor:default;
+    }
+    .n8n-node.active{
+      border-color:rgba(0,240,255,0.75);
+      background:rgba(11,34,48,0.96);
+      color:#ffffff;
+      box-shadow:0 0 18px rgba(0,240,255,0.28), inset 0 0 8px rgba(0,240,255,0.12);
+    }
+    .n8n-node .n8n-icon{width:14px;height:14px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;background:rgba(226,232,245,0.08);color:#00f0ff}
+    .n8n-node.active .n8n-icon{background:rgba(0,240,255,0.2)}
+
+    /* ── AI Agent terminal ─── */
+    .agent-window{
+      width:100%;
+      height:156px;
+      border-radius:10px;
+      border:1px solid rgba(226,232,245,0.14);
+      background:rgba(8,11,18,0.88);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+    .agent-window-bar{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      padding:7px 12px;
+      border-bottom:1px solid rgba(226,232,245,0.09);
+      background:rgba(255,255,255,0.02);
+      font:400 10px 'IBM Plex Mono',monospace;
+      color:#9aa6bc;
+      letter-spacing:.03em;
+    }
+    .agent-window-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,0.8);flex-shrink:0}
+    #agent-terminal{width:100%;flex:1;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5px}
+    .term-line{font:400 10px 'JetBrains Mono',monospace;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
+    .term-tag{font-weight:600;margin-right:4px}
+    .term-line.sys .term-tag{color:#00f0ff}
+    .term-line.think .term-tag{color:#94a3b8}
+    .term-line.act .term-tag{color:#38bdf8}
+    .term-line.res .term-tag{color:#34d399}
+    .term-cursor{display:inline-block;width:6px;height:11px;background:#00f0ff;animation:blink .9s step-end infinite;vertical-align:text-bottom;margin-left:3px;box-shadow:0 0 8px rgba(0,240,255,0.7)}
+
+    /* ── Skills constellation canvas ─── */
+    #skills-canvas{width:100%;height:156px;position:relative;overflow:hidden;display:block}
+
+    /* ── Scroll hint bottom ─── */
+    #hero-scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;cursor:pointer;text-decoration:none}
+    #hero-scroll-hint span{font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--mid)}
+    #hero-scroll-hint svg{animation:scrollBounce 2s ease-in-out infinite}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    @keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+    @keyframes edgeDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+    @media(max-width:980px){
+      #hero-panels{grid-template-columns:1fr;max-width:560px;gap:16px;margin-top:36px}
+    }
+    @media(max-width:760px){
+      #hero-nav{padding:18px}
+      .hero-panel{padding:20px 18px}
+      #hero-name{font-size:clamp(44px,13vw,80px)}
+    }
+
+    /* ======================================================== */
+    /* Integrated Albakhsh Khan Portfolio Styling */
+    /* ======================================================== */
+    #portfolio-dossier{
+      position:relative;
+      z-index:10;
+      background:transparent;
+      border-top:1px solid var(--line);
+      padding:100px 32px 140px;
+      max-width:1440px;
+      margin:0 auto;
+    }
+    @media(max-width:760px){
+      #portfolio-dossier{padding:60px 18px 100px}
+    }
+
+    .section-tag{
+      font:400 11.5px 'IBM Plex Mono',monospace;
+      letter-spacing:.08em;
+      color:var(--mid);
+      text-transform:uppercase;
+      display:inline-block;
+      margin-bottom:14px;
+    }
+    .section-tag span{
+      color:var(--ink);
+    }
+    .section-title{
+      font-size:clamp(32px,4.5vw,72px);
+      font-weight:400;
+      letter-spacing:-.045em;
+      line-height:1.05;
+      margin-bottom:24px;
+    }
+
+    /* Sub-nav quick bar */
+    .dossier-nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:80px;
+      padding-bottom:24px;
+      border-bottom:1px solid var(--line);
+    }
+    .dossier-nav a{
+      font:400 11.5px 'IBM Plex Mono',monospace;
+      letter-spacing:.05em;
+      color:var(--mid);
+      text-decoration:none;
+      padding:6px 14px;
+      border:1px solid var(--line);
+      border-radius:99px;
+      background:#0e0f14;
+      transform:translateZ(0);
+      transition:all .2s;
+    }
+    .dossier-nav a:hover{
+      color:var(--ink);
+      border-color:var(--ink);
+    }
+    .dossier-nav a.active{
+      color:var(--bg);
+      background:var(--ink);
+      border-color:var(--ink);
+      box-shadow:0 0 16px rgba(244,241,234,.35);
+    }
+
+    /* Identity & About */
+    .about-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:48px;
+      margin-bottom:120px;
+      align-items:start;
+    }
+    @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:36px}}
+    
+    .bio-lead{
+      font-size:clamp(18px,1.9vw,28px);
+      line-height:1.4;
+      font-weight:400;
+      letter-spacing:-.02em;
+      color:var(--ink);
+      margin-bottom:28px;
+    }
+    .bio-sub{
+      font-size:15px;
+      line-height:1.6;
+      color:var(--mid);
+      max-width:38em;
+    }
+    .metrics-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .metric-card{
+      border:1px solid rgba(226,232,245,0.14);
+      padding:24px 20px;
+      border-radius:10px;
+      background:rgba(13,16,24,0.74);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      transform:translateZ(0);
+      transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .metric-card:hover{
+      border-color:rgba(226,232,245,0.28);
+      background:rgba(16,20,30,0.84);
+      box-shadow:0 12px 32px rgba(0,0,0,0.45), 0 0 24px rgba(0,210,255,0.06);
+    }
+    .metric-num{
+      font-size:38px;
+      font-weight:400;
+      letter-spacing:-.03em;
+      line-height:1;
+      margin-bottom:8px;
+    }
+    .metric-label{
+      font:400 11px 'IBM Plex Mono',monospace;
+      letter-spacing:.05em;
+      color:var(--mid);
+      text-transform:uppercase;
+    }
+
+    /* ========================================================
+       CONCAVE CAROUSEL: CURVED 3D SHOWROOM & REFLECTIVE FLOOR
+       ======================================================== */
+    .carousel-section{
+      margin-bottom:70px;
+      position:relative;
+      background:radial-gradient(ellipse at 50% 15%, rgba(26,28,36,0.5) 0%, #030304 65%, #000000 100%);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:38px 0 32px;
+      overflow:hidden;
+      box-shadow:0 40px 100px -20px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,255,255,0.08);
+      transition:border-color .28s ease, box-shadow .28s ease;
+      cursor:pointer;
+    }
+    .carousel-section.wheel-active{
+      border-color:rgba(0,240,255,0.55);
+      box-shadow:0 40px 100px -20px rgba(0,0,0,0.95), 0 0 36px rgba(0,240,255,0.16), inset 0 0 28px rgba(0,240,255,0.06);
+    }
+    .cert-wheel-badge{
+      position:absolute;
+      top:16px;
+      left:20px;
+      z-index:30;
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:5px 12px;
+      border-radius:99px;
+      background:rgba(10,15,26,0.9);
+      border:1px solid rgba(0,240,255,0.36);
+      color:#dbeafe;
+      font:500 9.5px 'IBM Plex Mono',monospace;
+      letter-spacing:0.06em;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      opacity:0;
+      transform:translateY(-6px);
+      pointer-events:none;
+      transition:opacity .22s ease, transform .22s ease, border-color .2s ease;
+    }
+    .carousel-section.wheel-active .cert-wheel-badge{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+    .cert-wheel-badge:hover{
+      border-color:rgba(0,240,255,0.8);
+      color:#ffffff;
+    }
+    .cert-wheel-dot{
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:#00f0ff;
+      box-shadow:0 0 8px #00f0ff;
+      flex-shrink:0;
+    }
+    @media (max-width: 1120px){
+      .cert-wheel-badge{
+        position:static;
+        margin:0 auto 10px;
+        display:none;
+      }
+      .carousel-section.wheel-active .cert-wheel-badge{
+        display:inline-flex;
+      }
+    }
+    .carousel-section::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:10%;
+      right:10%;
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      pointer-events:none;
+    }
+    .carousel-top-bar{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      margin-bottom:24px;
+      padding:0 24px;
+      position:relative;
+      z-index:10;
+    }
+    .carousel-stage-container{
+      position:relative;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:visible;
+    }
+    .carousel-stage{
+      position:relative;
+      width:100%;
+      height:540px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      perspective:1250px;
+      perspective-origin:50% 42%;
+      user-select:none;
+      touch-action:pan-y;
+    }
+    #dolly-gallery-stage, .dolly-card{
+      touch-action:pan-y;
+    }
+    .dolly-card.is-focal{
+      border-color:rgba(226,232,245,0.68) !important;
+      box-shadow:0 28px 65px rgba(0,0,0,0.92), 0 0 32px rgba(226,232,245,0.18) !important;
+    }
+    .carousel-track{
+      position:absolute;
+      left:50%;
+      top:42%;
+      width:0;
+      height:0;
+      transform-style:preserve-3d;
+      will-change:transform;
+    }
+    .carousel-card-item{
+      position:absolute;
+      width:460px;
+      height:288px;
+      left:-230px;
+      top:-144px;
+      transform-style:preserve-3d;
+      backface-visibility:visible;
+      cursor:pointer;
+      will-change:transform, opacity, filter;
+      transition:filter 0.25s ease;
+    }
+    @media (max-width:1024px){
+      .carousel-stage{height:500px}
+      .carousel-card-item{
+        width:380px;
+        height:238px;
+        left:-190px;
+        top:-119px;
+      }
+    }
+    @media (max-width:640px){
+      .carousel-stage{height:430px}
+      .carousel-card-item{
+        width:300px;
+        height:188px;
+        left:-150px;
+        top:-94px;
+      }
+    }
+
+    /* Card Visual Surface */
+    .concave-card-surface{
+      position:relative;
+      width:100%;
+      height:100%;
+      border-radius:20px;
+      overflow:hidden;
+      background:#0c0d10;
+      border:1px solid rgba(255,255,255,0.12);
+      box-shadow:0 30px 60px -15px rgba(0,0,0,0.9), 0 0 1px rgba(255,255,255,0.2);
+      transition:border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .concave-card-surface.is-active{
+      border-color:rgba(255,255,255,0.32);
+      box-shadow:0 35px 80px -15px rgba(0,0,0,0.95), 0 0 25px rgba(255,255,255,0.06);
+    }
+    .concave-card-item:hover .concave-card-surface{
+      border-color:rgba(255,255,255,0.45);
+    }
+    .concave-card-img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      pointer-events:none;
+      border-radius:20px;
+      image-rendering:-webkit-optimize-contrast;
+    }
+    .concave-glass-sheen{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.02) 35%, transparent 60%);
+      pointer-events:none;
+      border-radius:20px;
+    }
+    .concave-hover-pill{
+      position:absolute;
+      bottom:14px;
+      right:14px;
+      font:500 10.5px 'IBM Plex Mono',monospace;
+      letter-spacing:0.05em;
+      padding:4px 10px;
+      border-radius:99px;
+      background:rgba(10,10,12,0.85);
+      border:1px solid rgba(255,255,255,0.22);
+      color:#ffffff;
+      opacity:0;
+      transform:translateY(4px);
+      transition:opacity 0.25s ease, transform 0.25s ease;
+      background:#101218;
+      pointer-events:none;
+    }
+    .concave-card-surface.is-active:hover .concave-hover-pill{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Glossy Showroom Floor Reflection (Image 2 style) */
+    .concave-card-reflection{
+      position:absolute;
+      top:100%;
+      left:0;
+      width:100%;
+      height:160px;
+      margin-top:8px;
+      overflow:hidden;
+      pointer-events:none;
+      border-radius:20px;
+      transform:scaleY(-1);
+      transform-origin:top center;
+      opacity:0.38;
+      filter:blur(1.2px);
+      -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0) 80%);
+      mask-image:linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0) 80%);
+    }
+    @media (max-width:640px){
+      .concave-card-reflection{height:110px}
+    }
+    .concave-reflect-inner{
+      width:100%;
+      height:100%;
+    }
+    .concave-reflect-img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      border-radius:20px;
+    }
+
+    /* Typographic Label Directly Beneath Card (Image 2 style) */
+    .concave-card-meta{
+      position:absolute;
+      top:calc(100% + 18px);
+      left:50%;
+      transform:translateX(-50%);
+      width:110%;
+      max-width:480px;
+      text-align:center;
+      pointer-events:none;
+      z-index:25;
+      transition:opacity 0.25s ease;
+    }
+    @media (max-width:640px){
+      .concave-card-meta{top:calc(100% + 12px);width:100%}
+    }
+    .concave-meta-title{
+      font-family:'Inter Tight',system-ui,-apple-system,sans-serif;
+      font-size:16.5px;
+      font-weight:600;
+      letter-spacing:-0.015em;
+      color:#ffffff;
+      line-height:1.25;
+      margin-bottom:4px;
+      text-shadow:0 2px 12px rgba(0,0,0,0.9);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      padding:0 8px;
+    }
+    @media (max-width:640px){
+      .concave-meta-title{font-size:13.5px}
+    }
+    .concave-meta-subtitle{
+      font-family:'Inter Tight',system-ui,-apple-system,sans-serif;
+      font-size:13px;
+      font-weight:400;
+      color:#8e8e93;
+      letter-spacing:0.01em;
+      line-height:1.35;
+      text-shadow:0 2px 8px rgba(0,0,0,0.9);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      padding:0 8px;
+    }
+    @media (max-width:640px){
+      .concave-meta-subtitle{font-size:11.5px}
+    }
+
+    /* Certificate Category Filter Tabs (Clean Monochrome Single Row) */
+    .cert-filter{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+    }
+    .cert-btn{
+      background:rgba(226,232,245,0.03);
+      border:1px solid rgba(226,232,245,0.14);
+      color:#9aa3b2;
+      font:500 10.5px 'IBM Plex Mono',monospace;
+      letter-spacing:.06em;
+      padding:7px 15px;
+      border-radius:99px;
+      cursor:pointer;
+      transition:all .2s ease;
+    }
+    .cert-btn:hover{
+      color:#f4f1ea;
+      border-color:rgba(226,232,245,0.34);
+      background:rgba(226,232,245,0.08);
+    }
+    .cert-btn.active{
+      color:#ffffff;
+      border-color:rgba(244,241,234,0.72);
+      background:rgba(255,255,255,0.1);
+      box-shadow:0 0 16px rgba(226,232,245,0.12);
+    }
+
+    /* Sleek Bottom Interactive Scroll Scrubber Bar (No Next/Prev Buttons) */
+    .carousel-bottom-bar{
+      margin-top:14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      position:relative;
+      z-index:20;
+    }
+    .cert-scrubber-track{
+      position:relative;
+      width:min(440px, 82vw);
+      height:6px;
+      border-radius:99px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      cursor:pointer !important;
+      touch-action:none;
+      transition:border-color 0.2s ease, background 0.2s ease;
+    }
+    .cert-scrubber-track::before{
+      content:'';
+      position:absolute;
+      inset:-12px -6px;
+      cursor:pointer !important;
+    }
+    .cert-scrubber-track:hover{
+      border-color:rgba(226,232,245,0.34);
+      background:rgba(255,255,255,0.12);
+    }
+    .cert-scrubber-fill{
+      position:absolute;
+      left:0;
+      top:0;
+      bottom:0;
+      width:0%;
+      border-radius:99px;
+      background:linear-gradient(90deg, rgba(226,232,245,0.22) 0%, rgba(0,240,255,0.72) 100%);
+      pointer-events:none;
+    }
+    .cert-scrubber-thumb{
+      position:absolute;
+      top:50%;
+      left:0%;
+      transform:translate(-50%, -50%);
+      width:24px;
+      height:10px;
+      border-radius:99px;
+      background:radial-gradient(circle at 50% 50%, #ffffff 30%, #7ceeff 100%);
+      box-shadow:0 0 14px rgba(0,240,255,0.85), 0 0 28px rgba(0,240,255,0.35);
+      pointer-events:none;
+      will-change:left;
+    }
+    .cert-scrubber-meta{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font:400 11px 'IBM Plex Mono',monospace;
+      letter-spacing:0.08em;
+      color:#8d8b86;
+    }
+    .cert-status-count{
+      color:#f4f1ea;
+      font-weight:500;
+    }
+    .cert-status-sep{
+      color:rgba(226,232,245,0.28);
+    }
+    .cert-status-hint{
+      color:#8d8b86;
+    }
+    .cert-status-hint .hint-mobile{display:none}
+    .cert-status-hint .hint-desktop{display:inline}
+    @media (max-width:768px), (pointer:coarse){
+      .cert-status-hint .hint-desktop{display:none}
+      .cert-status-hint .hint-mobile{display:inline}
+      .carousel-section{
+        cursor:default;
+        padding:22px 0 22px;
+        border-radius:16px;
+        margin-bottom:48px;
+      }
+      .cert-wheel-badge{display:none !important}
+      .carousel-top-bar{
+        padding:0 14px;
+        margin-bottom:8px;
+      }
+      .cert-filter{
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        justify-content:flex-start;
+        width:100%;
+        padding-bottom:4px;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+      }
+      .cert-filter::-webkit-scrollbar{display:none}
+      .cert-btn{
+        white-space:nowrap;
+        flex-shrink:0;
+        padding:6px 12px;
+        font-size:10px;
+      }
+      .carousel-stage{
+        height:clamp(270px, 66vw, 370px);
+      }
+      .dolly-card{
+        width:min(84vw, 440px) !important;
+      }
+      .dossier-nav{
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+        margin-bottom:48px;
+        padding-bottom:14px;
+      }
+      .dossier-nav::-webkit-scrollbar{display:none}
+      .dossier-nav a{
+        white-space:nowrap;
+        flex-shrink:0;
+      }
+      .therma-chapter-hud{display:none !important}
+      .lightbox-guide-banner{display:none !important}
+      #fullscreen-cert-lightbox{padding:16px !important}
+      #modal-overlay{padding:18px !important}
+      .metrics-col{gap:12px}
+      .metric-card{padding:18px 14px}
+      .metric-num{font-size:30px}
+    }
+
+    .cert-badge{
+      font:400 10px 'IBM Plex Mono',monospace;
+      padding:3px 7px;
+      border-radius:2px;
+      background:rgba(244,241,234,.06);
+      color:var(--mid);
+      border:1px solid var(--line);
+    }
+
+    /* ── SKILLS & SYSTEMS MATRIX: TILE REVEAL FLIGHT GRID (PHOTO 2) ─── */
+    .skills-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 110px;
+      position: relative;
+    }
+    .skill-card-tile {
+      background: #0d0e12;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 8px;
+      padding: 22px 20px 20px 20px;
+      will-change: transform, opacity;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+    }
+    .skill-card-tile:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+      background: #121319;
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 240, 255, 0.05);
+    }
+    .skill-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .skill-card-name {
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .skill-card-level {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: #8e8e93;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .skill-card-bar-bg {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 1px;
+    }
+    .skill-card-bar-fill {
+      height: 100%;
+      background: #ffffff;
+      width: 0%;
+      border-radius: 1px;
+      transition: width 0.15s ease-out;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    }
+    .skill-card-desc {
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      color: #8e8e93;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    @media (max-width: 1200px) {
+      .skills-tile-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+    @media (max-width: 680px) {
+      .skills-tile-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .skill-card-tile {
+        padding: 18px 16px;
+      }
+    }
+
+    /* Capstone Flow — 3D Quantum Aperture Open Animation */
+    .capstone-flow{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-bottom:120px;
+      perspective: 1200px;
+      position: relative;
+    }
+    @media(max-width:850px){.capstone-flow{grid-template-columns:1fr 1fr}}
+    @media(max-width:550px){.capstone-flow{grid-template-columns:1fr}}
+
+    /* Data pipeline laser line connecting the 4 cards */
+    .capstone-flow::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      left: 10px;
+      right: 10px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(226, 232, 245, 0.4), #ffffff, rgba(226, 232, 245, 0.4), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .capstone-flow.is-opened::before {
+      transform: scaleX(1);
+    }
+
+    .stage-card{
+      border:1px solid var(--line);
+      padding:24px;
+      border-radius:8px;
+      background:#0c0e14;
+      position:relative;
+      overflow: hidden;
+
+      /* Initial closed state before scrolling into view */
+      opacity: 0;
+      transform: perspective(1000px) rotateX(24deg) translateY(48px) scale(0.92);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+      will-change: opacity, transform;
+    }
+
+    /* Staggered sequential open effect */
+    .capstone-flow.is-opened .stage-card:nth-child(1) {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+      transition-delay: 0.05s;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(2) {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+      transition-delay: 0.18s;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(3) {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+      transition-delay: 0.31s;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(4) {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+      transition-delay: 0.44s;
+    }
+
+    /* Top border luminous laser sweep when each box opens */
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffffff, #e2e8f5, transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(1)::before {
+      animation: stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(2)::before {
+      animation: stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.31s forwards;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(3)::before {
+      animation: stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards;
+    }
+    .capstone-flow.is-opened .stage-card:nth-child(4)::before {
+      animation: stageLaserSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.57s forwards;
+    }
+
+    @keyframes stageLaserSweep {
+      0% { left: -100%; opacity: 0; }
+      25% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+
+    .stage-idx{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font:400 11px 'IBM Plex Mono',monospace;
+      color:var(--mid);
+      margin-bottom:14px;
+    }
+    .stage-pip {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(226, 232, 245, 0.25);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .capstone-flow.is-opened .stage-card .stage-pip {
+      background: #e2e8f5;
+      box-shadow: 0 0 8px rgba(226, 232, 245, 0.9);
+    }
+    .stage-title{
+      font-size:18px;
+      font-weight:500;
+      letter-spacing:-.02em;
+      margin-bottom:10px;
+      transition: color 0.25s ease;
+    }
+    .stage-desc{
+      font-size:12.5px;
+      line-height:1.55;
+      color:var(--mid);
+    }
+
+    /* Timeline */
+    .timeline-list{
+      border-top:1px solid var(--line);
+      margin-bottom:120px;
+    }
+    .timeline-item{
+      display:grid;
+      grid-template-columns:160px 1fr;
+      padding:28px 24px;
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#0c0e14;
+      transform:translateZ(0);
+      align-items:start;
+    }
+    @media(max-width:650px){.timeline-item{grid-template-columns:1fr;gap:12px}}
+    .timeline-date{
+      font:400 12px 'IBM Plex Mono',monospace;
+      color:var(--mid);
+      letter-spacing:.05em;
+    }
+    .timeline-content h3{
+      font-size:20px;
+      font-weight:500;
+      letter-spacing:-.02em;
+      margin-bottom:8px;
+    }
+    .timeline-content p{
+      font-size:14px;
+      line-height:1.6;
+      color:var(--mid);
+      max-width:44em;
+    }
+
+    /* Contact Console */
+    .contact-wrap{
+      position:relative;
+      z-index:2;
+      border:1px solid var(--line);
+      padding:48px;
+      border-radius:4px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:48px;
+      background:#090b10;
+      transform:translateZ(0);
+    }
+    @media(max-width:760px){.contact-wrap{grid-template-columns:1fr;padding:24px;gap:32px}}
+    .contact-form{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .form-group label{
+      font:400 11px 'IBM Plex Mono',monospace;
+      letter-spacing:.05em;
+      color:var(--mid);
+    }
+    .form-group input, .form-group textarea{
+      background:transparent;
+      border:1px solid var(--line);
+      padding:12px 14px;
+      color:var(--ink);
+      font-family:inherit;
+      font-size:13px;
+      border-radius:2px;
+      outline:none;
+      transition:border-color .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus{
+      border-color:var(--ink);
+    }
+    .submit-btn{
+      background:var(--ink);
+      color:var(--bg);
+      border:none;
+      padding:14px 24px;
+      font:500 12px 'IBM Plex Mono',monospace;
+      letter-spacing:.06em;
+      cursor:pointer;
+      border-radius:99px;
+      align-self:flex-start;
+      margin-top:8px;
+      transition:opacity .2s;
+    }
+    .submit-btn:hover{opacity:.88}
+
+    /* WhatsApp Direct Contact Styling */
+    .whatsapp-action-card{
+      margin-top:24px;
+      padding:16px 20px;
+      border-radius:6px;
+      background:rgba(37,211,102,0.06);
+      border:1px solid rgba(37,211,102,0.28);
+      display:flex;
+      align-items:center;
+      gap:16px;
+      text-decoration:none;
+      color:inherit;
+      transition:all .25s ease;
+      cursor:pointer;
+    }
+    .whatsapp-action-card:hover{
+      background:rgba(37,211,102,0.12);
+      border-color:rgba(37,211,102,0.65);
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(0,0,0,0.6), 0 0 20px rgba(37,211,102,0.18);
+    }
+    .whatsapp-card-icon{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:rgba(37,211,102,0.14);
+      border:1px solid rgba(37,211,102,0.35);
+      color:#25D366;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+    .whatsapp-card-body{
+      flex:1;
+      min-width:0;
+    }
+    .whatsapp-card-title{
+      font:600 12px 'IBM Plex Mono',monospace;
+      color:#25D366;
+      letter-spacing:0.06em;
+      margin-bottom:3px;
+    }
+    .whatsapp-card-desc{
+      font-size:12px;
+      color:var(--mid);
+      line-height:1.4;
+    }
+    .whatsapp-card-arrow{
+      color:#25D366;
+      opacity:0.8;
+      transition:transform .2s ease, opacity .2s;
+    }
+    .whatsapp-action-card:hover .whatsapp-card-arrow{
+      transform:translateX(3px);
+      opacity:1;
+    }
+
+    .whatsapp-main-submit-btn{
+      background:#25D366;
+      color:#05070a;
+      border:none;
+      padding:15px 28px;
+      font:600 12.5px 'IBM Plex Mono',monospace;
+      letter-spacing:.05em;
+      cursor:pointer;
+      border-radius:99px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      align-self:flex-start;
+      margin-top:8px;
+      box-shadow:0 8px 24px rgba(37,211,102,0.35);
+      transition:all .22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .whatsapp-main-submit-btn:hover{
+      background:#2cf074;
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(37,211,102,0.5);
+    }
+
+    /* Floating WhatsApp Corner Trigger */
+    #floating-whatsapp-btn{
+      position:fixed;
+      bottom:28px;
+      right:28px;
+      z-index:9000;
+      background:rgba(10,13,18,0.92);
+      border:1.5px solid rgba(37,211,102,0.5);
+      color:#25D366;
+      padding:10px 18px;
+      border-radius:99px;
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      text-decoration:none;
+      font:600 11.5px 'IBM Plex Mono',monospace;
+      letter-spacing:0.04em;
+      box-shadow:0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(37,211,102,0.22);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      transition:all .25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #floating-whatsapp-btn:hover{
+      background:#25D366;
+      color:#05070a;
+      border-color:#25D366;
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 14px 36px rgba(0,0,0,0.9), 0 0 26px rgba(37,211,102,0.45);
+    }
+    @media(max-width:768px){
+      #floating-whatsapp-btn{
+        bottom:18px;
+        right:18px;
+        padding:11px;
+      }
+      #floating-whatsapp-btn .floating-whatsapp-text{
+        display:none;
+      }
+    }
+
+    /* ======================================================== */
+    /* 3D Volumetric Certificate Card Inspector Modal           */
+    /* ======================================================== */
+    #modal-overlay{
+      position:fixed;
+      inset:0;
+      background:#000000;
+      background:radial-gradient(circle at center, #141418 0%, #050507 88%);
+      z-index:9999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:32px 48px;
+      overflow:hidden;
+      cursor:pointer;
+    }
+    #modal-overlay.open{display:flex}
+    
+    .modal-close-btn{
+      position:absolute;
+      top:24px;
+      right:28px;
+      background:rgba(16,18,24,0.92);
+      border:1.5px solid rgba(226,232,245,0.35);
+      color:#f4f1ea;
+      padding:8px 18px;
+      border-radius:99px;
+      cursor:pointer;
+      font:500 11.5px 'IBM Plex Mono',monospace;
+      letter-spacing:0.06em;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      z-index:99999;
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 24px rgba(0,0,0,0.6), 0 0 16px rgba(226,232,245,0.12);
+      transition:all .2s;
+    }
+    .modal-close-btn:hover{
+      border-color:rgba(226,232,245,0.85);
+      background:rgba(30,34,48,0.98);
+      transform:scale(1.05);
+      box-shadow:0 10px 30px rgba(0,0,0,0.8), 0 0 22px rgba(226,232,245,0.25);
+    }
+    @media(max-width:768px){
+      .modal-close-btn{
+        top:14px;
+        right:14px;
+        padding:6px 12px;
+        font-size:10px;
+      }
+    }
+
+    /* Fullscreen High-Res Certificate Lightbox Modal with 120 FPS Composited Entrance */
+    #fullscreen-cert-lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(3,6,12,0.94);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+      z-index:10000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 48px;
+      cursor:pointer;
+      user-select:none;
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      will-change:opacity;
+      transition:opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                 visibility 0.26s;
+    }
+    #fullscreen-cert-lightbox.active{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+    }
+
+    .lightbox-guide-banner{
+      position:absolute;
+      top:24px;
+      left:32px;
+      font:400 11px 'IBM Plex Mono',monospace;
+      color:rgba(226,232,245,0.7);
+      letter-spacing:0.06em;
+      pointer-events:none;
+      z-index:30;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      transform:translate3d(0, -10px, 0);
+      opacity:0;
+      will-change:transform, opacity;
+      transition:transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    #fullscreen-cert-lightbox.active .lightbox-guide-banner{
+      transform:translate3d(0, 0, 0);
+      opacity:1;
+    }
+
+    .lightbox-close-btn{
+      position:absolute;
+      top:20px;
+      right:24px;
+      background:rgba(16,18,24,0.92);
+      border:1.5px solid rgba(226,232,245,0.35);
+      color:#f4f1ea;
+      padding:8px 18px;
+      border-radius:99px;
+      cursor:pointer;
+      font:500 11.5px 'IBM Plex Mono',monospace;
+      letter-spacing:0.06em;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      z-index:50;
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 24px rgba(0,0,0,0.6), 0 0 16px rgba(226,232,245,0.12);
+      transform:translate3d(0, -10px, 0);
+      opacity:0;
+      will-change:transform, opacity;
+      transition:transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.25s ease,
+                  border-color 0.2s,
+                  background 0.2s,
+                  box-shadow 0.2s;
+    }
+    #fullscreen-cert-lightbox.active .lightbox-close-btn{
+      transform:translate3d(0, 0, 0);
+      opacity:1;
+    }
+    .lightbox-close-btn:hover{
+      border-color:rgba(226,232,245,0.85);
+      background:rgba(30,34,48,0.98);
+      transform:translate3d(0, 0, 0) scale(1.05);
+      box-shadow:0 10px 30px rgba(0,0,0,0.8), 0 0 22px rgba(226,232,245,0.25);
+    }
+    .lightbox-nav-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:rgba(13,15,21,0.85);
+      border:1px solid rgba(226,232,245,0.25);
+      color:#f4f1ea;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:40;
+      transition:background 0.2s, border-color 0.2s, transform 0.2s;
+      box-shadow:0 8px 24px rgba(0,0,0,0.6);
+      backdrop-filter:blur(10px);
+    }
+    .lightbox-nav-btn:hover{
+      background:rgba(226,232,245,0.15);
+      border-color:rgba(226,232,245,0.6);
+      transform:translateY(-50%) scale(1.08);
+    }
+    .lightbox-nav-btn.prev{left:24px}
+    .lightbox-nav-btn.next{right:24px}
+    .lightbox-content-box{
+      max-width:min(1080px, 88vw);
+      max-height:86vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      cursor:default;
+      position:relative;
+      z-index:20;
+    }
+    .lightbox-card-frame{
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 35px 90px rgba(0,0,0,0.96),
+                  0 12px 32px rgba(0,0,0,0.7),
+                  0 0 0 1px rgba(255,255,255,0.14);
+      transform:translate3d(0, 24px, 0) scale(0.92);
+      opacity:0;
+      will-change:transform, opacity;
+      transition:transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #fullscreen-cert-lightbox.active .lightbox-card-frame{
+      transform:translate3d(0, 0, 0) scale(1);
+      opacity:1;
+    }
+
+    .lightbox-sheen{
+      display:none;
+    }
+
+    .lightbox-image{
+      max-width:100%;
+      max-height:75vh;
+      display:block;
+      object-fit:contain;
+      border-radius:16px;
+      cursor:default;
+    }
+    .lightbox-caption{
+      margin-top:16px;
+      font:400 12px 'IBM Plex Mono',monospace;
+      color:#e2e8f5;
+      letter-spacing:0.06em;
+      text-align:center;
+      background:rgba(13,16,24,0.88);
+      padding:7px 22px;
+      border-radius:99px;
+      border:1px solid rgba(226,232,245,0.22);
+      backdrop-filter:blur(14px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.6);
+      transform:translate3d(0, 14px, 0);
+      opacity:0;
+      will-change:transform, opacity;
+      transition:transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.24s ease;
+    }
+    #fullscreen-cert-lightbox.active .lightbox-caption{
+      transform:translate3d(0, 0, 0);
+      opacity:1;
+    }
+
+    .modal-split-container{
+      width:100%;
+      max-width:1380px;
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      align-items:center;
+      gap:52px;
+      z-index:10;
+    }
+    @media(max-width:1080px){
+      .modal-split-container{
+        grid-template-columns:1fr;
+        gap:24px;
+        max-height:92vh;
+        overflow-y:auto;
+        padding-top:48px;
+        padding-bottom:32px;
+      }
+    }
+
+    .modal-card-stage{
+      position:relative;
+      width:100%;
+      height:480px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      perspective:1400px;
+      user-select:none;
+      cursor:pointer;
+    }
+
+    .volumetric-card-wrapper{
+      position:relative;
+      width:580px;
+      height:364px; /* 1.5925 ratio */
+      transform-style:preserve-3d;
+      cursor:pointer;
+      transition:box-shadow .3s;
+    }
+    @media(max-width:1300px){
+      .volumetric-card-wrapper{width:500px;height:314px}
+      .modal-card-stage{height:420px}
+    }
+    @media(max-width:600px){
+      .volumetric-card-wrapper{width:320px;height:201px}
+      .modal-card-stage{height:280px}
+    }
+
+    .modal-info-panel{
+      width:100%;
+      text-align:left;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      z-index:10;
+      cursor:default;
+    }
+    .modal-nav-row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .modal-nav-btn{
+      background:transparent;
+      border:1px solid var(--line);
+      color:var(--ink);
+      padding:7px 16px;
+      border-radius:99px;
+      font:400 11px 'IBM Plex Mono',monospace;
+      cursor:pointer;
+      transition:all .2s;
+    }
+    .modal-nav-btn:hover{
+      border-color:var(--ink);
+      background:rgba(244,241,234,.08);
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Architectural Blueprint Backdrop (Grid + Crosshairs + Soft Ambient Glows) -->
+<div id="blueprint-backdrop" aria-hidden="true">
+  <div class="bp-glow bp-glow-1"></div>
+  <div class="bp-glow bp-glow-2"></div>
+  <div class="bp-glow bp-glow-3"></div>
+  <div class="bp-grid"></div>
+  <div class="bp-crosshairs"></div>
+</div>
+
+<!-- ======================================================== -->
+<!-- 1. AI GENERALIST HERO — ALBAKHSH KHAN                   -->
+<!-- ======================================================== -->
+<section id="ai-hero">
+  <!-- 3D Liquid Chrome Sculpture Canvas -->
+  <canvas id="liquid-chrome-canvas"></canvas>
+  <canvas id="hero-canvas" style="display:none"></canvas>
+
+  <!-- Top Nav -->
+  <nav id="hero-nav">
+    <a href="#ai-hero" class="logo">
+      <svg viewBox="0 0 22 18"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>
+      ALBAKHSH
+    </a>
+    <div class="acts">
+      <a href="#contact"><i></i>LET'S TALK</a>
+      <a href="#portfolio-dossier">DOSSIER<b></b></a>
+    </div>
+  </nav>
+
+  <!-- Hero center text -->
+  <div id="hero-center">
+    <div id="hero-eyebrow">AI Generalist · Agents · Automation · Products</div>
+    <!-- Shatter Type Hero Name Container -->
+    <div id="shatter-hero-container" class="shatter-type-container">
+      <div class="shatter-canvas-wrapper">
+        <canvas id="shatter-type-canvas" class="shatter-canvas" aria-label="ALBAKHSH"></canvas>
+      </div>
+    </div>
+    <p id="hero-role">Building autonomous AI systems, n8n pipelines &amp; intelligent products</p>
+    <div id="hero-cta">
+      <a href="#certificates" class="cta-primary">VIEW 10 CERTIFICATIONS →</a>
+      <a href="#contact" class="cta-ghost">START A PROJECT</a>
+    </div>
+  </div>
+
+  <!-- Three interactive separated obsidian glass showcase cards -->
+  <div id="hero-panels">
+    <!-- Panel 1: n8n Workflow -->
+    <div class="hero-panel" id="panel-n8n">
+      <div class="hp-head">
+        <div class="hp-tag">01 · LIVE AUTOMATION</div>
+        <div class="hp-badge"><i></i>LIVE</div>
+      </div>
+      <div class="hp-title">n8n Workflow Engine</div>
+      <div class="hp-body">
+        <div id="n8n-canvas"></div>
+      </div>
+    </div>
+
+    <!-- Panel 2: AI Agent Terminal -->
+    <div class="hero-panel" id="panel-agent">
+      <div class="hp-head">
+        <div class="hp-tag">02 · AI AGENT REASONING</div>
+        <div class="hp-badge"><i></i>RUNNING</div>
+      </div>
+      <div class="hp-title">Autonomous Agent Loop</div>
+      <div class="hp-body">
+        <div class="agent-window">
+          <div class="agent-window-bar">
+            <span class="agent-window-dot"></span>
+            <span>agent.runtime</span>
+          </div>
+          <div id="agent-terminal"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Skills Constellation -->
+    <div class="hero-panel" id="panel-skills">
+      <div class="hp-head">
+        <div class="hp-tag">03 · SKILLS CONSTELLATION</div>
+        <div class="hp-badge"><i></i>10/10</div>
+      </div>
+      <div class="hp-title">10 Mastered Capabilities</div>
+      <div class="hp-body">
+        <canvas id="skills-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <a href="#portfolio-dossier" id="hero-scroll-hint">
+    <span>SCROLL TO DOSSIER</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </a>
+</section>
+
+<!-- ======================================================== -->
+<!-- 2. ALBAKHSH KHAN PORTFOLIO DOSSIER & CREDENTIALS         -->
+<!-- ======================================================== -->
+<main id="portfolio-dossier">
+  <!-- Sub Navigation -->
+  <nav class="dossier-nav" aria-label="Portfolio sections">
+    <a href="#about">01 / ABOUT & PHILOSOPHY</a>
+    <a href="#certificates">02 / CONCAVE GALLERY WALL (10)</a>
+    <a href="#skills">03 / SKILLS MATRIX</a>
+    <a href="#capstone">04 / CAPSTONE ARCHITECTURE</a>
+    <a href="#timeline">05 / ACCELERATION TIMELINE</a>
+    <a href="#contact">06 / TRANSMISSION</a>
+  </nav>
+
+  <!-- Section 01: Identity & About -->
+  <section id="about" style="scroll-margin-top:40px">
+    <div class="section-tag">[ 01 / IDENTITY ] <span>ALBAKHSH KHAN</span></div>
+    <h2 class="section-title">The AI Generalist Mindset</h2>
+    
+    <div class="about-grid">
+      <div>
+        <p class="bio-lead">
+          "I engineer autonomous AI agents, enterprise automation pipelines, and data-driven AI products that transform complex operations into autonomous high-leverage workflows."
+        </p>
+        <p class="bio-sub">
+          Mentored by IIT Kharagpur co-founders and accredited across the comprehensive be10x AI Career Accelerator (ISO + DPIIT Startup India recognized). Specializing in multi-agent orchestration, n8n webhook pipelines, Model Context Protocol (MCP), and real-time operational telemetry.
+        </p>
+      </div>
+
+      <div class="metrics-col">
+        <div class="metric-card">
+          <div class="metric-num">10</div>
+          <div class="metric-label">Verified Certifications</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">4 Mo</div>
+          <div class="metric-label">Intensive Acceleration</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">13+</div>
+          <div class="metric-label">AI Capabilities</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">100%</div>
+          <div class="metric-label">Capstone Deployment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: 10 Verified Certifications with Scroll-Driven Dolly 3D Depth Flow Gallery -->
+  <section id="certificates" style="scroll-margin-top:40px">
+    <div class="section-tag">[ 02 / VERIFIED CREDENTIALS ] <span>3D DEPTH FLOW & ACCREDITATIONS</span></div>
+    <h2 class="section-title">Certifications & Accreditations</h2>
+    <p style="font-size:14px;color:var(--mid);margin-bottom:28px;font-family:'IBM Plex Mono',monospace">
+      <span class="hint-desktop">Click the black showroom backdrop to scroll through all 10 verified credentials with your mouse wheel, or click any card to open full view.</span>
+      <span class="hint-mobile">Swipe left or right to browse all 10 verified credentials, or tap any card to open full view.</span>
+    </p>
+
+    <!-- LIVE 3D SHOWROOM DISPLAY (CLEAN SINGLE FILTER ROW + CLICK-TO-SCROLL + MOBILE SWIPE) -->
+    <div class="carousel-section">
+      <!-- Desktop Active Scroll Status Badge (Revealed when black stage is clicked) -->
+      <div id="cert-wheel-badge" class="cert-wheel-badge clickable" role="button" tabindex="0" title="Click to exit certificate wheel scrolling">
+        <span class="cert-wheel-dot"></span>
+        <span>WHEEL ACTIVE · CLICK OUTSIDE OR ESC TO EXIT</span>
+      </div>
+
+      <!-- Single Centered Category Filter Bar -->
+      <div class="carousel-top-bar" style="display:flex;justify-content:center;align-items:center;margin-bottom:12px;">
+        <div class="cert-filter">
+          <button class="cert-btn active" data-cat="all" onclick="filterCarouselCat('all')">ALL (10)</button>
+          <button class="cert-btn" data-cat="agents" onclick="filterCarouselCat('agents')">AI AGENTS (2)</button>
+          <button class="cert-btn" data-cat="products" onclick="filterCarouselCat('products')">PRODUCTS (4)</button>
+          <button class="cert-btn" data-cat="analytics" onclick="filterCarouselCat('analytics')">ANALYTICS (1)</button>
+          <button class="cert-btn" data-cat="workshops" onclick="filterCarouselCat('workshops')">FOUNDATIONS (3)</button>
+        </div>
+      </div>
+
+      <!-- 3D Stage (Click black backdrop on PC to wheel-scroll · Swipe Left/Right on Mobile) -->
+      <div class="carousel-stage-container">
+        <div class="carousel-stage" id="carousel-stage">
+          <!-- 1. Dolly Gallery 3D Depth Stage -->
+          <div id="dolly-gallery-stage" style="position:absolute;inset:0;width:100%;height:100%;outline:none;z-index:3;"></div>
+          <!-- 2. Concave Cylinder Carousel Canvas (Fallback Kept Intact) -->
+          <canvas id="concave-carousel-canvas" style="position:absolute;inset:0;width:100%;height:100%;outline:none;cursor:grab;z-index:2;display:none;"></canvas>
+          <div id="concave-labels-layer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Scroll Scrubber & Counter (No Next/Prev Buttons) -->
+      <div class="carousel-bottom-bar">
+        <div id="cert-scrubber-track" class="cert-scrubber-track clickable" role="slider" aria-label="Scroll through certificates" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" tabindex="0">
+          <div id="cert-scrubber-fill" class="cert-scrubber-fill"></div>
+          <div id="cert-scrubber-thumb" class="cert-scrubber-thumb"></div>
+        </div>
+        <div class="cert-scrubber-meta">
+          <span id="c-status-idx" class="cert-status-count">01 / 10</span>
+          <span class="cert-status-sep">·</span>
+          <span class="cert-status-hint">
+            <span class="hint-desktop" id="cert-desktop-hint">CLICK BACKDROP TO SCROLL · DRAG OR CLICK CARD</span>
+            <span class="hint-mobile">← SWIPE LEFT / RIGHT → · TAP CARD TO VIEW</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Skills & Systems Matrix (Tile Reveal Flight Grid - Photo 2) -->
+  <section id="skills" style="scroll-margin-top:40px;position:relative;">
+    <div class="section-tag">[ 03 / CAPABILITIES ] <span>10 CORE DISCIPLINARY NODES</span></div>
+    <h2 class="section-title">Skills & Systems Matrix</h2>
+    <p style="font-size:14px;color:var(--mid);margin-bottom:32px;font-family:'IBM Plex Mono',monospace">
+      Production-tested proficiencies across agentic workflows, LLM systems engineering, and multi-modal autonomous architectures.
+    </p>
+
+    <!-- Exact 10 Skill Tiles from Photo 2 with React Bits Pro Scroll Flight Dynamics -->
+    <div class="skills-tile-grid" id="skills-tile-grid">
+      <div class="skill-card-tile" data-idx="0" data-target-pct="95">
+        <div class="skill-card-header">
+          <span class="skill-card-name">AI Agents & Multi-Agent Swarms</span>
+          <span class="skill-card-level">95%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Autonomous execution loops, agentic state machines, self-correction algorithms, and tool delegation.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="1" data-target-pct="96">
+        <div class="skill-card-header">
+          <span class="skill-card-name">n8n Workflow Automation</span>
+          <span class="skill-card-level">96%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Industrial webhook pipelines, asynchronous queue management, conditional error catchers, and API integrations.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="2" data-target-pct="92">
+        <div class="skill-card-header">
+          <span class="skill-card-name">Model Context Protocol (MCP)</span>
+          <span class="skill-card-level">92%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Client/Server architecture enabling LLMs to safely read environments, query databases, and trigger verified actions.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="3" data-target-pct="90">
+        <div class="skill-card-header">
+          <span class="skill-card-name">RAG Knowledge Systems</span>
+          <span class="skill-card-level">90%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Vector chunking strategies, hybrid keyword + dense semantic search, embedding index optimization, and hallucination bounds.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="4" data-target-pct="88">
+        <div class="skill-card-header">
+          <span class="skill-card-name">Smart Voice Agents</span>
+          <span class="skill-card-level">88%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Real-time conversational streaming, sub-second speech-to-text / text-to-speech audio synthesis with natural interruptions.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="5" data-target-pct="95">
+        <div class="skill-card-header">
+          <span class="skill-card-name">Generative AI Ecosystem</span>
+          <span class="skill-card-level">95%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Deep model ergonomics (Claude, GPT, Gemini, Llama), context caching, token economy budgeting, and temperature tuning.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="6" data-target-pct="94">
+        <div class="skill-card-header">
+          <span class="skill-card-name">Prompt Engineering</span>
+          <span class="skill-card-level">94%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Few-shot conditioning, structured JSON schema outputs, chain-of-thought routing, and metaprompt frameworks.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="7" data-target-pct="88">
+        <div class="skill-card-header">
+          <span class="skill-card-name">Python Automation</span>
+          <span class="skill-card-level">88%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Asynchronous scripting, FastAPI endpoints, automated testing harness, and rapid visual data manipulation.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="8" data-target-pct="92">
+        <div class="skill-card-header">
+          <span class="skill-card-name">AI Product Building</span>
+          <span class="skill-card-level">92%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Zero-to-one MVP scoping, UX design for probabilistic AI outputs, defensible technical moats, and deployment velocity.</p>
+      </div>
+
+      <div class="skill-card-tile" data-idx="9" data-target-pct="90">
+        <div class="skill-card-header">
+          <span class="skill-card-name">AI Image & Video Generation</span>
+          <span class="skill-card-level">90%</span>
+        </div>
+        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
+        <p class="skill-card-desc">Diffusion pipelines (Midjourney, Flux), AI video production, storyboard composition, and brand aesthetic direction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: Capstone Project with Autonomous Flow Architecture -->
+  <section id="capstone" style="scroll-margin-top:40px;position:relative;">
+    <div class="section-tag">[ 04 / FLAGSHIP PROJECT ] <span>CAPSTONE ARCHITECTURE</span></div>
+    <h2 class="section-title">Autonomous Multi-Agent Architecture</h2>
+    <p style="font-size:14px;color:var(--mid);margin-bottom:28px;font-family:'IBM Plex Mono',monospace">
+      End-to-end multi-agent orchestration pipeline delivering autonomous enterprise task decomposition, verified execution loops, and automated tool calling.
+    </p>
+
+    <div class="capstone-flow">
+      <div class="stage-card">
+        <div class="stage-idx"><span>01 / STAGE</span><span class="stage-pip"></span></div>
+        <h3 class="stage-title">Problem Framing</h3>
+        <p class="stage-desc">Isolating high-cost enterprise bottlenecks, establishing quantitative error thresholds, and scoping ROI boundaries.</p>
+      </div>
+      <div class="stage-card">
+        <div class="stage-idx"><span>02 / STAGE</span><span class="stage-pip"></span></div>
+        <h3 class="stage-title">AI System Design</h3>
+        <p class="stage-desc">Defining multi-agent roles, Model Context Protocol (MCP) tool definitions, vector database schemas, and voice endpoints.</p>
+      </div>
+      <div class="stage-card">
+        <div class="stage-idx"><span>03 / STAGE</span><span class="stage-pip"></span></div>
+        <h3 class="stage-title">Workflow Automation</h3>
+        <p class="stage-desc">Building resilient n8n webhook pipelines with asynchronous queue listeners, retry buffers, and human-in-the-loop triggers.</p>
+      </div>
+      <div class="stage-card">
+        <div class="stage-idx"><span>04 / STAGE</span><span class="stage-pip"></span></div>
+        <h3 class="stage-title">Deployment & Telemetry</h3>
+        <p class="stage-desc">Publishing production endpoints with real-time execution telemetry, token consumption monitoring, and verified outcome delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 05: Acceleration Timeline -->
+  <section id="timeline" style="scroll-margin-top:40px">
+    <div class="section-tag">[ 05 / CHRONOLOGY ] <span>RAPID ACCELERATION</span></div>
+    <h2 class="section-title">Timeline: April – July 2026</h2>
+
+    <div class="timeline-list">
+      <div class="timeline-item">
+        <div class="timeline-date">APRIL 2026</div>
+        <div class="timeline-content">
+          <h3>Python Using AI Workshop — Algorithmic Spark</h3>
+          <p>Initiated accelerated development trajectory via AI for Techies. Mastered AI-assisted interactive visualization generation, sub-minute error diagnosis, and script automation.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">MAY 2026</div>
+        <div class="timeline-content">
+          <h3>AI Tools & ChatGPT Mastery — 10x Velocity</h3>
+          <p>Executive accelerator with be10x. Reduced presentation generation to under 5 minutes and accelerated exploratory data analysis loops to under 30 minutes using structured prompt design.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">JUNE 2026</div>
+        <div class="timeline-content">
+          <h3>Foundations, Products & Agent Systems — Phase 1 Mastery</h3>
+          <p>Comprehensive acceleration with IIT Kharagpur mentors. Certified in AI Foundations, commercial product launches (Phase 1.2), and multi-agent system engineering with n8n, MCP, Voice Agents, and RAG (Phase 1.3).</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">JULY 2026</div>
+        <div class="timeline-content">
+          <h3>Product Dev, Analytics, Leadership & Capstone Deployment</h3>
+          <p>Culmination of the AI Career Accelerator. Certified in AI Product Development, AI-Powered Analytics, AI Strategy and Leadership, Career Readiness, and deployed the production Capstone project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 06: Contact -->
+  <section id="contact" style="scroll-margin-top:40px">
+    <div class="section-tag">[ 06 / TRANSMISSION ] <span>CONNECT</span></div>
+    <h2 class="section-title">Let's Build Autonomous Systems</h2>
+
+    <div class="contact-wrap">
+      <div>
+        <p style="font-size:20px;line-height:1.4;margin-bottom:20px">
+          Ready to deploy production AI agents, automated enterprise pipelines, or data-driven AI software?
+        </p>
+        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:32px">
+          Reach out directly to discuss architectural consulting, contract engagements, or full-time opportunities.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:12px;font:400 12px 'IBM Plex Mono',monospace">
+          <div><span style="color:var(--mid)">EMAIL:</span> <a href="mailto:na876072@gmail.com" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)">na876072@gmail.com</a></div>
+          <div><span style="color:var(--mid)">WHATSAPP:</span> <a href="https://wa.me/918437415396?text=Hi%20Albakhsh%2C%20I%20would%20like%20to%20discuss%20an%20AI%20project." target="_blank" rel="noreferrer" style="color:#25D366;text-decoration:none;border-bottom:1px solid rgba(37,211,102,0.4);display:inline-flex;align-items:center;gap:6px"><span>+91 84374 15396</span> <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#25D366;box-shadow:0 0 6px #25D366"></span></a></div>
+          <div><span style="color:var(--mid)">LINKEDIN:</span> <a href="https://www.linkedin.com/in/albakhsh-khan-36a05b3b0/" target="_blank" rel="noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)">linkedin.com/in/albakhsh-khan-36a05b3b0</a></div>
+          <div><span style="color:var(--mid)">GITHUB:</span> <a href="https://github.com/albakhsh-dev" target="_blank" rel="noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)">github.com/albakhsh-dev</a></div>
+        </div>
+
+        <!-- WhatsApp Quick-Connect Action Card -->
+        <a href="https://wa.me/918437415396?text=Hi%20Albakhsh%2C%20I%20am%20reaching%20out%20from%20your%20portfolio%20to%20discuss%20an%20AI%20project." target="_blank" rel="noreferrer" class="whatsapp-action-card">
+          <div class="whatsapp-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div class="whatsapp-card-body">
+            <div class="whatsapp-card-title">CHAT ON WHATSAPP</div>
+            <div class="whatsapp-card-desc">Direct 1-on-1 channel for rapid consulting & scope discussions</div>
+          </div>
+          <div class="whatsapp-card-arrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </div>
+        </a>
+      </div>
+
+      <form class="contact-form" onsubmit="handleWhatsAppFormSubmit(event)">
+        <div class="form-group">
+          <label>YOUR NAME</label>
+          <input type="text" id="contact-name" required placeholder="e.g. Elena Rostova">
+        </div>
+        <div class="form-group">
+          <label>EMAIL ADDRESS</label>
+          <input type="email" id="contact-email" required placeholder="elena@enterprise.com">
+        </div>
+        <div class="form-group">
+          <label>PROJECT OBJECTIVES / SCOPE</label>
+          <textarea id="contact-scope" rows="4" required placeholder="Briefly describe your automation goals, agent system requirements, or product vision..."></textarea>
+        </div>
+        <button type="submit" class="whatsapp-main-submit-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>CHAT ON WHATSAPP →</span>
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ======================================================== -->
+<!-- 3. INTERACTIVE 3D VOLUMETRIC CARD INSPECTOR MODAL        -->
+<!-- ======================================================== -->
+<div id="modal-overlay">
+  <button class="modal-close-btn" onclick="close3DCertModal()" title="Back to Site (ESC)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+    <span>BACK TO SITE (ESC)</span>
+  </button>
+
+  <!-- Navigation & Flip Guide Banner -->
+  <div style="position:absolute;top:26px;left:32px;font:400 11px 'IBM Plex Mono',monospace;color:var(--mid);letter-spacing:0.06em;pointer-events:none;z-index:90">
+    <span style="color:var(--ink);font-weight:600">3D INSPECTOR</span> · <span style="opacity:0.85">CLICK ANY SIDE AROUND CERTIFICATE TO RETURN TO SITE</span> · <span style="opacity:0.85">CLICK CARD TO FLIP</span>
+  </div>
+
+  <!-- Split Screen Container: Left (Bigger 3D Card), Right (Full Details) -->
+  <div class="modal-split-container">
+    
+    <!-- LEFT SIDE: Enormous 3D Volumetric Certificate Card -->
+    <div class="modal-card-stage">
+      <!-- Active 3D Volumetric Card with Dense Parallel Thickness Layers -->
+      <div id="modal-3d-card" class="volumetric-card-wrapper" onclick="toggleCardFlip()" title="Click to Flip">
+        <!-- Layer 0: Back Face -->
+        <div class="card-layer-back" style="position:absolute;inset:0;border-radius:20px;border:1px solid rgba(255,255,255,0.18);overflow:hidden;background:#0f0f0f;transform:translateZ(-1.8px) rotateY(180deg);backface-visibility:hidden;box-shadow:inset 0 1px 2px rgba(255,255,255,0.2), 0 24px 60px rgba(0,0,0,0.85)">
+          <div id="card-back-blur-bg" style="position:absolute;inset:0;filter:blur(20px);transform:scale(1.15);background-size:cover;background-position:center"></div>
+          <div style="position:absolute;left:0;right:0;top:28px;height:48px;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);z-index:2"></div>
+          <div style="position:absolute;left:28px;bottom:26px;z-index:3;font-family:'JetBrains Mono',monospace;text-align:left">
+            <div id="card-back-number" style="font-size:14px;font-weight:600;letter-spacing:0.14em;color:#ffffff;margin-bottom:6px">CERT-2026-0001</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.75);letter-spacing:0.06em;display:flex;align-items:center;gap:8px">
+              <span id="card-back-holder" style="text-transform:uppercase">ALBAKHSH KHAN</span>
+              <span style="opacity:0.4">•</span>
+              <span id="card-back-issuer">BE10X ACCELERATOR</span>
+              <span style="opacity:0.4">•</span>
+              <span id="card-back-cvv">ISO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Structural Slices for volumetric depth -->
+        <div style="position:absolute;inset:0;border-radius:20px;border:1px solid #808080;background:#808080;transform:translateZ(-0.9px);pointer-events:none"></div>
+        <div style="position:absolute;inset:0;border-radius:20px;border:1px solid #808080;background:#808080;transform:translateZ(0px);pointer-events:none"></div>
+        <div style="position:absolute;inset:0;border-radius:20px;border:1px solid #808080;background:#808080;transform:translateZ(0.9px);pointer-events:none"></div>
+
+        <!-- Layer 4: Front Face (+1.8px) -->
+        <div class="card-layer-front" style="position:absolute;inset:0;border-radius:20px;border:1px solid rgba(255,255,255,0.18);overflow:hidden;background:#0f0f0f;transform:translateZ(1.8px);backface-visibility:hidden;box-shadow:inset 0 1px 2px rgba(255,255,255,0.2), 0 28px 70px rgba(0,0,0,0.9)">
+          <img id="card-front-img" src="" alt="Certificate Front" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px">
+          
+          <!-- Foil Shine Glare Overlay that moves with cursor -->
+          <div id="card-shine" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 65%);pointer-events:none;mix-blend-mode:overlay"></div>
+
+          <!-- Hidden placeholder for JS element binding without obscuring certificate -->
+          <div id="card-front-badge" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Certificate Details & Controls -->
+    <div class="modal-info-panel">
+      <!-- Navigation row -->
+      <div class="modal-nav-row">
+        <button class="modal-nav-btn" onclick="prev3DCert()">← PREV CARD</button>
+        <button class="modal-nav-btn" onclick="toggleCardFlip()" style="border-color:var(--ink);background:rgba(244,241,234,0.08);color:var(--ink);font-weight:500">
+          ⇄ CLICK TO FLIP (FRONT / BACK)
+        </button>
+        <button class="modal-nav-btn" onclick="next3DCert()">NEXT CARD →</button>
+      </div>
+
+      <!-- Credential metadata header -->
+      <div id="modal-card-meta" style="font:400 11.5px 'IBM Plex Mono',monospace;color:var(--mid);margin-bottom:8px;letter-spacing:0.05em"></div>
+      
+      <!-- Title -->
+      <h3 id="modal-card-title" style="font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px;color:var(--ink)"></h3>
+      
+      <!-- Description -->
+      <p id="modal-card-desc" style="font-size:13.5px;line-height:1.6;color:var(--mid);margin-bottom:20px"></p>
+      
+      <!-- Skills container -->
+      <div style="font:400 10.5px 'IBM Plex Mono',monospace;color:var(--mid);margin-bottom:8px;letter-spacing:0.06em">ACQUIRED COMPETENCIES:</div>
+      <div id="modal-card-skills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px"></div>
+
+      <!-- Action buttons -->
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px">
+        <button id="modal-card-hires" onclick="openCertLightbox(active3DCertIndex)" style="display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:99px;background:var(--ink);color:var(--bg);border:none;cursor:pointer;font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:0.04em">
+          <span>OPEN FULL VIEW (HIGH-RES) ↗</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </button>
+        <button onclick="close3DCertModal()" style="padding:11px 22px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:500 11.5px 'IBM Plex Mono',monospace">
+          BACK TO SITE (ESC)
+        </button>
+      </div>
+
+      <!-- Interaction hints -->
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:rgba(141,139,134,0.65);line-height:1.6">
+        💡 Move cursor to tilt in 3D · Scroll mouse wheel to browse 10 certificates · Spacebar to flip
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- 3B. FULLSCREEN HIGH-RES CERTIFICATE LIGHTBOX MODAL       -->
+<!-- ======================================================== -->
+<div id="fullscreen-cert-lightbox" class="cert-lightbox-overlay" style="display:none;" onclick="handleLightboxClick(event)">
+  <!-- Floating Top Guide Banner -->
+  <div class="lightbox-guide-banner">
+    <span style="color:#ffffff;font-weight:600">FULL VIEW</span> · <span>CLICK ANY SIDE (LEFT / RIGHT / TOP / BOTTOM) TO RETURN TO SITE</span> · <span>ESC TO CLOSE</span>
+  </div>
+
+  <!-- Close Button / Back to Site -->
+  <button class="lightbox-close-btn" onclick="closeCertLightbox(true)" title="Back to Site (ESC)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+    <span>BACK TO SITE (ESC)</span>
+  </button>
+
+  <!-- Left / Right Navigation Arrows in Full View -->
+  <button class="lightbox-nav-btn prev" onclick="event.stopPropagation(); prevLightboxCert();" aria-label="Previous Certificate" title="Previous Certificate (←)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="lightbox-nav-btn next" onclick="event.stopPropagation(); nextLightboxCert();" aria-label="Next Certificate" title="Next Certificate (→)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+
+  <!-- Centered Image Container (Surrounded on all sides by clickable backdrop) -->
+  <div class="lightbox-content-box">
+    <div id="lightbox-card-frame" class="lightbox-card-frame" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Certificate Full View" class="lightbox-image">
+    </div>
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- 4. SCRIPTS: AI HERO ANIMATIONS + 3D VOLUMETRIC CARDS    -->
+<!-- ======================================================== -->
+<script src="/hero-ai.js" defer></script>
+
+<!-- ======================================================== -->
+<!-- 5. 3D VOLUMETRIC CARD ENGINE & CAROUSEL SCRIPT           -->
+<!-- ======================================================== -->
+<script>
+const CERTIFICATES = [
+  {
+    number: "CERT-2026-0419-01",
+    name: "ALBAKHSH KHAN",
+    cvv: "PYTHON",
+    date: "04/26",
+    issuer: "AI FOR TECHIES",
+    mentor: "ADITYA KACHAVE",
+    title: "Python Using AI Workshop",
+    subtitle: "AI for Techies · Aditya Kachave",
+    badge: "Verified Credential",
+    image: "/assets/certificates/01-python-workshop.png",
+    category: "workshops",
+    skills: ["Python", "Interactive Visualizations", "AI Code Debugging", "Rapid Scripting"],
+    desc: "Mastered high-velocity algorithmic scripting in Python leveraging AI accelerators. Constructed interactive visualization workflows in minutes and automated real-time code debugging cycles."
+  },
+  {
+    number: "CERT-2026-0510-02",
+    name: "ALBAKHSH KHAN",
+    cvv: "CHATGPT",
+    date: "05/26",
+    issuer: "BE10X EXECUTIVE",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "AI Tools & ChatGPT Workshop",
+    subtitle: "be10x · 10x Productivity Architecture",
+    badge: "Executive Workshop",
+    image: "/assets/certificates/02-ai-tools-workshop.jpg",
+    category: "workshops",
+    skills: ["Prompt Engineering", "Presentations in 5 min", "Data Analysis in 30 min", "10-min Code & Debug"],
+    desc: "Scaled operational productivity by an order of magnitude. Formulated prompt engineering patterns that collapsed traditional multi-hour analytical workflows into sub-30 minute iterations."
+  },
+  {
+    number: "CERT-2026-0611-03",
+    name: "ALBAKHSH KHAN",
+    cvv: "GENAI",
+    date: "06/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Certified AI Foundations & Tools Specialist",
+    subtitle: "be10x · ISO & DPIIT Recognized",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/03-ai-foundations.jpg",
+    category: "workshops",
+    skills: ["The AI Generalist Mindset", "GenAI Ecosystem Deep Dive", "AI Research Tools", "10x Productivity Systems"],
+    desc: "Developed the foundational cognitive framework of an AI Generalist. Mastered the generative ecosystem, advanced reasoning architectures, and research augmentation workflows."
+  },
+  {
+    number: "CERT-2026-0611-04",
+    name: "ALBAKHSH KHAN",
+    cvv: "PRODUCT",
+    date: "06/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Phase 1.2: Build Products & Launch an AI Business",
+    subtitle: "be10x · GenAI Concepts & Monetization",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/04-build-products-business.jpg",
+    category: "products",
+    skills: ["GenAI Concepts", "Product Building", "AI Monetization", "LinkedIn Growth Architecture"],
+    desc: "Commercializing generative technology: rapid MVP release cycles, AI monetization models, and organic distribution loops."
+  },
+  {
+    number: "CERT-2026-0611-05",
+    name: "ALBAKHSH KHAN",
+    cvv: "N8N-MCP",
+    date: "06/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Phase 1.3: AI Agents & Automation Systems",
+    subtitle: "be10x · n8n, Multi-Agent & Real-Time MCP",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/05-ai-agents-automation.jpg",
+    category: "agents",
+    skills: ["n8n Workflow Automation", "Build Your Own AI Employee", "Smart Voice Agents & MCP", "Customer Support Agent with RAG"],
+    desc: "Deep implementation of autonomous multi-agent systems using n8n, custom Tool Callers (MCP), real-time Voice AI interfaces, and Retrieval-Augmented Generation (RAG) knowledge retrieval."
+  },
+  {
+    number: "CERT-2026-0703-06",
+    name: "ALBAKHSH KHAN",
+    cvv: "TECH101",
+    date: "07/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Certified AI Product Development Professional",
+    subtitle: "be10x · Venture Creation & Tech 101",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/06-product-dev-pro.jpg",
+    category: "products",
+    skills: ["Make Money using AI", "LinkedIn Optimization with AI", "Product Building & Tech 101"],
+    desc: "Certified mastery in translating emergent generative intelligence into commercially viable software products with robust backend architecture and defensible moats."
+  },
+  {
+    number: "CERT-2026-0729-07",
+    name: "ALBAKHSH KHAN",
+    cvv: "DATA-AI",
+    date: "07/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Certified AI-Powered Data Analytics Specialist",
+    subtitle: "be10x · Advanced Excel & Storytelling",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/07-data-analytics-specialist.jpg",
+    category: "analytics",
+    skills: ["AI-Driven Data Intelligence", "Automated Analytics Pipelines", "AI-Powered Decks & Storytelling"],
+    desc: "Bridged raw data lakes into executive decision matrices. Automated analytics pipelines, converted complex telemetry into actionable intelligence, and synthesized automated narrative decks."
+  },
+  {
+    number: "CERT-2026-0729-08",
+    name: "ALBAKHSH KHAN",
+    cvv: "ATS-JOB",
+    date: "07/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Career Readiness Using AI",
+    subtitle: "be10x · Professional Positioning",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/08-career-readiness.jpg",
+    category: "products",
+    skills: ["ATS-Friendly Resume Writing", "Interview Prep Using AI", "Agentic Job Hunting Pipeline"],
+    desc: "Engineered automated agentic pipelines to monitor hiring platforms, tailor hyper-contextualized resumes with verified ATS compliance, and simulate rigorous technical interview scenarios."
+  },
+  {
+    number: "CERT-2026-0729-09",
+    name: "ALBAKHSH KHAN",
+    cvv: "LEAD-AI",
+    date: "07/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Certified in AI Strategy, Branding & Leadership",
+    subtitle: "be10x · Enterprise AI Culture & Media",
+    badge: "Certificate of Mastery",
+    image: "/assets/certificates/09-strategy-branding-leadership.jpg",
+    category: "products",
+    skills: ["AI Powered Image & Video Generation", "AI in Business Communication", "Team Leadership"],
+    desc: "Executive leadership in deploying AI culture across distributed teams. Integrated high-fidelity visual and video generation pipelines for branding, enterprise messaging, and product storytelling."
+  },
+  {
+    number: "CERT-2026-0729-10",
+    name: "ALBAKHSH KHAN",
+    cvv: "CAPSTONE",
+    date: "07/26",
+    issuer: "BE10X ACCELERATOR",
+    mentor: "A. GOENKA & A. KACHAVE (IIT KGP)",
+    title: "Capstone Project — AI Mastery",
+    subtitle: "be10x · Flagship Multi-Agent System",
+    badge: "Flagship Deployment",
+    image: "/assets/certificates/10-capstone-project.jpg",
+    category: "agents",
+    skills: ["Real-World Problem Framing", "AI System Design", "Workflow Automation (n8n)", "End-to-End Solution Deployment"],
+    desc: "Culminating flagship capstone. Formulated an industrial friction problem, engineered a multi-agent orchestration architecture with dynamic tool routing, deployed an automated n8n execution pipeline, and delivered a production solution with live telemetry."
+  }
+];
+window.CERTIFICATES = CERTIFICATES;
+</script>
+
+<!-- ======================================================== -->
+<!-- 5. THREE.JS CONCAVE CYLINDER CAROUSEL & LUXURY ENGINES    -->
+<!-- ======================================================== -->
+<script>
+window.currentGalleryMode = 'dolly';
+window.switchGalleryMode = function(mode) {
+  window.currentGalleryMode = mode;
+  const dollyStage = document.getElementById('dolly-gallery-stage');
+  const concaveCanvas = document.getElementById('concave-carousel-canvas');
+  const concaveLabels = document.getElementById('concave-labels-layer');
+  const btnDolly = document.getElementById('mode-btn-dolly');
+  const btnConcave = document.getElementById('mode-btn-concave');
+
+  if (mode === 'dolly') {
+    if (dollyStage) dollyStage.style.display = 'block';
+    if (concaveCanvas) concaveCanvas.style.display = 'none';
+    if (concaveLabels) concaveLabels.style.display = 'none';
+    if (btnDolly) {
+      btnDolly.classList.add('active');
+      btnDolly.style.borderColor = 'rgba(226,232,245,0.45)';
+      btnDolly.style.color = '#f4f1ea';
+    }
+    if (btnConcave) {
+      btnConcave.classList.remove('active');
+      btnConcave.style.borderColor = '';
+      btnConcave.style.color = '';
+    }
+    if (window.__dollyGallery) {
+      window.__dollyGallery.wakeUp();
+    }
+  } else {
+    if (dollyStage) dollyStage.style.display = 'none';
+    if (concaveCanvas) concaveCanvas.style.display = 'block';
+    if (concaveLabels) concaveLabels.style.display = 'block';
+    if (btnDolly) {
+      btnDolly.classList.remove('active');
+      btnDolly.style.borderColor = '';
+      btnDolly.style.color = '';
+    }
+    if (btnConcave) {
+      btnConcave.classList.add('active');
+      btnConcave.style.borderColor = 'rgba(226,232,245,0.45)';
+      btnConcave.style.color = '#f4f1ea';
+    }
+    if (window.__carouselInstance) {
+      window.__carouselInstance.onResize();
+      window.__carouselInstance.tick();
+    }
+  }
+};
+</script>
+<script type="module" src="/src/concave-carousel.ts"></script>
+<script type="module" src="/src/dolly-gallery.ts"></script>
+<script type="module" src="/src/tile-reveal.ts"></script>
+<script type="module" src="/src/shatter-type.ts"></script>
+<script type="module" src="/src/arc-cursor.ts"></script>
+<script type="module" src="/src/therma-motion.ts"></script>
+<script type="module" src="/src/liquid-chrome-hero.ts"></script>
+
+<!-- ======================================================== -->
+<!-- 6. MODAL 3D VOLUMETRIC CARD INSPECTOR ENGINE             -->
+<!-- ======================================================== -->
+<script>
+/* -----------------------------------------------------------
+   C. MODAL 3D VOLUMETRIC CARD INSPECTOR ENGINE
+----------------------------------------------------------- */
+let active3DCertIndex = 0;
+let isCardFlipped = false;
+let flipRotation = 0;
+let targetFlipRotation = 0;
+const modalMouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+const modalOverlay = document.getElementById('modal-overlay');
+const modal3DCard = document.getElementById('modal-3d-card');
+const cardShine = document.getElementById('card-shine');
+
+let modalAnimId = 0;
+
+window.open3DCertModal = function(index) {
+  active3DCertIndex = (index + CERTIFICATES.length) % CERTIFICATES.length;
+  isCardFlipped = false;
+  flipRotation = 0;
+  targetFlipRotation = 0;
+  populateModalData(active3DCertIndex);
+  modalOverlay.classList.add('open');
+
+  // LOCK BODY AND HTML SCROLLING
+  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
+
+  cancelAnimationFrame(modalAnimId);
+  modalAnimId = requestAnimationFrame(updateModal3DLoop);
+};
+
+window.close3DCertModal = function() {
+  modalOverlay.classList.remove('open');
+  const lb = document.getElementById('fullscreen-cert-lightbox');
+  if (lb) lb.classList.remove('active');
+  window.__certLightboxOpen = false;
+  if (window.__dollyGallery) {
+    window.__dollyGallery.wakeUp();
+  }
+
+  // RESTORE BODY AND HTML SCROLLING
+  document.body.style.overflow = '';
+  document.documentElement.style.overflow = '';
+
+  cancelAnimationFrame(modalAnimId);
+};
+
+/* -----------------------------------------------------------
+   FULLSCREEN HIGH-RES CERTIFICATE LIGHTBOX ENGINE
+   Ultra-Smooth 120 FPS Composited Entrance & Exit
+   Clicking ANY random side (left, right, top, bottom) returns to site
+----------------------------------------------------------- */
+let lightboxCertIndex = 0;
+let lastLightboxTriggerTime = 0;
+
+window.openCertLightbox = function(idx) {
+  const now = Date.now();
+  if (now - lastLightboxTriggerTime < 250) return;
+  lastLightboxTriggerTime = now;
+
+  lightboxCertIndex = (idx !== undefined && idx !== null ? idx : active3DCertIndex);
+  lightboxCertIndex = (lightboxCertIndex + CERTIFICATES.length) % CERTIFICATES.length;
+  window.__certLightboxOpen = true;
+
+  updateLightboxContent(true);
+
+  const lb = document.getElementById('fullscreen-cert-lightbox');
+  if (lb) {
+    lb.style.display = 'flex';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        lb.classList.add('active');
+      });
+    });
+  }
+  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
+};
+
+window.closeCertLightbox = function(returnAllTheWayToSite = true) {
+  const lb = document.getElementById('fullscreen-cert-lightbox');
+  if (lb) {
+    lb.classList.remove('active');
+    setTimeout(() => {
+      if (!lb.classList.contains('active')) {
+        lb.style.display = 'none';
+      }
+    }, 280);
+  }
+  window.__certLightboxOpen = false;
+
+  if (window.__dollyGallery) {
+    window.__dollyGallery.wakeUp();
+  }
+
+  if (returnAllTheWayToSite) {
+    modalOverlay.classList.remove('open');
+    cancelAnimationFrame(modalAnimId);
+  }
+  document.body.style.overflow = '';
+  document.documentElement.style.overflow = '';
+};
+
+window.handleLightboxClick = function(e) {
+  const frame = document.getElementById('lightbox-card-frame');
+  if (frame && (frame === e.target || frame.contains(e.target))) {
+    return;
+  }
+  if (e.target.closest && e.target.closest('.lightbox-nav-btn, .lightbox-close-btn')) {
+    return;
+  }
+  // Clicked on ANY random side around certificate: left, right, top, bottom -> RETURN TO SITE SMOOTHLY
+  closeCertLightbox(true);
+};
+
+window.updateLightboxContent = function(instant = true) {
+  const data = CERTIFICATES[lightboxCertIndex];
+  if (!data) return;
+  const img = document.getElementById('lightbox-img');
+  if (img) img.src = data.image;
+  const caption = document.getElementById('lightbox-caption');
+  if (caption) {
+    const num = String(lightboxCertIndex + 1).padStart(2, '0');
+    caption.textContent = `[ CREDENTIAL ${num} / ${CERTIFICATES.length} ] · ${data.title} · ${data.issuer}`;
+  }
+  const idxEl = document.getElementById('c-status-idx');
+  if (idxEl) {
+    const num = String(lightboxCertIndex + 1).padStart(2, '0');
+    idxEl.textContent = `${num} / ${String(CERTIFICATES.length).padStart(2, '0')}`;
+  }
+  if (window.__dollyGallery) {
+    window.__dollyGallery.jumpTo(lightboxCertIndex, instant);
+  }
+};
+
+window.nextLightboxCert = function() {
+  lightboxCertIndex = (lightboxCertIndex + 1) % CERTIFICATES.length;
+  updateLightboxContent(true);
+  if (modalOverlay.classList.contains('open')) {
+    active3DCertIndex = lightboxCertIndex;
+    populateModalData(active3DCertIndex);
+  }
+};
+
+window.prevLightboxCert = function() {
+  lightboxCertIndex = (lightboxCertIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
+  updateLightboxContent(true);
+  if (modalOverlay.classList.contains('open')) {
+    active3DCertIndex = lightboxCertIndex;
+    populateModalData(active3DCertIndex);
+  }
+};
+
+// Delegated click listener for 3D modal: clicking any side around certificate closes and returns to site
+modalOverlay.addEventListener('click', e => {
+  if (modal3DCard && (modal3DCard === e.target || modal3DCard.contains(e.target))) {
+    return;
+  }
+  const infoPanel = document.querySelector('.modal-info-panel');
+  if (infoPanel && infoPanel.contains(e.target)) {
+    if (e.target.closest && e.target.closest('button, a, input, select, textarea, .modal-nav-btn')) {
+      return;
+    }
+  }
+  close3DCertModal();
+});
+
+window.toggleCardFlip = function() {
+  isCardFlipped = !isCardFlipped;
+  targetFlipRotation = isCardFlipped ? 180 : 0;
+};
+
+window.prev3DCert = function() {
+  active3DCertIndex = (active3DCertIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
+  populateModalData(active3DCertIndex);
+};
+
+window.next3DCert = function() {
+  active3DCertIndex = (active3DCertIndex + 1) % CERTIFICATES.length;
+  populateModalData(active3DCertIndex);
+};
+
+// Modal Wheel Scroll Navigation (CRITICAL FIX)
+let modalWheelCooldown = 0;
+modalOverlay.addEventListener('wheel', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  const now = performance.now();
+  if (now - modalWheelCooldown < 160) return;
+  if (Math.abs(e.deltaY) > 6 || Math.abs(e.deltaX) > 6) {
+    if (e.deltaY > 0 || e.deltaX > 0) {
+      next3DCert();
+    } else {
+      prev3DCert();
+    }
+    modalWheelCooldown = now;
+  }
+}, { passive: false });
+
+// Modal Touch Swiping
+let modalTouchStartX = 0;
+let modalTouchStartY = 0;
+modalOverlay.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    modalTouchStartX = e.touches[0].clientX;
+    modalTouchStartY = e.touches[0].clientY;
+  }
+}, { passive: true });
+
+modalOverlay.addEventListener('touchend', e => {
+  if (e.changedTouches.length === 1) {
+    const dx = e.changedTouches[0].clientX - modalTouchStartX;
+    const dy = e.changedTouches[0].clientY - modalTouchStartY;
+    if (Math.abs(dx) > 35) {
+      if (dx < 0) next3DCert(); else prev3DCert();
+    } else if (Math.abs(dy) > 35) {
+      if (dy < 0) next3DCert(); else prev3DCert();
+    }
+  }
+}, { passive: true });
+
+function populateModalData(idx) {
+  const data = CERTIFICATES[idx];
+  if (!data) return;
+
+  // Front face
+  document.getElementById('card-front-img').src = data.image;
+  document.getElementById('card-front-badge').textContent = data.badge.toUpperCase();
+
+  // Back face
+  document.getElementById('card-back-blur-bg').style.backgroundImage = `url('${data.image}')`;
+  document.getElementById('card-back-number').textContent = data.number;
+  document.getElementById('card-back-holder').textContent = data.name;
+  document.getElementById('card-back-issuer').textContent = data.issuer;
+  document.getElementById('card-back-cvv').textContent = 'CVV: ' + data.cvv;
+
+  // Details
+  const paddedIdx = String(idx + 1).padStart(2, '0');
+  document.getElementById('modal-card-meta').textContent = `[ CREDENTIAL ${paddedIdx} / ${CERTIFICATES.length} ] · ${data.issuer} · MENTORS: ${data.mentor}`;
+  document.getElementById('modal-card-title').textContent = data.title;
+  document.getElementById('modal-card-desc').textContent = data.desc;
+
+  const skillsBox = document.getElementById('modal-card-skills');
+  skillsBox.innerHTML = '';
+  data.skills.forEach(s => {
+    const badge = document.createElement('span');
+    badge.className = 'cert-badge';
+    badge.textContent = s;
+    skillsBox.appendChild(badge);
+  });
+}
+
+modalOverlay.addEventListener('mousemove', e => {
+  const cardRect = modal3DCard.getBoundingClientRect();
+  const cardCenterX = cardRect.left + cardRect.width / 2;
+  const cardCenterY = cardRect.top + cardRect.height / 2;
+  const rx = (e.clientX - cardCenterX) / (window.innerWidth * 0.45);
+  const ry = (e.clientY - cardCenterY) / (window.innerHeight * 0.45);
+  modalMouse.targetX = Math.max(-1, Math.min(1, rx));
+  modalMouse.targetY = Math.max(-1, Math.min(1, ry));
+});
+
+function updateModal3DLoop() {
+  if (modalOverlay.classList.contains('open')) {
+    // Parallax damping
+    modalMouse.x += (modalMouse.targetX - modalMouse.x) * 0.08;
+    modalMouse.y += (modalMouse.targetY - modalMouse.y) * 0.08;
+
+    // Smooth flip interpolation
+    flipRotation += (targetFlipRotation - flipRotation) * 0.12;
+
+    const tiltX = -modalMouse.y * 14;
+    const tiltY = modalMouse.x * 16;
+    const totalY = flipRotation + tiltY;
+
+    modal3DCard.style.transform = `rotateY(${totalY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateZ(-2deg)`;
+
+    // Dynamic glare position
+    const shineX = ((modalMouse.x + 1) / 2) * 100;
+    const shineY = ((-modalMouse.y + 1) / 2) * 100;
+    cardShine.style.background = `radial-gradient(circle at ${shineX}% ${shineY}%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 60%)`;
+
+    modalAnimId = requestAnimationFrame(updateModal3DLoop);
+  }
+}
+
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('fullscreen-cert-lightbox');
+  const isLbOpen = lb && lb.classList.contains('active');
+
+  if (e.key === 'Escape') {
+    if (isLbOpen) {
+      closeCertLightbox(true);
+    } else {
+      close3DCertModal();
+    }
+  }
+
+  if (isLbOpen) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextLightboxCert();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevLightboxCert();
+    return;
+  }
+
+  if (modalOverlay.classList.contains('open')) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next3DCert();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev3DCert();
+    if (e.key === ' ') { e.preventDefault(); toggleCardFlip(); }
+  }
+});
+
+// WhatsApp Instant Submission Handler
+window.handleWhatsAppFormSubmit = function(e) {
+  if (e) e.preventDefault();
+  const name = document.getElementById('contact-name')?.value?.trim() || '';
+  const email = document.getElementById('contact-email')?.value?.trim() || '';
+  const scope = document.getElementById('contact-scope')?.value?.trim() || '';
+
+  const message = `Hi Albakhsh,\n\nI am contacting you from your portfolio regarding an AI project inquiry:\n\n*Client Details:*\n👤 *Name:* ${name || 'N/A'}\n✉️ *Email:* ${email || 'N/A'}\n\n*Project Scope / Objectives:*\n${scope || 'N/A'}\n\nLooking forward to connecting!`;
+
+  const encoded = encodeURIComponent(message);
+  const url = `https://wa.me/918437415396?text=${encoded}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+};
+</script>
+
+<!-- Floating WhatsApp Quick Connect Button -->
+<a href="https://wa.me/918437415396?text=Hi%20Albakhsh%2C%20I%20would%20like%20to%20discuss%20an%20AI%20project." target="_blank" rel="noopener noreferrer" id="floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="floating-whatsapp-text">WHATSAPP</span>
+</a>
+
+</body>
+</html>
