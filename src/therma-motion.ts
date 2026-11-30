@@ -223,7 +223,9 @@ export class ThermaMotionEngine {
 
     const pulseBtn = document.createElement('button');
     pulseBtn.className = 'therma-pulse-btn';
-    pulseBtn.innerHTML = '<span>⚡ PULSE</span>';
+    const pulseSpan = document.createElement('span');
+    pulseSpan.textContent = '⚡ PULSE';
+    pulseBtn.appendChild(pulseSpan);
     pulseBtn.title = 'Trigger Cybernetic Energy Shockwave';
     pulseBtn.onclick = () => {
       (window as any).__liquidChromeHero?.triggerLiquidRipple();

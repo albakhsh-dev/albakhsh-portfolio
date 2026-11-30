@@ -399,7 +399,7 @@ export class ConcaveCarouselScene {
   }
 
   buildLabels() {
-    this.labelsLayer.innerHTML = '';
+    this.labelsLayer.replaceChildren();
     CERTS.forEach((cert, i) => {
       const el = document.createElement('div');
       el.className = 'concave-3d-label';
@@ -415,14 +415,18 @@ export class ConcaveCarouselScene {
       el.style.transition = 'opacity 0.2s ease';
       el.style.display = 'none'; // Initially hidden until projected into place by tick()
 
-      el.innerHTML = `
-        <div class="c-title" style="font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;font-weight:600;color:#ffffff;letter-spacing:-0.015em;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,0.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;">
-          ${cert.title}
-        </div>
-        <div class="c-sub" style="font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;font-size:12.5px;font-weight:400;color:#9ca3af;letter-spacing:0.01em;line-height:1.35;margin-top:3px;text-shadow:0 2px 8px rgba(0,0,0,0.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;">
-          ${cert.subtitle}
-        </div>
-      `;
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'c-title';
+      titleDiv.style.cssText = "font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;font-weight:600;color:#ffffff;letter-spacing:-0.015em;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,0.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;";
+      titleDiv.textContent = cert.title;
+
+      const subDiv = document.createElement('div');
+      subDiv.className = 'c-sub';
+      subDiv.style.cssText = "font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;font-size:12.5px;font-weight:400;color:#9ca3af;letter-spacing:0.01em;line-height:1.35;margin-top:3px;text-shadow:0 2px 8px rgba(0,0,0,0.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;";
+      subDiv.textContent = cert.subtitle;
+
+      el.appendChild(titleDiv);
+      el.appendChild(subDiv);
 
       this.labelsLayer.appendChild(el);
       this.labelElements.push(el);
@@ -432,7 +436,7 @@ export class ConcaveCarouselScene {
   buildDots() {
     const dotsRow = document.getElementById('carousel-dots-row');
     if (!dotsRow) return;
-    dotsRow.innerHTML = '';
+    dotsRow.replaceChildren();
     CERTS.forEach((_, i) => {
       const dot = document.createElement('button');
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');

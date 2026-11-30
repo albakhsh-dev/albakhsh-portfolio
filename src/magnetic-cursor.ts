@@ -251,30 +251,33 @@ export class CyberneticAICursor {
     // 1. Crosshair
     this.crosshair = document.createElement('div');
     this.crosshair.className = 'ai-crosshair';
-    this.crosshair.innerHTML = `
-      <span class="ai-cross-h"></span>
-      <span class="ai-cross-v"></span>
-      <span class="ai-cross-center"></span>
-    `;
+    const crossH = document.createElement('span');
+    crossH.className = 'ai-cross-h';
+    const crossV = document.createElement('span');
+    crossV.className = 'ai-cross-v';
+    const crossCenter = document.createElement('span');
+    crossCenter.className = 'ai-cross-center';
+    this.crosshair.append(crossH, crossV, crossCenter);
 
     // 2. 4 Brackets
     this.brackets = document.createElement('div');
     this.brackets.className = 'ai-brackets';
-    this.brackets.innerHTML = `
-      <span class="ai-bracket tl"></span>
-      <span class="ai-bracket tr"></span>
-      <span class="ai-bracket bl"></span>
-      <span class="ai-bracket br"></span>
-    `;
+    ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
+      const bracket = document.createElement('span');
+      bracket.className = `ai-bracket ${pos}`;
+      this.brackets.appendChild(bracket);
+    });
 
     // 3. Telemetry HUD Tag
     this.hudTag = document.createElement('div');
     this.hudTag.className = 'ai-hud-tag';
-    this.hudTag.innerHTML = `
-      <span class="tag-status">●</span>
-      <span class="tag-label">AI.SYS</span>
-    `;
-    this.tagText = this.hudTag.querySelector('.tag-label') as HTMLElement;
+    const tagStatus = document.createElement('span');
+    tagStatus.className = 'tag-status';
+    tagStatus.textContent = '●';
+    this.tagText = document.createElement('span');
+    this.tagText.className = 'tag-label';
+    this.tagText.textContent = 'AI.SYS';
+    this.hudTag.append(tagStatus, this.tagText);
 
     this.container.appendChild(this.brackets);
     this.container.appendChild(this.crosshair);

@@ -92,7 +92,7 @@ export class DollyGalleryEngine {
   }
 
   private createDom() {
-    this.container.innerHTML = '';
+    this.container.replaceChildren();
     // Do NOT set data-lenis-prevent by default so the page scrolls completely normally
     this.container.removeAttribute('data-lenis-prevent');
     this.container.style.perspective = `${this.perspective}px`;
@@ -734,7 +734,7 @@ export class DollyGalleryEngine {
     // Update dots row if available
     const dotsRow = document.getElementById('carousel-dots-row');
     if (dotsRow && dotsRow.children.length === 0) {
-      dotsRow.innerHTML = '';
+      dotsRow.replaceChildren();
       for (let i = 0; i < total; i++) {
         const dot = document.createElement('button');
         dot.className = 'carousel-dot';

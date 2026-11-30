@@ -107,7 +107,7 @@
   });
 
   function drawEdges(){
-    svg.innerHTML = '';
+    svg.replaceChildren();
     const rect = container.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
@@ -192,7 +192,7 @@
   cursor.className = 'term-cursor';
 
   function renderBatch(batch, animateLast){
-    terminal.innerHTML = '';
+    terminal.replaceChildren();
     batch.forEach(function(line, idx){
       const row = document.createElement('div');
       row.className = 'term-line ' + line.type;
@@ -406,7 +406,7 @@
 
   // Build character spans with initial veiled/smoke state
   function buildCharSpans(el, text, isGradient){
-    el.innerHTML = '';
+    el.replaceChildren();
     const wrapper = isGradient ? document.createElement('em') : el;
     if(isGradient) el.appendChild(wrapper);
 
