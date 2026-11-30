@@ -163,6 +163,24 @@ export class ShatterTypeEngine {
     }, { rootMargin: '80px 0px 80px 0px' });
 
     observer.observe(this.canvas);
+
+    window.addEventListener('portfolio:themechange', (e: Event) => {
+      const detail = (e as CustomEvent<{ theme?: string }>).detail;
+      this.setTheme(detail?.theme === 'light' ? 'light' : 'dark');
+    });
+
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+      this.textColor = '#090d16';
+    }
+  }
+
+  setTheme(theme: 'dark' | 'light') {
+    this.textColor = theme === 'light' ? '#090d16' : '#FFFFFF';
+    this.prepareTextCanvas();
+    this.generateShards();
+    if (this.state === 'assembled') {
+      this.requestTick();
+    }
   }
 
   handleResize() {
@@ -197,14 +215,20 @@ export class ShatterTypeEngine {
 
     tCtx.scale(this.dpr, this.dpr);
 
-    const fontSize = Math.round(this.h * 0.84);
+    let fontSize = Math.round(this.h * 0.82);
     tCtx.font = `900 ${fontSize}px ${this.fontFamily}`;
+    const maxTextWidth = this.w * 0.92;
+    const measured = tCtx.measureText(this.text).width;
+    if (measured > maxTextWidth && measured > 0) {
+      fontSize = Math.floor(fontSize * (maxTextWidth / measured));
+      tCtx.font = `900 ${fontSize}px ${this.fontFamily}`;
+    }
     tCtx.textAlign = 'center';
     tCtx.textBaseline = 'middle';
 
-    tCtx.shadowColor = 'rgba(0, 0, 0, 0.75)';
-    tCtx.shadowBlur = 18;
-    tCtx.shadowOffsetY = 4;
+    tCtx.shadowColor = this.textColor === '#090d16' ? 'rgba(9, 13, 22, 0.12)' : 'rgba(0, 0, 0, 0.75)';
+    tCtx.shadowBlur = this.textColor === '#090d16' ? 8 : 18;
+    tCtx.shadowOffsetY = this.textColor === '#090d16' ? 2 : 4;
 
     tCtx.fillStyle = this.textColor;
     tCtx.fillText(this.text, this.w / 2, this.h / 2);

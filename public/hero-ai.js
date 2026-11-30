@@ -310,12 +310,17 @@
       if(n.pulse > 0) n.pulse -= .022;
     });
 
-    // Subtle silver/cyan spokes
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const accentColor = isLight ? '#0284c7' : '#00f0ff';
+
+    // Subtle silver/cyan (or charcoal/sky in light mode) spokes
     nodes.forEach(function(n){
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(n.x, n.y);
-      ctx.strokeStyle = n.active ? 'rgba(0, 240, 255, 0.55)' : 'rgba(226, 232, 245, 0.14)';
+      ctx.strokeStyle = n.active
+        ? (isLight ? 'rgba(2, 132, 199, 0.72)' : 'rgba(0, 240, 255, 0.55)')
+        : (isLight ? 'rgba(15, 23, 42, 0.16)' : 'rgba(226, 232, 245, 0.14)');
       ctx.lineWidth = n.active ? 1.2 : 0.7;
       ctx.stroke();
     });
@@ -327,20 +332,20 @@
 
       if(n.active || pulsed){
         const grad = ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*4.2);
-        grad.addColorStop(0, 'rgba(0, 240, 255, 0.38)');
-        grad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+        grad.addColorStop(0, isLight ? 'rgba(2, 132, 199, 0.28)' : 'rgba(0, 240, 255, 0.38)');
+        grad.addColorStop(1, isLight ? 'rgba(2, 132, 199, 0)' : 'rgba(0, 240, 255, 0)');
         ctx.beginPath(); ctx.arc(n.x, n.y, r*4.2, 0, Math.PI*2);
         ctx.fillStyle = grad; ctx.fill();
       }
 
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI*2);
-      ctx.fillStyle = n.active ? '#00f0ff' : '#0f1422';
+      ctx.fillStyle = n.active ? accentColor : (isLight ? '#090d16' : '#0f1422');
       ctx.fill();
-      ctx.strokeStyle = n.active ? '#8be9ff' : 'rgba(226, 232, 245, 0.55)';
+      ctx.strokeStyle = n.active ? (isLight ? '#0369a1' : '#8be9ff') : (isLight ? 'rgba(15, 23, 42, 0.5)' : 'rgba(226, 232, 245, 0.55)');
       ctx.lineWidth = 1.1;
       ctx.stroke();
 
-      ctx.fillStyle = n.active ? '#f4f1ea' : 'rgba(226, 232, 245, 0.78)';
+      ctx.fillStyle = n.active ? (isLight ? '#090d16' : '#f4f1ea') : (isLight ? 'rgba(15, 23, 42, 0.78)' : 'rgba(226, 232, 245, 0.78)');
       ctx.font = (n.active ? '600' : '400') + ' 9px "IBM Plex Mono", monospace';
 
       let lx = n.x;
@@ -361,16 +366,16 @@
       ctx.fillText(n.label, lx, ly);
     });
 
-    // Glowing Platinum Hub Core
+    // Glowing Platinum Hub Core (or Black Hub Core in light mode)
     const hubGrad = ctx.createRadialGradient(cx,cy,0,cx,cy,20);
-    hubGrad.addColorStop(0,'rgba(226, 232, 245, 0.45)');
-    hubGrad.addColorStop(0.5,'rgba(0, 240, 255, 0.14)');
-    hubGrad.addColorStop(1,'rgba(226, 232, 245, 0)');
+    hubGrad.addColorStop(0, isLight ? 'rgba(15, 23, 42, 0.25)' : 'rgba(226, 232, 245, 0.45)');
+    hubGrad.addColorStop(0.5, isLight ? 'rgba(2, 132, 199, 0.14)' : 'rgba(0, 240, 255, 0.14)');
+    hubGrad.addColorStop(1, isLight ? 'rgba(15, 23, 42, 0)' : 'rgba(226, 232, 245, 0)');
     ctx.beginPath(); ctx.arc(cx,cy,20,0,Math.PI*2);
     ctx.fillStyle = hubGrad; ctx.fill();
 
     ctx.beginPath(); ctx.arc(cx,cy,5.5,0,Math.PI*2);
-    ctx.fillStyle = '#f8fafc'; ctx.fill();
+    ctx.fillStyle = isLight ? '#090d16' : '#f8fafc'; ctx.fill();
   }
 
   let isConstellationVisible = false;
@@ -391,6 +396,7 @@
   }, { rootMargin: '80px 0px 80px 0px' });
 
   constellationObs.observe(canvas);
+  window.addEventListener('portfolio:themechange', function(){ draw(); });
 })();
 
 /* ── E. VOLUMETRIC SMOKE EMERGENCE ENGINE (ONE-TIME ENTRANCE) ── */

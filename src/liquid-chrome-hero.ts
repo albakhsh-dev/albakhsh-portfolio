@@ -56,7 +56,13 @@ export class LiquidChromeHero {
 
   // Mouse interaction & fluid shockwave state
   private mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  private mouseNDC = new THREE.Vector2(99, 99);
+  private targetMouseNDC = new THREE.Vector2(99, 99);
+  private hoverActive = 0;
+  private targetHoverActive = 0;
   private ripple = { strength: 0 };
+  private isLightTheme = false;
+  private isPageHidden = false;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -190,30 +196,31 @@ export class LiquidChromeHero {
     }
     this.morphStates[2] = m2;
 
-    // Mode 3: Skills — Bio-Polyhedron Matrix / Neural Constellation
+    // Mode 3: Skills — 3D Torus Knot & Polyhedron Neural Matrix
     const m3 = new Float32Array(count * 3);
-    const verts = [
-      new THREE.Vector3(1, 1, 0), new THREE.Vector3(-1, 1, 0), new THREE.Vector3(1, -1, 0), new THREE.Vector3(-1, -1, 0),
-      new THREE.Vector3(1, 0, 1), new THREE.Vector3(-1, 0, 1), new THREE.Vector3(1, 0, -1), new THREE.Vector3(-1, 0, -1),
-      new THREE.Vector3(0, 1, 1), new THREE.Vector3(0, -1, 1), new THREE.Vector3(0, 1, -1), new THREE.Vector3(0, -1, -1),
-    ];
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      if (i < 2700) {
-        const vA = verts[i % verts.length];
-        const vB = verts[(i * 7 + 1) % verts.length];
-        const alpha = Math.random();
-        const pt = new THREE.Vector3().lerpVectors(vA, vB, alpha).multiplyScalar(2.6);
-        m3[i3] = pt.x + (Math.random() - 0.5) * 0.2;
-        m3[i3 + 1] = pt.y + (Math.random() - 0.5) * 0.2;
-        m3[i3 + 2] = pt.z + (Math.random() - 0.5) * 0.2;
+      if (i < 2600) {
+        // (p=2, q=3) 3D Trefoil Torus Knot made of silver dots
+        const t = (i / 2600) * Math.PI * 2;
+        const tubeR = 0.24;
+        const tubeA = (i * 1.61803398875) * Math.PI * 2;
+        const p = 2;
+        const q = 3;
+        const r = 1.9 + 0.72 * Math.cos(q * t);
+        const cx = r * Math.cos(p * t);
+        const cy = 0.92 * Math.sin(q * t);
+        const cz = r * Math.sin(p * t);
+        m3[i3] = cx + Math.cos(tubeA) * tubeR;
+        m3[i3 + 1] = cy + Math.sin(tubeA) * tubeR;
+        m3[i3 + 2] = cz + Math.sin(tubeA + t) * tubeR;
       } else {
-        const r = Math.random() * 1.6;
+        const rad = 0.6 + Math.random() * 1.1;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        m3[i3] = r * Math.sin(phi) * Math.cos(theta);
-        m3[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-        m3[i3 + 2] = r * Math.cos(phi);
+        m3[i3] = rad * Math.sin(phi) * Math.cos(theta);
+        m3[i3 + 1] = rad * Math.sin(phi) * Math.sin(theta);
+        m3[i3 + 2] = rad * Math.cos(phi);
       }
     }
     this.morphStates[3] = m3;
@@ -249,8 +256,35 @@ export class LiquidChromeHero {
     }
     this.morphStates[5] = m5;
 
-    // Mode 6: Contact — Gravitational Singularity Vortex / Transmission Portal
+    // Mode 6: Thoughts — 3D Geodesic Orbital Lattice
     const m6 = new Float32Array(count * 3);
+    const icoVerts = [
+      new THREE.Vector3(1, 1, 0), new THREE.Vector3(-1, 1, 0), new THREE.Vector3(1, -1, 0), new THREE.Vector3(-1, -1, 0),
+      new THREE.Vector3(1, 0, 1), new THREE.Vector3(-1, 0, 1), new THREE.Vector3(1, 0, -1), new THREE.Vector3(-1, 0, -1),
+      new THREE.Vector3(0, 1, 1), new THREE.Vector3(0, -1, 1), new THREE.Vector3(0, 1, -1), new THREE.Vector3(0, -1, -1),
+    ];
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      if (i < 2600) {
+        const vA = icoVerts[i % icoVerts.length];
+        const vB = icoVerts[(i * 7 + 1) % icoVerts.length];
+        const alpha = Math.random();
+        const pt = new THREE.Vector3().lerpVectors(vA, vB, alpha).multiplyScalar(2.4);
+        m6[i3] = pt.x + (Math.random() - 0.5) * 0.16;
+        m6[i3 + 1] = pt.y + (Math.random() - 0.5) * 0.16;
+        m6[i3 + 2] = pt.z + (Math.random() - 0.5) * 0.16;
+      } else {
+        const ang = ((i - 2600) / (count - 2600)) * Math.PI * 2;
+        const rad = 3.2 + (Math.random() - 0.5) * 0.25;
+        m6[i3] = rad * Math.cos(ang);
+        m6[i3 + 1] = Math.sin(ang * 3) * 0.4;
+        m6[i3 + 2] = rad * Math.sin(ang);
+      }
+    }
+    this.morphStates[6] = m6;
+
+    // Mode 7: Contact — Gravitational Singularity Vortex / Transmission Portal
+    const m7 = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
       const u = Math.random();
@@ -258,11 +292,11 @@ export class LiquidChromeHero {
       const theta = (2.8 / (r + 0.3)) + Math.random() * Math.PI * 2;
       const y = -Math.exp(-r * 1.1) * 1.45;
 
-      m6[i3] = r * Math.cos(theta);
-      m6[i3 + 1] = y + (Math.random() - 0.5) * 0.12;
-      m6[i3 + 2] = r * Math.sin(theta);
+      m7[i3] = r * Math.cos(theta);
+      m7[i3 + 1] = y + (Math.random() - 0.5) * 0.12;
+      m7[i3 + 2] = r * Math.sin(theta);
     }
-    this.morphStates[6] = m6;
+    this.morphStates[7] = m7;
   }
 
   // --------------------------------------------------------------------------
@@ -314,6 +348,10 @@ export class LiquidChromeHero {
         uScale: { value: 0.85 },
         uOpacity: { value: 1.0 },
         uElectricBlue: { value: new THREE.Color('#00f0ff') },
+        uMouseNDC: { value: new THREE.Vector2(99, 99) },
+        uAspect: { value: window.innerWidth / Math.max(1, window.innerHeight) },
+        uHoverActive: { value: 0.0 },
+        uThemeLight: { value: 0.0 },
       },
       vertexShader: `
         uniform float uTime;
@@ -321,6 +359,9 @@ export class LiquidChromeHero {
         uniform float uScatter;
         uniform float uRippleStrength;
         uniform float uScale;
+        uniform vec2 uMouseNDC;
+        uniform float uAspect;
+        uniform float uHoverActive;
 
         attribute vec3 aTargetPos;
         attribute float aSize;
@@ -414,6 +455,22 @@ export class LiquidChromeHero {
 
           // Accurate View-Space Transformation
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+
+          // Antigravity Mouse Cursor Repulsion (gently pushes particles away from cursor)
+          if (uHoverActive > 0.005) {
+            vec4 probeClip = projectionMatrix * mvPosition;
+            vec2 probeNDC = probeClip.xy / max(0.001, probeClip.w);
+            vec2 delta = (probeNDC - uMouseNDC) * vec2(uAspect, 1.0);
+            float distMouse = length(delta);
+            float repelRadius = 0.36;
+            if (distMouse < repelRadius) {
+              float falloff = pow(1.0 - distMouse / repelRadius, 2.0);
+              vec2 pushDir = distMouse > 0.0005 ? (delta / distMouse) : vec2(0.0, 1.0);
+              mvPosition.xy += pushDir * falloff * 1.15 * uHoverActive;
+              mvPosition.z += falloff * 0.45 * uHoverActive;
+            }
+          }
+
           vWorldPos = (modelMatrix * vec4(pos, 1.0)).xyz;
           vColor = aColor;
           vScatter = uScatter;
@@ -429,6 +486,7 @@ export class LiquidChromeHero {
       fragmentShader: `
         uniform float uOpacity;
         uniform vec3 uElectricBlue;
+        uniform float uThemeLight;
 
         varying vec3 vColor;
         varying float vScatter;
@@ -450,20 +508,25 @@ export class LiquidChromeHero {
           vec3 halfVec = normalize(keyLight + viewDir);
           float spec = pow(max(dot(N, halfVec), 0.0), 28.0);
 
-          vec3 baseColor = vColor;
-          vec3 silver = baseColor * (0.35 + 0.65 * NdotL);
-          vec3 highlight = vec3(1.0, 1.0, 1.0) * spec * 1.8;
-
-          // Soft electric-cyan rim fresnel on the sphere silhouette
           float rim = pow(dist * 2.0, 3.0);
-          vec3 cyanGlow = uElectricBlue * rim * (0.35 + vScatter * 0.45);
-
-          vec3 finalColor = silver + highlight + cyanGlow;
-
-          // Soft anti-aliased edge
           float alpha = smoothstep(0.5, 0.25, dist) * uOpacity;
 
-          gl_FragColor = vec4(finalColor, alpha * 0.92);
+          if (uThemeLight > 0.5) {
+            // Platinum White Theme: Crisp Black / Obsidian 3D Spheres
+            vec3 blackCore = mix(vec3(0.03, 0.05, 0.09), vec3(0.16, 0.22, 0.30), NdotL * 0.45);
+            vec3 sheen = vec3(0.32, 0.42, 0.54) * spec * 0.65;
+            vec3 skyRim = vec3(0.01, 0.52, 0.78) * rim * (0.28 + vScatter * 0.35);
+            vec3 darkColor = blackCore + sheen + skyRim;
+            gl_FragColor = vec4(darkColor, alpha * 0.90);
+          } else {
+            // Obsidian Dark Theme: Metallic Silver Dots
+            vec3 baseColor = vColor;
+            vec3 silver = baseColor * (0.35 + 0.65 * NdotL);
+            vec3 highlight = vec3(1.0, 1.0, 1.0) * spec * 1.8;
+            vec3 cyanGlow = uElectricBlue * rim * (0.35 + vScatter * 0.45);
+            vec3 finalColor = silver + highlight + cyanGlow;
+            gl_FragColor = vec4(finalColor, alpha * 0.92);
+          }
         }
       `,
       transparent: true,
@@ -509,7 +572,7 @@ export class LiquidChromeHero {
   private scrollTicking = false;
 
   private cacheOffsets() {
-    const sections = ['ai-hero', 'about', 'certificates', 'skills', 'capstone', 'timeline', 'contact'];
+    const sections = ['ai-hero', 'about', 'certificates', 'skills', 'capstone', 'timeline', 'thoughts', 'contact'];
     this.cachedSectionOffsets = [];
     for (let i = 0; i < sections.length; i++) {
       const el = document.getElementById(sections[i]);
@@ -529,11 +592,34 @@ export class LiquidChromeHero {
       const ry = (e.clientY / window.innerHeight - 0.5) * 2.0;
       this.mouse.targetX = rx * 0.45;
       this.mouse.targetY = ry * 0.35;
+      this.targetMouseNDC.set(rx, -ry);
+      this.targetHoverActive = 1.0;
     }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      this.targetHoverActive = 0.0;
+    });
 
     window.addEventListener('click', () => {
       this.triggerLiquidRipple();
     });
+
+    document.addEventListener('visibilitychange', () => {
+      this.isPageHidden = document.hidden;
+      if (!this.isPageHidden) {
+        this.clock.getDelta();
+      }
+    });
+
+    window.addEventListener('portfolio:themechange', (e: Event) => {
+      const detail = (e as CustomEvent<{ theme?: string }>).detail;
+      this.setTheme(detail?.theme === 'light' ? 'light' : 'dark');
+    });
+
+    const initialTheme = document.documentElement.getAttribute('data-theme');
+    if (initialTheme === 'light') {
+      this.setTheme('light');
+    }
 
     const scheduleScroll = () => {
       if (!this.scrollTicking) {
@@ -695,8 +781,23 @@ export class LiquidChromeHero {
         this.targetRotSpeed.z = 0.20;
         break;
 
+      case 'thoughts':
+        // Mode 6: 3D Geodesic Orbital Lattice (Behind Latest Thoughts cards)
+        this.targetPos.x = isMobile ? 0 : -0.4;
+        this.targetPos.y = 0.05;
+        this.targetPos.z = -2.2;
+        this.targetScale = isMobile ? 0.62 : 0.72;
+        this.targetOpacity = 0.42;
+        this.targetBaseRot.x = 0.35;
+        this.targetBaseRot.y = 0.2;
+        this.targetBaseRot.z = 0.25;
+        this.targetRotSpeed.x = 0.16;
+        this.targetRotSpeed.y = 0.34;
+        this.targetRotSpeed.z = 0.14;
+        break;
+
       case 'contact':
-        // Mode 6: Gravitational Singularity Vortex / Transmission Portal (Behind frosted card)
+        // Mode 7: Gravitational Singularity Vortex / Transmission Portal (Behind frosted card)
         this.targetPos.x = 0;
         this.targetPos.y = -0.10;
         this.targetPos.z = -2.0;
@@ -710,6 +811,14 @@ export class LiquidChromeHero {
         this.targetRotSpeed.z = 0.0;
         break;
     }
+  }
+
+  public setTheme(theme: 'dark' | 'light') {
+    this.isLightTheme = theme === 'light';
+    if (!this.pointsMaterial) return;
+    this.pointsMaterial.uniforms.uThemeLight.value = this.isLightTheme ? 1.0 : 0.0;
+    this.pointsMaterial.blending = this.isLightTheme ? THREE.NormalBlending : THREE.AdditiveBlending;
+    this.pointsMaterial.needsUpdate = true;
   }
 
   public triggerLiquidRipple(strength = 1.0) {
@@ -728,12 +837,15 @@ export class LiquidChromeHero {
 
   private onResize() {
     const width = window.innerWidth;
-    const height = window.innerHeight;
+    const height = Math.max(1, window.innerHeight);
 
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    if (this.pointsMaterial?.uniforms?.uAspect) {
+      this.pointsMaterial.uniforms.uAspect.value = width / height;
+    }
   }
 
   public skipToHero() {
@@ -759,11 +871,18 @@ export class LiquidChromeHero {
   // --------------------------------------------------------------------------
   private animate = () => {
     this.animId = requestAnimationFrame(this.animate);
+    if (this.isPageHidden) return;
 
-    const delta = this.clock.getDelta();
+    const delta = Math.min(0.05, this.clock.getDelta());
     const elapsedTime = this.clock.getElapsedTime();
 
     this.pointsMaterial.uniforms.uTime.value = elapsedTime;
+
+    // Smooth mouse cursor repulsion uniforms
+    this.mouseNDC.lerp(this.targetMouseNDC, 0.14);
+    this.hoverActive += (this.targetHoverActive - this.hoverActive) * 0.1;
+    this.pointsMaterial.uniforms.uMouseNDC.value.copy(this.mouseNDC);
+    this.pointsMaterial.uniforms.uHoverActive.value = this.hoverActive;
 
     // Advance mode progress and compute organic scatter & magnetic reassembly curve
     let scatter = 0.0;

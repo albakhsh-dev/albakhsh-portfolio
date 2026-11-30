@@ -105,8 +105,28 @@ export class ArcCursorEngine {
     this.createCanvas();
     this.setupEvents();
 
+    window.addEventListener('portfolio:themechange', (e: Event) => {
+      const detail = (e as CustomEvent<{ theme?: string }>).detail;
+      this.setTheme(detail?.theme === 'light' ? 'light' : 'dark');
+    });
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+      this.setTheme('light');
+    }
+
     this.tick = this.tick.bind(this);
     this.animId = requestAnimationFrame(this.tick);
+  }
+
+  public setTheme(theme: 'dark' | 'light') {
+    if (theme === 'light') {
+      this.mode = 'ink';
+      this.primaryColor = '#090d16';
+      this.secondaryColor = '#0284c7';
+    } else {
+      this.mode = 'glow';
+      this.primaryColor = '#e2e8f5';
+      this.secondaryColor = '#b0b8c8';
+    }
   }
 
   private injectStyles() {
@@ -207,7 +227,7 @@ export class ArcCursorEngine {
       .cert-filter, .cert-filter *,
       .cert-scrubber-track, .cert-scrubber-track *,
       .cert-wheel-badge, .cert-wheel-badge *,
-      .metric-card, .timeline-item, .skill-card-tile,
+      .metric-card, .timeline-item, .skill-card-tile, .skill-cat-card, .thought-card, .social-pill, .theme-btn, .theme-btn *,
       .stage-nav-arrow, .stage-nav-arrow *,
       .carousel-status-pill, .carousel-status-pill *,
       .carousel-pill-arrow, .carousel-pill-arrow *,
@@ -417,7 +437,7 @@ export class ArcCursorEngine {
         this.ctx.stroke();
 
         // Pass B: Hot Radiant Core (shares identical precomputed path!)
-        this.ctx.strokeStyle = isMain ? '#ffffff' : color;
+        this.ctx.strokeStyle = isMain ? (isDarkMode ? '#ffffff' : '#090d16') : color;
         this.ctx.lineWidth = strokeW * flk;
         this.ctx.globalAlpha = (isMain ? 0.95 : 0.75) * flk;
         this.ctx.stroke();
@@ -429,13 +449,14 @@ export class ArcCursorEngine {
       const pulse = 1 + Math.sin(timestamp * 0.014) * 0.22;
       const clickMul = this.isMouseDown ? 1.7 : 1.0;
       const scale = clickMul;
+      const coreColor = isDarkMode ? '#ffffff' : '#090d16';
 
       // Outer Plasma Corona
       this.ctx.save();
       this.ctx.shadowColor = this.primaryColor;
-      this.ctx.shadowBlur = this.glow * 1.4;
+      this.ctx.shadowBlur = this.glow * (isDarkMode ? 1.4 : 0.6);
       this.ctx.fillStyle = this.primaryColor;
-      this.ctx.globalAlpha = 0.55;
+      this.ctx.globalAlpha = isDarkMode ? 0.55 : 0.35;
       this.ctx.beginPath();
       this.ctx.arc(this.mouseX, this.mouseY, 5 * pulse * scale, 0, Math.PI * 2);
       this.ctx.fill();
@@ -443,8 +464,8 @@ export class ArcCursorEngine {
 
       // Energetic Ring
       this.ctx.save();
-      this.ctx.shadowColor = '#ffffff';
-      this.ctx.shadowBlur = 10;
+      this.ctx.shadowColor = coreColor;
+      this.ctx.shadowBlur = isDarkMode ? 10 : 4;
       this.ctx.strokeStyle = this.secondaryColor;
       this.ctx.lineWidth = 1.3;
       this.ctx.globalAlpha = 0.85;
@@ -453,11 +474,11 @@ export class ArcCursorEngine {
       this.ctx.stroke();
       this.ctx.restore();
 
-      // Overdrive White Center
+      // Overdrive Center
       this.ctx.save();
-      this.ctx.fillStyle = '#ffffff';
-      this.ctx.shadowColor = '#ffffff';
-      this.ctx.shadowBlur = 12;
+      this.ctx.fillStyle = coreColor;
+      this.ctx.shadowColor = coreColor;
+      this.ctx.shadowBlur = isDarkMode ? 12 : 4;
       this.ctx.globalAlpha = 0.98;
       this.ctx.beginPath();
       this.ctx.arc(this.mouseX, this.mouseY, 2.2 * scale, 0, Math.PI * 2);

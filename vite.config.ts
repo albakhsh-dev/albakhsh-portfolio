@@ -69,5 +69,13 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-three': ['three'],
+          'vendor-motion': ['gsap', 'lenis'],
+        },
+      },
+    },
   },
 })

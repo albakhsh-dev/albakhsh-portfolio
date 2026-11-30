@@ -3,20 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Albakhsh Khan — AI Generalist Portfolio</title>
-  <meta name="description" content="Albakhsh Khan — AI Generalist specializing in AI Agents, n8n Automation, AI Products, and Intelligent Systems. Certified by be10x & AI for Techies.">
-  
+  <title>Al Bakhsh — Full-Stack Developer &amp; AI Systems Portfolio</title>
+  <meta name="description" content="Al Bakhsh — Full-Stack Developer specializing in performant, scalable, and visually stunning web experiences, AI agents, and automation systems.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    :root{--bg:#07080c;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);--cyan:#00f0ff;--lime:#ccff00}
+    :root{
+      --bg:#07080c;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);--cyan:#00f0ff;--lime:#ccff00;
+      --surface:rgba(12,15,24,0.78);--card-solid:#0d0e12;--card-border:rgba(226,232,245,0.14);
+      --accent:#00f0ff;--accent-ink:#05060a;--accent-glow:rgba(0,240,255,0.28);
+    }
+    html[data-theme="light"]{
+      --bg:#f8fafc;--ink:#090d16;--mid:#475569;--line:rgba(15,23,42,0.14);--cyan:#0284c7;--lime:#0f172a;
+      --surface:rgba(255,255,255,0.88);--card-solid:#ffffff;--card-border:rgba(15,23,42,0.14);
+      --accent:#0284c7;--accent-ink:#ffffff;--accent-glow:rgba(2,132,199,0.22);
+    }
     *{box-sizing:border-box;margin:0;padding:0}
-    html{background:var(--bg);scroll-behavior:smooth}
-    body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    html{background:var(--bg);scroll-behavior:smooth;transition:background-color .3s ease,color .3s ease}
+    body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s ease,color .3s ease}
 
-    /* ── Option A: Technical AI Blueprint Grid + Crosshairs + Ambient Glow ── */
+    /* ── Technical AI Blueprint Grid + Crosshairs + Ambient Glow ── */
     #blueprint-backdrop{
       position:fixed;
       inset:0;
@@ -27,6 +36,7 @@
       overflow:hidden;
       background:var(--bg);
       transform:translateZ(0);
+      transition:background-color .3s ease;
     }
     .bp-glow{
       position:absolute;
@@ -42,6 +52,15 @@
     .bp-glow-3{
       background:radial-gradient(ellipse 68% 46% at 45% 94%, rgba(140,175,220,0.065) 0%, transparent 70%);
     }
+    html[data-theme="light"] .bp-glow-1{
+      background:radial-gradient(ellipse 60% 55% at 14% 16%, rgba(15,23,42,0.05) 0%, transparent 74%);
+    }
+    html[data-theme="light"] .bp-glow-2{
+      background:radial-gradient(ellipse 52% 52% at 78% 52%, rgba(2,132,199,0.07) 0%, transparent 72%);
+    }
+    html[data-theme="light"] .bp-glow-3{
+      background:radial-gradient(ellipse 68% 46% at 45% 94%, rgba(15,23,42,0.04) 0%, transparent 70%);
+    }
     .bp-grid{
       position:absolute;
       inset:0;
@@ -53,6 +72,11 @@
       -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 45%, rgba(0,0,0,0.96) 28%, rgba(0,0,0,0.38) 76%, transparent 100%);
       mask-image:radial-gradient(ellipse 88% 82% at 50% 45%, rgba(0,0,0,0.96) 28%, rgba(0,0,0,0.38) 76%, transparent 100%);
     }
+    html[data-theme="light"] .bp-grid{
+      background-image:
+        linear-gradient(to right, rgba(15,23,42,0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15,23,42,0.055) 1px, transparent 1px);
+    }
     .bp-crosshairs{
       position:absolute;
       inset:0;
@@ -61,6 +85,9 @@
       background-position:0 0;
       -webkit-mask-image:radial-gradient(ellipse 82% 76% at 50% 46%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,0.3) 72%, transparent 100%);
       mask-image:radial-gradient(ellipse 82% 76% at 50% 46%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,0.3) 72%, transparent 100%);
+    }
+    html[data-theme="light"] .bp-crosshairs{
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M48.5 44.5v8M44.5 48.5h8' stroke='rgba(15,23,42,0.20)' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
     }
     
     /* Interactive Elements Cursor Pointer Enforcement (Hand cursor on hover) */
@@ -87,16 +114,73 @@
     #ai-hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background:transparent}
     #hero-canvas{display:none}
     #liquid-chrome-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
-    #hero-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:26px 32px;z-index:20;pointer-events:none}
-    #hero-nav .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:.09em;color:var(--ink);text-decoration:none;pointer-events:auto}
+    #hero-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 32px;z-index:30;pointer-events:none}
+    #hero-nav .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:.09em;color:var(--ink);text-decoration:none;pointer-events:auto;flex-shrink:0}
     #hero-nav .logo svg{width:22px;height:18px;fill:var(--ink)}
-    #hero-nav .acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
-    #hero-nav .acts a{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid rgba(244,241,234,.55);border-radius:99px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.06em;transition:background .2s,color .2s}
-    #hero-nav .acts a:hover{background:var(--ink);color:var(--bg)}
+    #hero-nav .nav-links{display:flex;align-items:center;gap:20px;pointer-events:auto}
+    #hero-nav .nav-links a{font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);text-decoration:none;transition:color .2s}
+    #hero-nav .nav-links a:hover{color:var(--ink)}
+    @media(max-width:980px){#hero-nav .nav-links{display:none}}
+    #hero-nav .acts{display:flex;align-items:center;gap:10px;pointer-events:auto}
+    #hero-nav .acts a{display:flex;align-items:center;gap:8px;height:34px;padding:0 15px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.06em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+    #hero-nav .acts a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     #hero-nav .acts a i{width:6px;height:6px;border-radius:50%;background:currentColor}
     #hero-nav .acts a b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
-    #hero-center{position:relative;z-index:20;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;width:100%;padding:0 24px}
-    #hero-eyebrow{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#00f0ff;margin-bottom:20px;text-shadow:0 0 16px rgba(0,240,255,.5)}
+    /* Theme Switcher Pill (Obsidian Dark <-> Platinum White) */
+    .theme-switcher{
+      display:inline-flex;
+      align-items:center;
+      gap:3px;
+      padding:3px;
+      border-radius:99px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+    .theme-btn{
+      border:none;
+      background:transparent;
+      color:var(--mid);
+      font:600 10px 'IBM Plex Mono',monospace;
+      letter-spacing:.06em;
+      padding:6px 11px;
+      border-radius:99px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      transition:background .22s ease,color .22s ease,box-shadow .22s ease;
+    }
+    .theme-btn:hover{color:var(--ink)}
+    .theme-btn.active{
+      background:var(--ink);
+      color:var(--bg);
+      box-shadow:0 2px 12px rgba(0,0,0,.22);
+    }
+    @media(max-width:600px){
+      #hero-nav{padding:16px 14px;gap:8px}
+      #hero-nav .logo{font-size:15px;gap:6px}
+      #hero-nav .acts{gap:6px}
+      #hero-nav .acts a{height:30px;padding:0 11px;font-size:10.5px;gap:6px}
+      #hero-nav .acts a.nav-dossier-link{display:none}
+      .theme-btn{padding:5px 8px}
+      .theme-btn span.theme-label-long{display:none}
+    }
+    #hero-center{position:relative;z-index:20;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;width:100%;padding:90px 24px 0}
+    #hero-center::before{
+      content:'';
+      position:absolute;
+      inset:40px auto 0 auto;
+      width:min(860px,94vw);
+      background:radial-gradient(ellipse 68% 64% at 50% 48%, rgba(7,8,12,0.58) 0%, rgba(7,8,12,0.28) 55%, transparent 80%);
+      pointer-events:none;
+      z-index:-1;
+    }
+    html[data-theme="light"] #hero-center::before{
+      background:radial-gradient(ellipse 68% 64% at 50% 48%, rgba(248,250,252,0.72) 0%, rgba(248,250,252,0.35) 55%, transparent 80%);
+    }
+    #hero-eyebrow{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;text-shadow:0 0 16px var(--accent-glow)}
     
     /* ── Shatter Type Engine for Hero Name (React Bits Pro) ─── */
     #shatter-hero-container{
@@ -105,10 +189,13 @@
       flex-direction:column;
       align-items:center;
       justify-content:center;
-      margin-bottom:24px;
+      margin-bottom:18px;
       user-select:none;
       z-index:25;
-      filter:drop-shadow(0 6px 32px rgba(0,0,0,.95));
+      filter:drop-shadow(0 6px 32px rgba(0,0,0,.65));
+    }
+    html[data-theme="light"] #shatter-hero-container{
+      filter:drop-shadow(0 6px 20px rgba(9,13,22,.12));
     }
     .shatter-canvas-wrapper{
       position:relative;
@@ -119,18 +206,29 @@
     }
     #shatter-type-canvas{
       display:block;
-      width:clamp(340px,84vw,1060px);
-      height:clamp(110px,17.5vw,210px);
+      width:min(92vw,1060px);
+      height:clamp(88px,17vw,204px);
       touch-action:none;
     }
 
-    #hero-role{font:400 clamp(14px,1.4vw,20px) 'Inter Tight',sans-serif;letter-spacing:.01em;color:#f4f1ea;margin-bottom:48px;text-shadow:0 2px 18px rgba(0,0,0,.9)}
-    #hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;z-index:25}
-    #hero-cta a{display:flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:99px;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:all .22s}
-    #hero-cta .cta-primary{background:#00f0ff;color:#050508;font-weight:700;box-shadow:0 4px 20px rgba(0,240,255,.5)}
-    #hero-cta .cta-primary:hover{background:#ccff00;color:#0a0a0b;box-shadow:0 4px 24px rgba(204,255,0,.6)}
-    #hero-cta .cta-ghost{background:#0e121c;color:#f4f1ea;border:1px solid rgba(0,240,255,.45)}
-    #hero-cta .cta-ghost:hover{background:rgba(0,240,255,.15);border-color:#00f0ff;color:#00f0ff}
+    #hero-role{
+      max-width:820px;
+      font:500 clamp(18px,2.15vw,27px) 'Inter Tight',sans-serif;
+      line-height:1.38;
+      letter-spacing:-.02em;
+      color:var(--ink);
+      margin-bottom:36px;
+      text-shadow:0 2px 18px rgba(0,0,0,.75);
+    }
+    html[data-theme="light"] #hero-role{text-shadow:none}
+    #hero-role strong{color:var(--accent);font-weight:700}
+    #hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;z-index:25}
+    #hero-cta a{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 26px;border-radius:99px;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-decoration:none;cursor:pointer;transition:transform .22s ease,background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
+    #hero-cta a:hover{transform:translateY(-2px)}
+    #hero-cta .cta-primary{background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 6px 24px var(--accent-glow)}
+    #hero-cta .cta-primary:hover{background:var(--ink);color:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+    #hero-cta .cta-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    #hero-cta .cta-ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
     /* ── Three-panel showcase below hero name (Separated Floating Glass Cards) ─── */
     #hero-panels{position:relative;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:1180px;margin:56px auto 0;background:transparent;border:none;border-radius:0;overflow:visible;transform:translateZ(0)}
@@ -237,7 +335,7 @@
       #hero-panels{grid-template-columns:1fr;max-width:560px;gap:16px;margin-top:36px}
     }
     @media(max-width:760px){
-      #hero-nav{padding:18px}
+      #hero-nav{padding:16px 14px}
       .hero-panel{padding:20px 18px}
       #hero-name{font-size:clamp(44px,13vw,80px)}
     }
@@ -1581,6 +1679,355 @@
       background:rgba(244,241,234,.08);
     }
 
+    /* ── CATEGORIZED 3-CARD SKILLS LAYOUT ────────────────────── */
+    .skills-3grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:24px;
+      margin-bottom:120px;
+      position:relative;
+      z-index:2;
+    }
+    @media(max-width:1080px){.skills-3grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.skills-3grid{grid-template-columns:1fr;margin-bottom:84px}}
+    .skill-cat-card{
+      background:var(--surface);
+      border:1px solid var(--card-border);
+      border-radius:18px;
+      padding:28px;
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      box-shadow:0 20px 50px rgba(0,0,0,0.42);
+      transition:transform .28s cubic-bezier(0.16,1,0.3,1),border-color .28s ease,box-shadow .28s ease;
+    }
+    .skill-cat-card:hover{
+      transform:translateY(-6px);
+      border-color:var(--accent);
+      box-shadow:0 26px 56px rgba(0,0,0,0.52),0 0 28px var(--accent-glow);
+    }
+    .skill-cat-header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding-bottom:16px;
+      margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    .skill-cat-icon{
+      width:42px;
+      height:42px;
+      border-radius:11px;
+      background:rgba(0,240,255,0.09);
+      border:1px solid var(--card-border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--accent);
+      flex-shrink:0;
+    }
+    .skill-cat-title{
+      font-size:19px;
+      font-weight:600;
+      letter-spacing:-.02em;
+      color:var(--ink);
+    }
+    .skill-cat-count{
+      font:500 10px 'IBM Plex Mono',monospace;
+      letter-spacing:.08em;
+      color:var(--mid);
+      margin-top:2px;
+    }
+    .skill-chip-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .skill-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 13px;
+      border-radius:10px;
+      background:rgba(226,232,245,0.04);
+      border:1px solid var(--line);
+      font-size:13px;
+      font-weight:500;
+      color:var(--ink);
+      transition:transform .2s ease,border-color .2s ease,background .2s ease;
+    }
+    html[data-theme="light"] .skill-chip{
+      background:rgba(15,23,42,0.04);
+    }
+    .skill-chip:hover{
+      transform:translateY(-2px);
+      border-color:var(--accent);
+      background:rgba(0,240,255,0.08);
+    }
+    .skill-chip svg{
+      width:15px;
+      height:15px;
+      color:var(--accent);
+      flex-shrink:0;
+    }
+
+    /* ── LATEST THOUGHTS (MINI-BLOG) ─────────────────────────── */
+    .thoughts-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:22px;
+      margin-bottom:120px;
+    }
+    @media(max-width:1000px){.thoughts-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:680px){.thoughts-grid{grid-template-columns:1fr;margin-bottom:84px}}
+    .thought-card{
+      background:var(--surface);
+      border:1px solid var(--card-border);
+      border-radius:18px;
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:18px;
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      transition:transform .28s cubic-bezier(0.16,1,0.3,1),border-color .28s ease,box-shadow .28s ease;
+    }
+    .thought-card:hover{
+      transform:translateY(-5px);
+      border-color:var(--accent);
+      box-shadow:0 24px 50px rgba(0,0,0,0.45),0 0 24px var(--accent-glow);
+    }
+    .thought-meta{
+      font:600 10.5px 'IBM Plex Mono',monospace;
+      letter-spacing:.08em;
+      color:var(--accent);
+      text-transform:uppercase;
+    }
+    .thought-title{
+      font-size:19.5px;
+      font-weight:600;
+      letter-spacing:-.02em;
+      line-height:1.3;
+      color:var(--ink);
+      margin-top:10px;
+    }
+    .thought-excerpt{
+      font-size:13.5px;
+      line-height:1.6;
+      color:var(--mid);
+      margin-top:10px;
+    }
+    .thought-read-btn{
+      align-self:flex-start;
+      background:transparent;
+      border:none;
+      padding:0;
+      font:600 12px 'IBM Plex Mono',monospace;
+      letter-spacing:.04em;
+      color:var(--ink);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      cursor:pointer;
+      transition:color .2s ease,transform .2s ease;
+    }
+    .thought-read-btn:hover{
+      color:var(--accent);
+      transform:translateX(3px);
+    }
+
+    /* Article Reader Modal */
+    #article-modal-overlay{
+      position:fixed;
+      inset:0;
+      z-index:10010;
+      background:rgba(3,5,10,0.88);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    #article-modal-overlay.open{display:flex}
+    .article-modal-box{
+      width:100%;
+      max-width:740px;
+      max-height:86vh;
+      overflow-y:auto;
+      background:var(--card-solid);
+      border:1px solid var(--card-border);
+      border-radius:20px;
+      padding:36px;
+      box-shadow:0 32px 84px rgba(0,0,0,0.72);
+    }
+    .article-modal-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      padding-bottom:18px;
+      margin-bottom:22px;
+      border-bottom:1px solid var(--line);
+    }
+    .article-modal-close{
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--ink);
+      padding:7px 14px;
+      border-radius:99px;
+      font:500 11px 'IBM Plex Mono',monospace;
+      cursor:pointer;
+      flex-shrink:0;
+    }
+    .article-modal-close:hover{border-color:var(--accent);color:var(--accent)}
+    .article-section-block{margin-bottom:18px}
+    .article-section-block h4{font-size:15px;font-weight:600;color:var(--accent);margin-bottom:6px}
+    .article-section-block p{font-size:14px;line-height:1.65;color:var(--mid)}
+
+    /* ── SOCIAL LINKS, CONTACT FORM VALIDATION & FOOTER ──────── */
+    .social-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:22px;
+    }
+    .social-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 15px;
+      border-radius:99px;
+      border:1px solid var(--line);
+      background:rgba(226,232,245,0.03);
+      color:var(--ink);
+      text-decoration:none;
+      font:500 11.5px 'IBM Plex Mono',monospace;
+      transition:transform .2s ease,border-color .2s ease,color .2s ease,background .2s ease;
+    }
+    .social-pill:hover{
+      transform:translateY(-2px);
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+    .social-pill svg{width:15px;height:15px;flex-shrink:0}
+    .contact-form-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      margin-top:8px;
+    }
+    .email-submit-btn{
+      background:transparent;
+      color:var(--ink);
+      border:1px solid var(--line);
+      padding:14px 22px;
+      font:600 12px 'IBM Plex Mono',monospace;
+      letter-spacing:.05em;
+      cursor:pointer;
+      border-radius:99px;
+      transition:border-color .2s,color .2s,transform .2s;
+    }
+    .email-submit-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .contact-form-status{
+      font:500 11.5px 'IBM Plex Mono',monospace;
+      min-height:18px;
+    }
+    .contact-form-status.error{color:#ef4444}
+    .contact-form-status.success{color:#10b981}
+
+    .site-footer{
+      margin-top:72px;
+      padding-top:28px;
+      border-top:1px solid var(--line);
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      font:400 12px 'IBM Plex Mono',monospace;
+      color:var(--mid);
+    }
+    .site-footer-links{display:flex;flex-wrap:wrap;gap:18px}
+    .site-footer-links a{color:var(--mid);text-decoration:none;transition:color .2s}
+    .site-footer-links a:hover{color:var(--ink)}
+
+    /* ── PLATINUM WHITE THEME OVERRIDES (BLACK DOTS + CRISP INK) ── */
+    html[data-theme="light"] .hero-panel,
+    html[data-theme="light"] .metric-card,
+    html[data-theme="light"] .stage-card,
+    html[data-theme="light"] .timeline-item,
+    html[data-theme="light"] .contact-wrap,
+    html[data-theme="light"] .dossier-nav a{
+      background:var(--surface);
+      border-color:var(--line);
+      box-shadow:0 16px 38px rgba(15,23,42,0.08);
+    }
+    html[data-theme="light"] .dossier-nav a.active{
+      background:var(--ink);
+      color:var(--bg);
+      border-color:var(--ink);
+    }
+    html[data-theme="light"] .hp-title,
+    html[data-theme="light"] .timeline-content h3,
+    html[data-theme="light"] .stage-title{color:var(--ink)}
+    html[data-theme="light"] .hp-tag,
+    html[data-theme="light"] .agent-window-bar{color:var(--mid)}
+    html[data-theme="light"] .hp-badge{
+      background:rgba(2,132,199,0.1);
+      border-color:rgba(2,132,199,0.3);
+      color:#0369a1;
+    }
+    html[data-theme="light"] .hp-badge i{background:#0284c7;box-shadow:0 0 8px rgba(2,132,199,0.6)}
+    html[data-theme="light"] .n8n-node{
+      background:#ffffff;
+      border-color:rgba(15,23,42,0.18);
+      color:#0f172a;
+    }
+    html[data-theme="light"] .n8n-node.active{
+      background:#e0f2fe;
+      border-color:#0284c7;
+      color:#090d16;
+      box-shadow:0 0 14px rgba(2,132,199,0.22);
+    }
+    html[data-theme="light"] .agent-window{
+      background:#f1f5f9;
+      border-color:rgba(15,23,42,0.12);
+    }
+    html[data-theme="light"] .term-line{color:#1e293b}
+    html[data-theme="light"] .term-line.sys .term-tag{color:#0284c7}
+    html[data-theme="light"] .term-line.act .term-tag{color:#0369a1}
+    html[data-theme="light"] .term-line.res .term-tag{color:#059669}
+    html[data-theme="light"] .carousel-section{
+      background:radial-gradient(ellipse at 50% 15%, #e2e8f0 0%, #f1f5f9 70%, #e2e8f0 100%);
+      border-color:rgba(15,23,42,0.14);
+      box-shadow:0 28px 65px -20px rgba(15,23,42,0.18);
+    }
+    html[data-theme="light"] .cert-btn{
+      background:rgba(15,23,42,0.04);
+      border-color:rgba(15,23,42,0.16);
+      color:#475569;
+    }
+    html[data-theme="light"] .cert-btn.active{
+      background:#090d16;
+      color:#f8fafc;
+      border-color:#090d16;
+    }
+    html[data-theme="light"] .cert-scrubber-track{background:rgba(15,23,42,0.1);border-color:rgba(15,23,42,0.18)}
+    html[data-theme="light"] .cert-status-count{color:#090d16}
+    html[data-theme="light"] .form-group input,
+    html[data-theme="light"] .form-group textarea{
+      background:#ffffff;
+      border-color:rgba(15,23,42,0.18);
+      color:#090d16;
+    }
+    html[data-theme="light"] #floating-whatsapp-btn{
+      background:rgba(255,255,255,0.94);
+      box-shadow:0 10px 28px rgba(15,23,42,0.14);
+    }
+    html[data-theme="light"] .therma-grain-overlay{opacity:0.015}
+
   </style>
 </head>
 <body>
@@ -1603,30 +2050,53 @@
   <canvas id="hero-canvas" style="display:none"></canvas>
 
   <!-- Top Nav -->
-  <nav id="hero-nav">
+  <nav id="hero-nav" aria-label="Primary navigation">
     <a href="#ai-hero" class="logo">
-      <svg viewBox="0 0 22 18"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>
+      <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg>
       ALBAKHSH
     </a>
+    <div class="nav-links">
+      <a href="#certificates">Credentials</a>
+      <a href="#skills">Skills</a>
+      <a href="#capstone">Architecture</a>
+      <a href="#thoughts">Thoughts</a>
+      <a href="#contact">Contact</a>
+    </div>
     <div class="acts">
+      <div class="theme-switcher" role="group" aria-label="Color theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="dark" aria-pressed="true" title="Obsidian Dark with Silver Dots">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label-long">DARK</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" title="Platinum White with Black Dots">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label-long">WHITE</span>
+        </button>
+      </div>
       <a href="#contact"><i></i>LET'S TALK</a>
-      <a href="#portfolio-dossier">DOSSIER<b></b></a>
+      <a href="#portfolio-dossier" class="nav-dossier-link">DOSSIER<b></b></a>
     </div>
   </nav>
 
   <!-- Hero center text -->
   <div id="hero-center">
-    <div id="hero-eyebrow">AI Generalist · Agents · Automation · Products</div>
+    <div id="hero-eyebrow">Full-Stack Developer · AI Systems · 60FPS Web Experiences</div>
     <!-- Shatter Type Hero Name Container -->
     <div id="shatter-hero-container" class="shatter-type-container">
       <div class="shatter-canvas-wrapper">
         <canvas id="shatter-type-canvas" class="shatter-canvas" aria-label="ALBAKHSH"></canvas>
       </div>
     </div>
-    <p id="hero-role">Building autonomous AI systems, n8n pipelines &amp; intelligent products</p>
+    <h1 id="hero-role">Hi, I'm <strong>Al Bakhsh</strong>. I’m a Full-Stack Developer specializing in building performant, scalable, and visually stunning web experiences.</h1>
     <div id="hero-cta">
-      <a href="#certificates" class="cta-primary">VIEW 10 CERTIFICATIONS →</a>
-      <a href="#contact" class="cta-ghost">START A PROJECT</a>
+      <a href="#certificates" class="cta-primary">
+        <span>View My Work</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+      <a href="/assets/Al_Bakhsh_Resume.pdf" download="Al_Bakhsh_Resume.pdf" class="cta-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download Resume</span>
+      </a>
     </div>
   </div>
 
@@ -1692,10 +2162,11 @@
   <nav class="dossier-nav" aria-label="Portfolio sections">
     <a href="#about">01 / ABOUT & PHILOSOPHY</a>
     <a href="#certificates">02 / CONCAVE GALLERY WALL (10)</a>
-    <a href="#skills">03 / SKILLS MATRIX</a>
+    <a href="#skills">03 / ENGINEERING SKILLS</a>
     <a href="#capstone">04 / CAPSTONE ARCHITECTURE</a>
     <a href="#timeline">05 / ACCELERATION TIMELINE</a>
-    <a href="#contact">06 / TRANSMISSION</a>
+    <a href="#thoughts">06 / LATEST THOUGHTS</a>
+    <a href="#contact">07 / TRANSMISSION</a>
   </nav>
 
   <!-- Section 01: Identity & About -->
@@ -1791,105 +2262,79 @@
     </div>
   </section>
 
-  <!-- Section 03: Skills & Systems Matrix (Tile Reveal Flight Grid - Photo 2) -->
+  <!-- Section 03: Categorized Engineering Skills (3-Card Layout) -->
   <section id="skills" style="scroll-margin-top:40px;position:relative;">
-    <div class="section-tag">[ 03 / CAPABILITIES ] <span>10 CORE DISCIPLINARY NODES</span></div>
-    <h2 class="section-title">Skills & Systems Matrix</h2>
+    <div class="section-tag">[ 03 / CAPABILITIES ] <span>CATEGORIZED FULL-STACK MATRIX</span></div>
+    <h2 class="section-title">Engineering Skills</h2>
     <p style="font-size:14px;color:var(--mid);margin-bottom:32px;font-family:'IBM Plex Mono',monospace">
-      Production-tested proficiencies across agentic workflows, LLM systems engineering, and multi-modal autonomous architectures.
+      Core technologies organized across frontend architecture, resilient backend &amp; database systems, and cloud DevOps workflows.
     </p>
 
-    <!-- Exact 10 Skill Tiles from Photo 2 with React Bits Pro Scroll Flight Dynamics -->
-    <div class="skills-tile-grid" id="skills-tile-grid">
-      <div class="skill-card-tile" data-idx="0" data-target-pct="95">
-        <div class="skill-card-header">
-          <span class="skill-card-name">AI Agents & Multi-Agent Swarms</span>
-          <span class="skill-card-level">95%</span>
+    <div class="skills-3grid">
+      <!-- Card 1: Frontend -->
+      <article class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <h3 class="skill-cat-title">Frontend</h3>
+            <div class="skill-cat-count">7 CORE TECHNOLOGIES</div>
+          </div>
         </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Autonomous execution loops, agentic state machines, self-correction algorithms, and tool delegation.</p>
-      </div>
+        <div class="skill-chip-list">
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)"/></svg>React</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 22 20 2 20"/></svg>Next.js</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.8 1.9 1.4 1 1 2.1 2.1 4.6 2.1 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.8-1.9-1.4C15.6 7.1 14.5 6 12 6z"/></svg>Tailwind CSS</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10h4m-2 0v7m4-5c0-1.1.9-2 2-2s2 .9 2 2-.9 1.5-2 2-2 .9-2 2 .9 1 2 1 2-.5 2-1"/></svg>TypeScript</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l1.6 15.5L12 21l6.4-2.5L20 3H4z"/><path d="M8 8h8l-.5 5-3.5 1.2L8.5 13"/></svg>HTML5/CSS3</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 10v5a2 2 0 0 1-2 2m5-6.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5-.7 1.2-1.5 1.5-1.5.7-1.5 1.5.7 1.5 1.5 1.5 1.5-.7 1.5-1.5"/></svg>JavaScript (ES6+)</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14l-7 7h7l-7 9v-7H5l7-9z"/></svg>Framer Motion</span>
+        </div>
+      </article>
 
-      <div class="skill-card-tile" data-idx="1" data-target-pct="96">
-        <div class="skill-card-header">
-          <span class="skill-card-name">n8n Workflow Automation</span>
-          <span class="skill-card-level">96%</span>
+      <!-- Card 2: Backend & Databases -->
+      <article class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          </div>
+          <div>
+            <h3 class="skill-cat-title">Backend &amp; Databases</h3>
+            <div class="skill-cat-count">7 CORE TECHNOLOGIES</div>
+          </div>
         </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Industrial webhook pipelines, asynchronous queue management, conditional error catchers, and API integrations.</p>
-      </div>
+        <div class="skill-chip-list">
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>Node.js</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6m8 14h8"/></svg>Express.js</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Next.js (API Routes)</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C9 6 7 9.5 7 13a5 5 0 0 0 10 0c0-3.5-2-7-5-11z"/><line x1="12" y1="13" x2="12" y2="21"/></svg>MongoDB</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/></svg>PostgreSQL</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>REST APIs</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>WebSockets</span>
+        </div>
+      </article>
 
-      <div class="skill-card-tile" data-idx="2" data-target-pct="92">
-        <div class="skill-card-header">
-          <span class="skill-card-name">Model Context Protocol (MCP)</span>
-          <span class="skill-card-level">92%</span>
+      <!-- Card 3: Tools & DevOps -->
+      <article class="skill-cat-card">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <div>
+            <h3 class="skill-cat-title">Tools &amp; DevOps</h3>
+            <div class="skill-cat-count">6 CORE WORKFLOWS</div>
+          </div>
         </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Client/Server architecture enabling LLMs to safely read environments, query databases, and trigger verified actions.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="3" data-target-pct="90">
-        <div class="skill-card-header">
-          <span class="skill-card-name">RAG Knowledge Systems</span>
-          <span class="skill-card-level">90%</span>
+        <div class="skill-chip-list">
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>Git/GitHub</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="4" height="4"/><rect x="8" y="10" width="4" height="4"/><rect x="13" y="10" width="4" height="4"/><rect x="8" y="5" width="4" height="4"/><path d="M2 15h18c0 3.3-2.7 5-7 5H8c-3.5 0-6-1.7-6-5z"/></svg>Docker</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>AWS</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 4 21 19 3 19"/></svg>Vercel</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Postman</span>
+          <span class="skill-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Agile/Scrum</span>
         </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Vector chunking strategies, hybrid keyword + dense semantic search, embedding index optimization, and hallucination bounds.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="4" data-target-pct="88">
-        <div class="skill-card-header">
-          <span class="skill-card-name">Smart Voice Agents</span>
-          <span class="skill-card-level">88%</span>
-        </div>
-        <div class="skill-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Real-time conversational streaming, sub-second speech-to-text / text-to-speech audio synthesis with natural interruptions.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="5" data-target-pct="95">
-        <div class="skill-card-header">
-          <span class="skill-card-name">Generative AI Ecosystem</span>
-          <span class="skill-card-level">95%</span>
-        </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Deep model ergonomics (Claude, GPT, Gemini, Llama), context caching, token economy budgeting, and temperature tuning.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="6" data-target-pct="94">
-        <div class="skill-card-header">
-          <span class="skill-card-name">Prompt Engineering</span>
-          <span class="skill-card-level">94%</span>
-        </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Few-shot conditioning, structured JSON schema outputs, chain-of-thought routing, and metaprompt frameworks.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="7" data-target-pct="88">
-        <div class="skill-card-header">
-          <span class="skill-card-name">Python Automation</span>
-          <span class="skill-card-level">88%</span>
-        </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Asynchronous scripting, FastAPI endpoints, automated testing harness, and rapid visual data manipulation.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="8" data-target-pct="92">
-        <div class="skill-card-header">
-          <span class="skill-card-name">AI Product Building</span>
-          <span class="skill-card-level">92%</span>
-        </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Zero-to-one MVP scoping, UX design for probabilistic AI outputs, defensible technical moats, and deployment velocity.</p>
-      </div>
-
-      <div class="skill-card-tile" data-idx="9" data-target-pct="90">
-        <div class="skill-card-header">
-          <span class="skill-card-name">AI Image & Video Generation</span>
-          <span class="skill-card-level">90%</span>
-        </div>
-        <div class="skill-card-bar-bg"><div class="skill-card-bar-fill" style="width:0%"></div></div>
-        <p class="skill-card-desc">Diffusion pipelines (Midjourney, Flux), AI video production, storyboard composition, and brand aesthetic direction.</p>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -1965,37 +2410,92 @@
     </div>
   </section>
 
-  <!-- Section 06: Contact -->
+  <!-- Section 06: Latest Thoughts (Mini-Blog) -->
+  <section id="thoughts" style="scroll-margin-top:40px;position:relative;">
+    <div class="section-tag">[ 06 / WRITING ] <span>ENGINEERING NOTES</span></div>
+    <h2 class="section-title">Latest Thoughts</h2>
+    <p style="font-size:14px;color:var(--mid);margin-bottom:32px;font-family:'IBM Plex Mono',monospace">
+      Technical essays on 60FPS WebGL performance, full-stack Next.js architecture, and deterministic AI workflows.
+    </p>
+
+    <div class="thoughts-grid">
+      <article class="thought-card">
+        <div>
+          <div class="thought-meta">PERFORMANCE · 6 MIN READ</div>
+          <h3 class="thought-title">How I Optimized My Portfolio for 60FPS Animations</h3>
+          <p class="thought-excerpt">IntersectionObserver gating, GPU-only transforms, and WebGL shader particle budgets for smooth zero-jank motion.</p>
+        </div>
+        <button type="button" class="thought-read-btn" data-article-id="60fps-animations">Read Article →</button>
+      </article>
+
+      <article class="thought-card">
+        <div>
+          <div class="thought-meta">ARCHITECTURE · 8 MIN READ</div>
+          <h3 class="thought-title">Why I Choose Next.js for Full-Stack Applications</h3>
+          <p class="thought-excerpt">Evaluating Server Components, typed API Route Handlers, edge caching, and unified TypeScript safety at scale.</p>
+        </div>
+        <button type="button" class="thought-read-btn" data-article-id="nextjs-fullstack">Read Article →</button>
+      </article>
+
+      <article class="thought-card">
+        <div>
+          <div class="thought-meta">AI SYSTEMS · 7 MIN READ</div>
+          <h3 class="thought-title">Designing Low-Latency Multi-Agent Pipelines with MCP &amp; n8n</h3>
+          <p class="thought-excerpt">Practical patterns for deterministic tool contracts, retry buffers, and real-time execution telemetry.</p>
+        </div>
+        <button type="button" class="thought-read-btn" data-article-id="mcp-n8n-agents">Read Article →</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 07: Contact & Footer -->
   <section id="contact" style="scroll-margin-top:40px">
-    <div class="section-tag">[ 06 / TRANSMISSION ] <span>CONNECT</span></div>
+    <div class="section-tag">[ 07 / TRANSMISSION ] <span>CONNECT</span></div>
     <h2 class="section-title">Let's Build Autonomous Systems</h2>
 
     <div class="contact-wrap">
       <div>
         <p style="font-size:20px;line-height:1.4;margin-bottom:20px">
-          Ready to deploy production AI agents, automated enterprise pipelines, or data-driven AI software?
+          Ready to deploy scalable full-stack applications, production AI agents, or automated enterprise pipelines?
         </p>
-        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:32px">
-          Reach out directly to discuss architectural consulting, contract engagements, or full-time opportunities.
+        <p style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:24px">
+          Reach out directly to discuss full-time roles, architectural consulting, or contract builds.
         </p>
 
         <div style="display:flex;flex-direction:column;gap:12px;font:400 12px 'IBM Plex Mono',monospace">
           <div><span style="color:var(--mid)">EMAIL:</span> <a href="mailto:na876072@gmail.com" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)">na876072@gmail.com</a></div>
           <div><span style="color:var(--mid)">WHATSAPP:</span> <a href="https://wa.me/918437415396?text=Hello%20Albakhsh%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20explore%20working%20with%20you." target="_blank" rel="noopener noreferrer" style="color:#25D366;text-decoration:none;border-bottom:1px solid rgba(37,211,102,0.4);display:inline-flex;align-items:center;gap:6px"><span>+91 84374 15396</span> <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#25D366;box-shadow:0 0 6px #25D366"></span></a></div>
-          <div><span style="color:var(--mid)">LINKEDIN:</span> <a href="https://www.linkedin.com/in/albakhsh-khan-36a05b3b0/" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)">linkedin.com/in/albakhsh-khan-36a05b3b0</a></div>
-          <div><span style="color:var(--mid)">GITHUB:</span> <a href="https://github.com/albakhsh-dev" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)">github.com/albakhsh-dev</a></div>
+        </div>
+
+        <div class="social-row" aria-label="Social links">
+          <a class="social-pill" href="https://github.com/albakhsh-dev" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="social-pill" href="https://www.linkedin.com/in/albakhsh-khan-36a05b3b0/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05C21.6 8.65 22 11.15 22 14.4V21h-4v-5.8c0-1.38-.03-3.15-1.92-3.15-1.92 0-2.22 1.5-2.22 3.05V21h-4V9z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-pill" href="https://x.com/albakhsh_dev" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>Twitter / X</span>
+          </a>
+          <a class="social-pill" href="mailto:na876072@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email</span>
+          </a>
         </div>
 
         <!-- WhatsApp Quick-Connect Action Card -->
         <a href="https://wa.me/918437415396?text=Hello%20Albakhsh%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20explore%20working%20with%20you." target="_blank" rel="noopener noreferrer" class="whatsapp-action-card">
           <div class="whatsapp-card-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
             </svg>
           </div>
           <div class="whatsapp-card-body">
             <div class="whatsapp-card-title">CHAT ON WHATSAPP</div>
-            <div class="whatsapp-card-desc">Direct 1-on-1 channel for rapid consulting & scope discussions</div>
+            <div class="whatsapp-card-desc">Direct 1-on-1 channel for rapid consulting &amp; scope discussions</div>
           </div>
           <div class="whatsapp-card-arrow">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -2003,10 +2503,10 @@
         </a>
       </div>
 
-      <form id="contact-form" class="contact-form">
+      <form id="contact-form" class="contact-form" novalidate>
         <div class="form-group">
           <label for="contact-name">YOUR NAME</label>
-          <input type="text" id="contact-name" required maxlength="80" autocomplete="name" placeholder="e.g. Elena Rostova">
+          <input type="text" id="contact-name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Elena Rostova">
         </div>
         <div class="form-group">
           <label for="contact-email">EMAIL ADDRESS</label>
@@ -2014,18 +2514,47 @@
         </div>
         <div class="form-group">
           <label for="contact-scope">PROJECT OBJECTIVES / SCOPE</label>
-          <textarea id="contact-scope" rows="4" required maxlength="1000" placeholder="Briefly describe your automation goals, agent system requirements, or product vision..."></textarea>
+          <textarea id="contact-scope" rows="4" required minlength="10" maxlength="1000" placeholder="Briefly describe your full-stack goals, automation pipeline, or product vision..."></textarea>
         </div>
-        <button type="submit" class="whatsapp-main-submit-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          <span>CHAT ON WHATSAPP →</span>
-        </button>
+        <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></div>
+        <div class="contact-form-actions">
+          <button type="submit" class="whatsapp-main-submit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span>CHAT ON WHATSAPP →</span>
+          </button>
+          <button type="button" id="contact-email-submit-btn" class="email-submit-btn">SEND VIA EMAIL ↗</button>
+        </div>
       </form>
     </div>
+
+    <footer class="site-footer">
+      <div>© 2026 Al Bakhsh Khan · Full-Stack Developer &amp; AI Systems Engineer</div>
+      <div class="site-footer-links">
+        <a href="#certificates">Credentials (10)</a>
+        <a href="#skills">Skills</a>
+        <a href="#thoughts">Thoughts</a>
+        <a href="/assets/Al_Bakhsh_Resume.pdf" download="Al_Bakhsh_Resume.pdf">Resume PDF</a>
+      </div>
+    </footer>
   </section>
 </main>
+
+<!-- Latest Thoughts Article Reader Modal -->
+<div id="article-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+  <div class="article-modal-box">
+    <div class="article-modal-head">
+      <div>
+        <div id="article-modal-meta" class="thought-meta" style="margin-bottom:8px"></div>
+        <h3 id="article-modal-title" style="font-size:26px;font-weight:700;line-height:1.25;color:var(--ink)"></h3>
+      </div>
+      <button type="button" id="article-modal-close" class="article-modal-close">CLOSE (ESC)</button>
+    </div>
+    <p id="article-modal-summary" style="font-size:15px;line-height:1.6;color:var(--ink);margin-bottom:22px"></p>
+    <div id="article-modal-body"></div>
+  </div>
+</div>
 
 <!-- ======================================================== -->
 <!-- 3. INTERACTIVE 3D VOLUMETRIC CARD INSPECTOR MODAL        -->
@@ -2178,7 +2707,6 @@
 <script type="module" src="/src/portfolio-ui.ts"></script>
 <script type="module" src="/src/concave-carousel.ts"></script>
 <script type="module" src="/src/dolly-gallery.ts"></script>
-<script type="module" src="/src/tile-reveal.ts"></script>
 <script type="module" src="/src/shatter-type.ts"></script>
 <script type="module" src="/src/arc-cursor.ts"></script>
 <script type="module" src="/src/therma-motion.ts"></script>

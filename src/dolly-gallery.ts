@@ -133,11 +133,13 @@ export class DollyGalleryEngine {
       card.style.backfaceVisibility = 'hidden';
       card.style.transformStyle = 'flat';
 
-      // Certificate Image (eager decode to eliminate mid-scroll pop/hiccup)
+      // Certificate Image (WebP + lazy-loaded for offscreen cards)
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.title;
-      img.loading = 'eager';
+      img.width = 520;
+      img.height = 368;
+      img.loading = index < 2 ? 'eager' : 'lazy';
       img.decoding = 'async';
       img.style.width = '100%';
       img.style.height = '100%';

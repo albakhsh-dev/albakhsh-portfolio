@@ -1,80 +1,42 @@
-# ALBAKHSH KHAN — 3D Neural Portfolio ("THE NEURAL JOURNEY")
+# Al Bakhsh Khan — Full-Stack Developer & AI Systems Portfolio
 
-Award-style, creative-developer 3D portfolio website for **Albakhsh Khan**, AI Generalist specialized in AI Agents, n8n Workflow Automation, AI Product Building, and AI Data Analytics.
-
----
-
-## ⚡ Concept: "THE NEURAL JOURNEY"
-The visitor scrolls through one continuous, seamless 3D universe. The camera flies along a smooth Catmull-Rom spline trajectory through deep void space filled with glowing nodes, constellations, and synaptic connection lines. The journey mirrors Albakhsh Khan's rapid acceleration from his foundational Python workshop (April 2026) to his comprehensive Capstone Project and AI leadership (July 2026).
+Sleek, 60FPS WebGL portfolio for **Al Bakhsh Khan** — Full-Stack Developer & AI Systems Engineer. Built with Vite, TypeScript, Three.js custom GLSL shaders, Lenis smooth scroll, and strict Content Security Policy (CSP) hardening.
 
 ---
 
-## 🛠 Tech Stack
+## Highlights
 
-- **Framework**: React 19 + Vite 6 + TypeScript
-- **3D Canvas & WebGL**: Three.js (`three`), `@react-three/fiber`, `@react-three/drei`
-- **Post-Processing**: `@react-three/postprocessing` (Selective Bloom, Vignette, Chromatic Aberration)
-- **Virtual Physics Scrolling**: Lenis (`lenis`) for zero-jitter smooth scrolling
-- **Kinetic Overlays & Motion**: Framer Motion + GSAP
-- **Custom Shaders**: GLSL vertex & fragment shaders for 5,000+ GPU curl noise particles & AI Core
-- **Styling**: Tailwind CSS + Custom Dark Theme Tokens (`Space Grotesk`, `JetBrains Mono`)
-
----
-
-## 🌌 The 8 Scenes (Scroll Order)
-
-0. **00 / BOOT (Loader)**: Assembling geometric wireframe matrix + animated `00% → 100%` digital counter + texture pre-warming.
-1. **01 / AI CORE (Hero)**: Dual-layer icosahedron AI core with glowing vertex nodes and mouse parallax + 5,000+ GPU curl noise particles + kinetic split typography: `"ALBAKHSH KHAN"`.
-2. **02 / ABOUT (Identity & Synapse)**: Camera dives straight through the AI core into a holographic inner chamber with Albakhsh's crafted bio and 4 impact metrics.
-3. **03 / CERTIFICATIONS (The Centerpiece)**: 10 certificates floating in an orbital 3D helix around the camera. Features hover tilt with glowing rim, click-to-center zoom with side verification drawer, and category filter chips.
-4. **04 / SKILLS (Knowledge Graph)**: 13 glowing 3D nodes (AI Agents, n8n, MCP, RAG, Voice Agents, Python, Excel, Power BI, etc.) linked by luminous synaptic lines to their originating certificates.
-5. **05 / CAPSTONE (Pipeline Architecture)**: 3D interactive 4-stage pipeline (*Problem Framing → AI System Design → Workflow Automation → Deployment*) with animated light pulses traveling downstream.
-6. **06 / TIMELINE (Chronological Spline)**: Guided flight path with 4 waypoint markers (Apr 2026, May 2026, Jun 2026, Jul 2026).
-7. **07 / CONTACT (Transmission Console)**: Grand wide-angle pullback revealing the entire neural galaxy, accompanied by a sleek cyber-editorial contact console and magnetic "Let's Build" CTA.
+- **Interactive 3D Silver / Black Dots Engine (`LiquidChromeHero`)**: 3,800 GPU-rendered spherical particles with real-time mouse cursor repulsion, click shockwaves, and section-specific 3D choreography (Armillary Sphere, Double-Helix DNA, Accretion Ring, 3D Trefoil Torus Knot, Cybernetic Wave, Möbius Ribbon, Geodesic Lattice, and Singularity Vortex).
+- **Obsidian Dark & Platinum White Theme Switcher**: Seamlessly switches between Obsidian Dark (3D metallic silver dots) and Platinum White (3D crisp black obsidian dots), synchronized across WebGL shaders, `ShatterTypeEngine`, `ArcCursorEngine`, and 2D canvases.
+- **Categorized Engineering Skills**: Clean 3-card grid covering **Frontend**, **Backend & Databases**, and **Tools & DevOps**.
+- **10 Verified Certifications 3D Showroom**: Category-filtered Dolly 3D depth-flow gallery with WebP lazy-loaded credentials, interactive scrubber, 3D volumetric flip card inspector, and fullscreen lightbox.
+- **Latest Thoughts (Mini-Blog)**: Technical articles with an accessible keyboard-navigable reader modal.
+- **Validated Contact & Socials**: Client-side input validation with direct WhatsApp and Email submission, plus GitHub, LinkedIn, Twitter/X, and resume PDF download.
 
 ---
 
-## 📁 Centralized Data Structure
+## Tech Stack
 
-Adding or modifying certificates is seamless. All 10 certificates are configured in a single typed file:
-`src/data/certificates.ts`
-
-Each certificate entry contains:
-```ts
-{
-  id: 'cert-ai-agents-automation',
-  title: 'Phase 1.3: AI Agents & Automation Systems',
-  subtitle: 'Autonomous Systems, Voice Agents & MCP Integration',
-  issuer: 'be10x',
-  accreditations: ['ISO Certified', 'DPIIT #startupindia Recognized', 'IIT Kharagpur Mentors'],
-  mentors: ['Aditya Goenka (IIT Kharagpur)', 'Aditya Kachave (IIT Kharagpur)'],
-  date: 'June 11, 2026',
-  category: 'agents',
-  image: '/assets/certificates/05-ai-agents-automation.jpg',
-  skills: ['n8n Workflow Automation', 'Build Your Own AI Employee', 'Smart Voice Agents', 'MCP', 'RAG'],
-  summary: '...',
-  verificationBadge: 'Certificate of Mastery',
-  verified: true
-}
-```
+- **Build & Runtime**: Vite 6 + TypeScript + React 19
+- **3D & Shaders**: Three.js (`THREE.ShaderMaterial` GLSL vertex/fragment shaders)
+- **Motion & Scroll**: Lenis + GSAP + GPU-composited IntersectionObserver reveals
+- **Security**: Strict CSP (`script-src 'self'; script-src-attr 'none'`), sanitized inputs, and security headers in `vercel.json` / `vite.config.ts`
 
 ---
 
-## 🚀 Local Development
+## Local Development
 
 1. **Install dependencies**:
    ```bash
-   npm install --legacy-peer-deps
+   npm ci
    ```
 
 2. **Start development server**:
    ```bash
    npm run dev
    ```
-   Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 3. **Build for production**:
    ```bash
    npm run build
    ```
-   Outputs optimized, minified production assets to the `dist/` directory.

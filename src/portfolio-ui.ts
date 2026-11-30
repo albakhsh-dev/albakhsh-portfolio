@@ -31,7 +31,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Python Using AI Workshop',
     subtitle: 'AI for Techies · Aditya Kachave',
     badge: 'Verified Credential',
-    image: '/assets/certificates/01-python-workshop.png',
+    image: '/assets/certificates/01-python-workshop.webp',
     category: 'workshops',
     skills: ['Python', 'Interactive Visualizations', 'AI Code Debugging', 'Rapid Scripting'],
     desc: 'Mastered high-velocity algorithmic scripting in Python leveraging AI accelerators. Constructed interactive visualization workflows in minutes and automated real-time code debugging cycles.',
@@ -46,7 +46,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'AI Tools & ChatGPT Workshop',
     subtitle: 'be10x · 10x Productivity Architecture',
     badge: 'Executive Workshop',
-    image: '/assets/certificates/02-ai-tools-workshop.jpg',
+    image: '/assets/certificates/02-ai-tools-workshop.webp',
     category: 'workshops',
     skills: ['Prompt Engineering', 'Presentations in 5 min', 'Data Analysis in 30 min', '10-min Code & Debug'],
     desc: 'Scaled operational productivity by an order of magnitude. Formulated prompt engineering patterns that collapsed traditional multi-hour analytical workflows into sub-30 minute iterations.',
@@ -61,7 +61,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Certified AI Foundations & Tools Specialist',
     subtitle: 'be10x · ISO & DPIIT Recognized',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/03-ai-foundations.jpg',
+    image: '/assets/certificates/03-ai-foundations.webp',
     category: 'workshops',
     skills: ['The AI Generalist Mindset', 'GenAI Ecosystem Deep Dive', 'AI Research Tools', '10x Productivity Systems'],
     desc: 'Developed the foundational cognitive framework of an AI Generalist. Mastered the generative ecosystem, advanced reasoning architectures, and research augmentation workflows.',
@@ -76,7 +76,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Phase 1.2: Build Products & Launch an AI Business',
     subtitle: 'be10x · GenAI Concepts & Monetization',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/04-build-products-business.jpg',
+    image: '/assets/certificates/04-build-products-business.webp',
     category: 'products',
     skills: ['GenAI Concepts', 'Product Building', 'AI Monetization', 'LinkedIn Growth Architecture'],
     desc: 'Commercializing generative technology: rapid MVP release cycles, AI monetization models, and organic distribution loops.',
@@ -91,7 +91,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Phase 1.3: AI Agents & Automation Systems',
     subtitle: 'be10x · n8n, Multi-Agent & Real-Time MCP',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/05-ai-agents-automation.jpg',
+    image: '/assets/certificates/05-ai-agents-automation.webp',
     category: 'agents',
     skills: ['n8n Workflow Automation', 'Build Your Own AI Employee', 'Smart Voice Agents & MCP', 'Customer Support Agent with RAG'],
     desc: 'Deep implementation of autonomous multi-agent systems using n8n, custom Tool Callers (MCP), real-time Voice AI interfaces, and Retrieval-Augmented Generation (RAG) knowledge retrieval.',
@@ -106,7 +106,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Certified AI Product Development Professional',
     subtitle: 'be10x · Venture Creation & Tech 101',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/06-product-dev-pro.jpg',
+    image: '/assets/certificates/06-product-dev-pro.webp',
     category: 'products',
     skills: ['Make Money using AI', 'LinkedIn Optimization with AI', 'Product Building & Tech 101'],
     desc: 'Certified mastery in translating emergent generative intelligence into commercially viable software products with robust backend architecture and defensible moats.',
@@ -121,7 +121,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Certified AI-Powered Data Analytics Specialist',
     subtitle: 'be10x · Advanced Excel & Storytelling',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/07-data-analytics-specialist.jpg',
+    image: '/assets/certificates/07-data-analytics-specialist.webp',
     category: 'analytics',
     skills: ['AI-Driven Data Intelligence', 'Automated Analytics Pipelines', 'AI-Powered Decks & Storytelling'],
     desc: 'Bridged raw data lakes into executive decision matrices. Automated analytics pipelines, converted complex telemetry into actionable intelligence, and synthesized automated narrative decks.',
@@ -136,7 +136,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Career Readiness Using AI',
     subtitle: 'be10x · Professional Positioning',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/08-career-readiness.jpg',
+    image: '/assets/certificates/08-career-readiness.webp',
     category: 'products',
     skills: ['ATS-Friendly Resume Writing', 'Interview Prep Using AI', 'Agentic Job Hunting Pipeline'],
     desc: 'Engineered automated agentic pipelines to monitor hiring platforms, tailor hyper-contextualized resumes with verified ATS compliance, and simulate rigorous technical interview scenarios.',
@@ -151,7 +151,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Certified in AI Strategy, Branding & Leadership',
     subtitle: 'be10x · Enterprise AI Culture & Media',
     badge: 'Certificate of Mastery',
-    image: '/assets/certificates/09-strategy-branding-leadership.jpg',
+    image: '/assets/certificates/09-strategy-branding-leadership.webp',
     category: 'products',
     skills: ['AI Powered Image & Video Generation', 'AI in Business Communication', 'Team Leadership'],
     desc: 'Executive leadership in deploying AI culture across distributed teams. Integrated high-fidelity visual and video generation pipelines for branding, enterprise messaging, and product storytelling.',
@@ -166,7 +166,7 @@ const CERTIFICATES_RAW: PortfolioCertificate[] = [
     title: 'Capstone Project — AI Mastery',
     subtitle: 'be10x · Flagship Multi-Agent System',
     badge: 'Flagship Deployment',
-    image: '/assets/certificates/10-capstone-project.jpg',
+    image: '/assets/certificates/10-capstone-project.webp',
     category: 'agents',
     skills: ['Real-World Problem Framing', 'AI System Design', 'Workflow Automation (n8n)', 'End-to-End Solution Deployment'],
     desc: 'Culminating flagship capstone. Formulated an industrial friction problem, engineered a multi-agent orchestration architecture with dynamic tool routing, deployed an automated n8n execution pipeline, and delivered a production solution with live telemetry.',
@@ -504,7 +504,183 @@ function next3DCert() {
   populateModalData(active3DCertIndex);
 }
 
-function handleWhatsAppFormSubmit(e?: Event) {
+interface ThoughtArticle {
+  readonly id: string;
+  readonly tag: string;
+  readonly readTime: string;
+  readonly date: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly sections: readonly { heading: string; body: string }[];
+}
+
+const THOUGHT_ARTICLES: readonly ThoughtArticle[] = Object.freeze([
+  {
+    id: '60fps-animations',
+    tag: 'PERFORMANCE',
+    readTime: '6 MIN READ',
+    date: 'NOVEMBER 2026',
+    title: 'How I Optimized My Portfolio for 60FPS Animations',
+    summary:
+      'How IntersectionObserver gating, GPU-only transforms, and WebGL shader particle budgets eliminated main-thread jank across 3,800 interactive 3D silver nodes.',
+    sections: [
+      {
+        heading: '1. Compositor-Only Transforms & Zero Layout Thrashing',
+        body: 'Every scroll-triggered reveal and 3D card tilt animates strictly transform (translate3d / rotateX / rotateY) and opacity. Avoid animating box-shadow widths, top/left offsets, or blur filters inside requestAnimationFrame loops.',
+      },
+      {
+        heading: '2. Viewport & Tab Visibility Gating',
+        body: 'Offscreen canvases and WebGL loops drain battery and tank Lighthouse Total Blocking Time. Using IntersectionObserver to sleep idle 2D canvases and pausing WebGL rendering on document.hidden keeps CPU usage near zero when idle.',
+      },
+      {
+        heading: '3. Moving Particle Physics to GLSL Shaders',
+        body: 'Instead of updating 3,800 JavaScript objects every frame, all morph interpolation, simplex noise drift, click shockwaves, and mouse repulsion run inside the vertex shader on the GPU in a single draw call.',
+      },
+    ],
+  },
+  {
+    id: 'nextjs-fullstack',
+    tag: 'ARCHITECTURE',
+    readTime: '8 MIN READ',
+    date: 'OCTOBER 2026',
+    title: 'Why I Choose Next.js for Full-Stack Applications',
+    summary:
+      'Evaluating React Server Components, typed API Route Handlers, edge caching, and unified TypeScript schemas for shipping scalable production web apps.',
+    sections: [
+      {
+        heading: '1. End-to-End Type Safety & Unified Deployment',
+        body: 'Sharing TypeScript contracts between PostgreSQL/MongoDB data layers, API routes, and React client hooks removes an entire class of integration bugs and speeds up feature iteration.',
+      },
+      {
+        heading: '2. Granular Rendering Per Route',
+        body: 'Static marketing pages ship zero unnecessary client JavaScript, while dynamic dashboards stream data via Server Components and hydrate only the interactive islands.',
+      },
+      {
+        heading: '3. Seamless Edge & Serverless Scaling',
+        body: 'Built-in image optimization (WebP/AVIF), middleware auth checks, and API Route handlers let solo developers and lean teams scale cleanly from MVP to high concurrency.',
+      },
+    ],
+  },
+  {
+    id: 'mcp-n8n-agents',
+    tag: 'AI SYSTEMS',
+    readTime: '7 MIN READ',
+    date: 'SEPTEMBER 2026',
+    title: 'Designing Low-Latency Multi-Agent Pipelines with MCP & n8n',
+    summary:
+      'Practical patterns for deterministic Model Context Protocol (MCP) tool schemas, asynchronous n8n webhook queues, and real-time telemetry.',
+    sections: [
+      {
+        heading: '1. Strict Tool Contracts Over Free-Form Prompts',
+        body: 'Defining typed JSON schemas through MCP turns probabilistic LLM outputs into verifiable, auditable tool invocations with clear boundary validation.',
+      },
+      {
+        heading: '2. Resilient Webhook Queues with Retry Buffers',
+        body: 'Decoupling ingestion webhooks from downstream RAG lookups and external API mutations in n8n prevents cascading timeouts under burst traffic.',
+      },
+      {
+        heading: '3. Live Execution Telemetry',
+        body: 'Tracking per-node latency, token cost, and error branches in real time turns opaque agent workflows into observable production infrastructure.',
+      },
+    ],
+  },
+]);
+
+type PortfolioTheme = 'dark' | 'light';
+const THEME_STORAGE_KEY = 'albakhsh_portfolio_theme';
+
+function applyPortfolioTheme(theme: PortfolioTheme, persist = true) {
+  const normalized: PortfolioTheme = theme === 'light' ? 'light' : 'dark';
+  if (normalized === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.theme-btn[data-theme-choice]').forEach((btn) => {
+    const isMatch = btn.getAttribute('data-theme-choice') === normalized;
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+  });
+
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch {}
+  }
+
+  window.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: normalized } }));
+}
+
+function initThemeSwitcher() {
+  let initial: PortfolioTheme = 'dark';
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') initial = saved;
+  } catch {}
+
+  applyPortfolioTheme(initial, false);
+
+  document.querySelectorAll<HTMLButtonElement>('.theme-btn[data-theme-choice]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const choice = btn.getAttribute('data-theme-choice') === 'light' ? 'light' : 'dark';
+      applyPortfolioTheme(choice, true);
+    });
+  });
+}
+
+function openArticleModal(articleId: string) {
+  const article = THOUGHT_ARTICLES.find((a) => a.id === articleId);
+  const modal = document.getElementById('article-modal-overlay');
+  if (!article || !modal) return;
+
+  const metaEl = document.getElementById('article-modal-meta');
+  const titleEl = document.getElementById('article-modal-title');
+  const summaryEl = document.getElementById('article-modal-summary');
+  const bodyEl = document.getElementById('article-modal-body');
+
+  if (metaEl) metaEl.textContent = `${article.tag} · ${article.readTime} · ${article.date}`;
+  if (titleEl) titleEl.textContent = article.title;
+  if (summaryEl) summaryEl.textContent = article.summary;
+
+  if (bodyEl) {
+    const nodes = article.sections.map((sec) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'article-section-block';
+      const h = document.createElement('h4');
+      h.textContent = sec.heading;
+      const p = document.createElement('p');
+      p.textContent = sec.body;
+      wrap.appendChild(h);
+      wrap.appendChild(p);
+      return wrap;
+    });
+    bodyEl.replaceChildren(...nodes);
+  }
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
+}
+
+function closeArticleModal() {
+  const modal = document.getElementById('article-modal-overlay');
+  if (!modal || !modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  document.documentElement.style.overflow = '';
+}
+
+function setContactStatus(message: string, kind: 'error' | 'success') {
+  const statusEl = document.getElementById('contact-form-status');
+  if (!statusEl) return;
+  statusEl.textContent = message;
+  statusEl.className = `contact-form-status ${kind}`;
+}
+
+function handleWhatsAppFormSubmit(e?: Event, mode: 'whatsapp' | 'email' = 'whatsapp') {
   if (e) e.preventDefault();
 
   const now = Date.now();
@@ -523,18 +699,24 @@ function handleWhatsAppFormSubmit(e?: Event) {
   const email = sanitizeTextInput(emailInput.value, 120, false);
   const scope = sanitizeTextInput(scopeInput.value, 1000, true);
 
-  if (name.length < 1) {
-    nameInput.setCustomValidity('Please enter your name (max 80 characters).');
+  if (name.length < 2) {
+    const msg = 'Please enter your full name (at least 2 characters).';
+    nameInput.setCustomValidity(msg);
+    setContactStatus(msg, 'error');
     nameInput.reportValidity();
     return;
   }
   if (!EMAIL_RE.test(email)) {
-    emailInput.setCustomValidity('Please enter a valid email address.');
+    const msg = 'Please enter a valid email address (e.g. alex@company.com).';
+    emailInput.setCustomValidity(msg);
+    setContactStatus(msg, 'error');
     emailInput.reportValidity();
     return;
   }
-  if (scope.length < 3) {
-    scopeInput.setCustomValidity('Please briefly describe your project scope.');
+  if (scope.length < 10) {
+    const msg = 'Please share a brief project overview (at least 10 characters).';
+    scopeInput.setCustomValidity(msg);
+    setContactStatus(msg, 'error');
     scopeInput.reportValidity();
     return;
   }
@@ -542,20 +724,31 @@ function handleWhatsAppFormSubmit(e?: Event) {
   lastFormSubmitTime = now;
 
   const message =
-    `Hello Albakhsh,\n\n` +
+    `Hello Al Bakhsh,\n\n` +
     `I visited your portfolio and would like to explore working with you.\n\n` +
     `Name: ${name}\n` +
     `Email: ${email}\n\n` +
     `Project Overview:\n${scope}\n\n` +
     `Please let me know a convenient time to connect.`;
 
+  if (mode === 'email') {
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(message);
+    window.location.href = `mailto:na876072@gmail.com?subject=${subject}&body=${body}`;
+    setContactStatus('Validated! Opening your email client with your message.', 'success');
+    return;
+  }
+
   const url = `${WHATSAPP_TARGET}?text=${encodeURIComponent(message)}`;
   if (!url.startsWith(`${WHATSAPP_TARGET}?text=`) || url.length > 2048) {
-    scopeInput.setCustomValidity('Message is too long for direct WhatsApp link. Please shorten slightly.');
+    const msg = 'Message is too long for direct WhatsApp link. Please shorten slightly.';
+    scopeInput.setCustomValidity(msg);
+    setContactStatus(msg, 'error');
     scopeInput.reportValidity();
     return;
   }
 
+  setContactStatus('Validated! Opening WhatsApp to send your inquiry.', 'success');
   const win = window.open(url, '_blank', 'noopener,noreferrer');
   if (win) win.opener = null;
 }
@@ -585,11 +778,38 @@ function bindPortfolioEventListeners() {
     });
   });
 
-  // 2. Contact form
+  // 2. Contact form (WhatsApp & Email submit modes + live status clear)
   const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
   if (contactForm) {
-    contactForm.addEventListener('submit', handleWhatsAppFormSubmit);
+    contactForm.addEventListener('submit', (e) => handleWhatsAppFormSubmit(e, 'whatsapp'));
+    contactForm.querySelectorAll('input, textarea').forEach((field) => {
+      field.addEventListener('input', () => {
+        const statusEl = document.getElementById('contact-form-status');
+        if (statusEl && statusEl.textContent) {
+          statusEl.textContent = '';
+          statusEl.className = 'contact-form-status';
+        }
+      });
+    });
   }
+  document.getElementById('contact-email-submit-btn')?.addEventListener('click', (e) => {
+    handleWhatsAppFormSubmit(e, 'email');
+  });
+
+  // 2b. Theme Switcher & Latest Thoughts Article Modal
+  initThemeSwitcher();
+
+  document.querySelectorAll<HTMLButtonElement>('.thought-read-btn[data-article-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-article-id');
+      if (id) openArticleModal(id);
+    });
+  });
+
+  document.getElementById('article-modal-close')?.addEventListener('click', closeArticleModal);
+  document.getElementById('article-modal-overlay')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeArticleModal();
+  });
 
   // 3. 3D Certificate Inspector modal controls & gestures
   const { modalOverlay, modal3DCard } = getModalElements();
@@ -711,6 +931,7 @@ function bindPortfolioEventListeners() {
     const isLbOpen = Boolean(lb && lb.classList.contains('active'));
 
     if (e.key === 'Escape') {
+      closeArticleModal();
       if (isLbOpen) {
         closeCertLightbox(true);
       } else {

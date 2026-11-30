@@ -20,7 +20,7 @@ export const CERTS: CertItem[] = [
     subtitle: "AI for Techies · Aditya Kachave",
     issuer: "AI FOR TECHIES",
     date: "04/26",
-    image: "/assets/certificates/01-python-workshop.png",
+    image: "/assets/certificates/01-python-workshop.webp",
     category: "workshops"
   },
   {
@@ -29,7 +29,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · 10x Productivity Architecture",
     issuer: "BE10X EXECUTIVE",
     date: "05/26",
-    image: "/assets/certificates/02-ai-tools-workshop.jpg",
+    image: "/assets/certificates/02-ai-tools-workshop.webp",
     category: "workshops"
   },
   {
@@ -38,7 +38,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · ISO & DPIIT Recognized",
     issuer: "BE10X ACCELERATOR",
     date: "06/26",
-    image: "/assets/certificates/03-ai-foundations.jpg",
+    image: "/assets/certificates/03-ai-foundations.webp",
     category: "workshops"
   },
   {
@@ -47,7 +47,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · GenAI Concepts & Monetization",
     issuer: "BE10X ACCELERATOR",
     date: "06/26",
-    image: "/assets/certificates/04-build-products-business.jpg",
+    image: "/assets/certificates/04-build-products-business.webp",
     category: "products"
   },
   {
@@ -56,7 +56,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · n8n, Multi-Agent & Real-Time MCP",
     issuer: "BE10X ACCELERATOR",
     date: "06/26",
-    image: "/assets/certificates/05-ai-agents-automation.jpg",
+    image: "/assets/certificates/05-ai-agents-automation.webp",
     category: "agents"
   },
   {
@@ -65,7 +65,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · Venture Creation & Tech 101",
     issuer: "BE10X ACCELERATOR",
     date: "07/26",
-    image: "/assets/certificates/06-product-dev-pro.jpg",
+    image: "/assets/certificates/06-product-dev-pro.webp",
     category: "products"
   },
   {
@@ -74,7 +74,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · Advanced Excel & Storytelling",
     issuer: "BE10X ACCELERATOR",
     date: "07/26",
-    image: "/assets/certificates/07-data-analytics-specialist.jpg",
+    image: "/assets/certificates/07-data-analytics-specialist.webp",
     category: "analytics"
   },
   {
@@ -83,7 +83,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · Professional Positioning",
     issuer: "BE10X ACCELERATOR",
     date: "07/26",
-    image: "/assets/certificates/08-career-readiness.jpg",
+    image: "/assets/certificates/08-career-readiness.webp",
     category: "products"
   },
   {
@@ -92,7 +92,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · Enterprise AI Culture & Media",
     issuer: "BE10X ACCELERATOR",
     date: "07/26",
-    image: "/assets/certificates/09-strategy-branding-leadership.jpg",
+    image: "/assets/certificates/09-strategy-branding-leadership.webp",
     category: "products"
   },
   {
@@ -101,7 +101,7 @@ export const CERTS: CertItem[] = [
     subtitle: "be10x · Flagship Multi-Agent System",
     issuer: "BE10X ACCELERATOR",
     date: "07/26",
-    image: "/assets/certificates/10-capstone-project.jpg",
+    image: "/assets/certificates/10-capstone-project.webp",
     category: "agents"
   }
 ];

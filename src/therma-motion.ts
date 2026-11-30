@@ -18,10 +18,11 @@ export class ThermaMotionEngine {
     { id: 'ai-hero', label: '00 // SYNAPSE HERO', element: null },
     { id: 'about', label: '01 // IDENTITY & PHILOSOPHY', element: null },
     { id: 'certificates', label: '02 // 3D CONCAVE WALL (10)', element: null },
-    { id: 'skills', label: '03 // CAPABILITIES MATRIX', element: null },
+    { id: 'skills', label: '03 // ENGINEERING SKILLS', element: null },
     { id: 'capstone', label: '04 // CAPSTONE PIPELINE', element: null },
     { id: 'timeline', label: '05 // ACCELERATION TIMELINE', element: null },
-    { id: 'contact', label: '06 // TRANSMISSION CONSOLE', element: null },
+    { id: 'thoughts', label: '06 // LATEST THOUGHTS', element: null },
+    { id: 'contact', label: '07 // TRANSMISSION CONSOLE', element: null },
   ];
 
   constructor() {
@@ -74,11 +75,11 @@ export class ThermaMotionEngine {
         background-repeat: repeat;
       }
 
-      /* Fixed Floating Telemetry Chapter HUD */
+      /* Fixed Floating Telemetry Chapter HUD (Bottom-Left so Top-Right Navbar Theme Switcher stays unobstructed) */
       .therma-chapter-hud {
         position: fixed;
-        top: 24px;
-        right: 32px;
+        bottom: 24px;
+        left: 28px;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -94,7 +95,28 @@ export class ThermaMotionEngine {
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
         pointer-events: auto;
         transform: translateZ(0);
-        transition: border-color 0.25s ease, background 0.25s ease;
+        transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+      }
+      html[data-theme="light"] .therma-chapter-hud {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: rgba(15, 23, 42, 0.16);
+        color: #090d16;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      }
+      html[data-theme="light"] .therma-chapter-label {
+        color: #090d16;
+      }
+      html[data-theme="light"] .therma-chapter-percent {
+        color: #475569;
+      }
+      html[data-theme="light"] .therma-chapter-dot {
+        background: #0284c7;
+        box-shadow: 0 0 8px rgba(2, 132, 199, 0.65);
+      }
+      html[data-theme="light"] .therma-pulse-btn {
+        background: rgba(2, 132, 199, 0.1);
+        border-color: rgba(2, 132, 199, 0.45);
+        color: #0284c7;
       }
       .therma-chapter-hud:hover {
         border-color: rgba(0, 240, 255, 0.4);
@@ -169,11 +191,11 @@ export class ThermaMotionEngine {
       .therma-delay-4 { transition-delay: 0.20s; }
 
       /* 3D Card Hover Physics */
-      .metric-card, .timeline-item {
+      .metric-card, .timeline-item, .skill-cat-card, .thought-card {
         transition: transform 0.18s var(--ease-magic), border-color 0.25s ease, box-shadow 0.25s ease;
         transform: translateZ(0);
       }
-      .metric-card:active, .timeline-item:active {
+      .metric-card:active, .timeline-item:active, .skill-cat-card:active, .thought-card:active {
         transform: scale(0.985) !important;
       }
 
@@ -351,7 +373,9 @@ export class ThermaMotionEngine {
       .bio-lead,
       .bio-sub,
       .metric-card,
+      .skill-cat-card,
       .timeline-item,
+      .thought-card,
       .contact-wrap
     `);
 
@@ -437,7 +461,7 @@ export class ThermaMotionEngine {
   private setup3DCardTilt() {
     if (!window.matchMedia('(pointer: fine)').matches) return;
 
-    const cards = document.querySelectorAll<HTMLElement>('.metric-card, .stage-card, .timeline-item');
+    const cards = document.querySelectorAll<HTMLElement>('.metric-card, .stage-card, .timeline-item, .skill-cat-card, .thought-card');
 
     cards.forEach((card) => {
       let rect: DOMRect | null = null;
