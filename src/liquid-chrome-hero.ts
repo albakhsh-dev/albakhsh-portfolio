@@ -512,12 +512,12 @@ export class LiquidChromeHero {
           float alpha = smoothstep(0.5, 0.25, dist) * uOpacity;
 
           if (uThemeLight > 0.5) {
-            // Platinum White Theme: Crisp Black / Obsidian 3D Spheres
-            vec3 blackCore = mix(vec3(0.03, 0.05, 0.09), vec3(0.16, 0.22, 0.30), NdotL * 0.45);
-            vec3 sheen = vec3(0.32, 0.42, 0.54) * spec * 0.65;
-            vec3 skyRim = vec3(0.01, 0.52, 0.78) * rim * (0.28 + vScatter * 0.35);
-            vec3 darkColor = blackCore + sheen + skyRim;
-            gl_FragColor = vec4(darkColor, alpha * 0.90);
+            // Swiss Architectural Paper Theme: Soft Translucent Graphite + Cobalt-Rimmed 3D Spheres
+            vec3 graphiteCore = mix(vec3(0.24, 0.23, 0.21), vec3(0.46, 0.44, 0.40), NdotL * 0.65);
+            vec3 sheen = vec3(0.75, 0.78, 0.86) * spec * 0.55;
+            vec3 cobaltRim = vec3(0.145, 0.306, 0.859) * rim * (0.35 + vScatter * 0.45);
+            vec3 lightColor = graphiteCore + sheen + cobaltRim;
+            gl_FragColor = vec4(lightColor, alpha * (0.38 + vScatter * 0.22));
           } else {
             // Obsidian Dark Theme: Metallic Silver Dots
             vec3 baseColor = vColor;

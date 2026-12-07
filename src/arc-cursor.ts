@@ -120,8 +120,8 @@ export class ArcCursorEngine {
   public setTheme(theme: 'dark' | 'light') {
     if (theme === 'light') {
       this.mode = 'ink';
-      this.primaryColor = '#090d16';
-      this.secondaryColor = '#0284c7';
+      this.primaryColor = '#141412';
+      this.secondaryColor = '#254edb';
     } else {
       this.mode = 'glow';
       this.primaryColor = '#e2e8f5';
@@ -437,7 +437,7 @@ export class ArcCursorEngine {
         this.ctx.stroke();
 
         // Pass B: Hot Radiant Core (shares identical precomputed path!)
-        this.ctx.strokeStyle = isMain ? (isDarkMode ? '#ffffff' : '#090d16') : color;
+        this.ctx.strokeStyle = isMain ? (isDarkMode ? '#ffffff' : '#141412') : color;
         this.ctx.lineWidth = strokeW * flk;
         this.ctx.globalAlpha = (isMain ? 0.95 : 0.75) * flk;
         this.ctx.stroke();
@@ -449,7 +449,7 @@ export class ArcCursorEngine {
       const pulse = 1 + Math.sin(timestamp * 0.014) * 0.22;
       const clickMul = this.isMouseDown ? 1.7 : 1.0;
       const scale = clickMul;
-      const coreColor = isDarkMode ? '#ffffff' : '#090d16';
+      const coreColor = isDarkMode ? '#ffffff' : '#141412';
 
       // Outer Plasma Corona
       this.ctx.save();

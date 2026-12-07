@@ -98,25 +98,29 @@ export class ThermaMotionEngine {
         transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
       }
       html[data-theme="light"] .therma-chapter-hud {
-        background: rgba(255, 255, 255, 0.92);
-        border-color: rgba(15, 23, 42, 0.16);
-        color: #090d16;
-        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+        background: rgba(250, 248, 243, 0.92);
+        border-color: rgba(20, 20, 18, 0.14);
+        color: #141412;
+        box-shadow: 0 8px 28px rgba(20, 20, 18, 0.10);
+      }
+      html[data-theme="light"] .therma-chapter-hud:hover {
+        border-color: rgba(37, 78, 219, 0.45);
+        background: #faf8f3;
       }
       html[data-theme="light"] .therma-chapter-label {
-        color: #090d16;
+        color: #141412;
       }
       html[data-theme="light"] .therma-chapter-percent {
-        color: #475569;
+        color: #5c5952;
       }
       html[data-theme="light"] .therma-chapter-dot {
-        background: #0284c7;
-        box-shadow: 0 0 8px rgba(2, 132, 199, 0.65);
+        background: #254edb;
+        box-shadow: 0 0 8px rgba(37, 78, 219, 0.55);
       }
       html[data-theme="light"] .therma-pulse-btn {
-        background: rgba(2, 132, 199, 0.1);
-        border-color: rgba(2, 132, 199, 0.45);
-        color: #0284c7;
+        background: rgba(37, 78, 219, 0.08);
+        border-color: rgba(37, 78, 219, 0.35);
+        color: #254edb;
       }
       .therma-chapter-hud:hover {
         border-color: rgba(0, 240, 255, 0.4);

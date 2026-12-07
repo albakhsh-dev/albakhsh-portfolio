@@ -17,9 +17,9 @@
       --accent:#00f0ff;--accent-ink:#05060a;--accent-glow:rgba(0,240,255,0.28);
     }
     html[data-theme="light"]{
-      --bg:#f8fafc;--ink:#090d16;--mid:#475569;--line:rgba(15,23,42,0.14);--cyan:#0284c7;--lime:#0f172a;
-      --surface:rgba(255,255,255,0.88);--card-solid:#ffffff;--card-border:rgba(15,23,42,0.14);
-      --accent:#0284c7;--accent-ink:#ffffff;--accent-glow:rgba(2,132,199,0.22);
+      --bg:#f4f1ea;--ink:#141412;--mid:#5c5952;--line:rgba(20,20,18,0.13);--cyan:#254edb;--lime:#141412;
+      --surface:rgba(250,248,243,0.90);--card-solid:#faf8f3;--card-border:rgba(20,20,18,0.14);
+      --accent:#254edb;--accent-ink:#ffffff;--accent-glow:rgba(37,78,219,0.20);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{background:var(--bg);scroll-behavior:smooth;transition:background-color .3s ease,color .3s ease}
@@ -53,13 +53,13 @@
       background:radial-gradient(ellipse 68% 46% at 45% 94%, rgba(140,175,220,0.065) 0%, transparent 70%);
     }
     html[data-theme="light"] .bp-glow-1{
-      background:radial-gradient(ellipse 60% 55% at 14% 16%, rgba(15,23,42,0.05) 0%, transparent 74%);
+      background:radial-gradient(ellipse 60% 55% at 14% 16%, rgba(20,20,18,0.035) 0%, transparent 74%);
     }
     html[data-theme="light"] .bp-glow-2{
-      background:radial-gradient(ellipse 52% 52% at 78% 52%, rgba(2,132,199,0.07) 0%, transparent 72%);
+      background:radial-gradient(ellipse 52% 52% at 78% 52%, rgba(37,78,219,0.055) 0%, transparent 72%);
     }
     html[data-theme="light"] .bp-glow-3{
-      background:radial-gradient(ellipse 68% 46% at 45% 94%, rgba(15,23,42,0.04) 0%, transparent 70%);
+      background:radial-gradient(ellipse 68% 46% at 45% 94%, rgba(20,20,18,0.03) 0%, transparent 70%);
     }
     .bp-grid{
       position:absolute;
@@ -74,8 +74,8 @@
     }
     html[data-theme="light"] .bp-grid{
       background-image:
-        linear-gradient(to right, rgba(15,23,42,0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15,23,42,0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(20,20,18,0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20,20,18,0.055) 1px, transparent 1px);
     }
     .bp-crosshairs{
       position:absolute;
@@ -87,7 +87,7 @@
       mask-image:radial-gradient(ellipse 82% 76% at 50% 46%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,0.3) 72%, transparent 100%);
     }
     html[data-theme="light"] .bp-crosshairs{
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M48.5 44.5v8M44.5 48.5h8' stroke='rgba(15,23,42,0.20)' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M48.5 44.5v8M44.5 48.5h8' stroke='rgba(20,20,18,0.22)' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
     }
     
     /* Interactive Elements Cursor Pointer Enforcement (Hand cursor on hover) */
@@ -178,7 +178,7 @@
       z-index:-1;
     }
     html[data-theme="light"] #hero-center::before{
-      background:radial-gradient(ellipse 68% 64% at 50% 48%, rgba(248,250,252,0.72) 0%, rgba(248,250,252,0.35) 55%, transparent 80%);
+      background:radial-gradient(ellipse 68% 64% at 50% 48%, rgba(244,241,234,0.84) 0%, rgba(244,241,234,0.44) 55%, transparent 80%);
     }
     #hero-eyebrow{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;text-shadow:0 0 16px var(--accent-glow)}
     
@@ -195,7 +195,7 @@
       filter:drop-shadow(0 6px 32px rgba(0,0,0,.65));
     }
     html[data-theme="light"] #shatter-hero-container{
-      filter:drop-shadow(0 6px 20px rgba(9,13,22,.12));
+      filter:drop-shadow(0 6px 20px rgba(20,20,18,.10));
     }
     .shatter-canvas-wrapper{
       position:relative;
@@ -1793,7 +1793,13 @@
       transition:transform .25s cubic-bezier(0.34, 1.56, 0.64, 1),border-color .2s ease,background .2s ease,box-shadow .2s ease;
     }
     html[data-theme="light"] .skill-chip{
-      background:rgba(15,23,42,0.04);
+      background:rgba(20,20,18,0.04);
+    }
+    html[data-theme="light"] .skill-chip:hover{
+      background:rgba(37,78,219,0.08);
+    }
+    html[data-theme="light"] .skill-cat-icon{
+      background:rgba(37,78,219,0.08);
     }
     .skill-chip:hover{
       transform:translateY(-4px) scale(1.04);
@@ -1991,16 +1997,22 @@
     .site-footer-links a{color:var(--mid);text-decoration:none;transition:color .2s}
     .site-footer-links a:hover{color:var(--ink)}
 
-    /* ── PLATINUM WHITE THEME OVERRIDES (BLACK DOTS + CRISP INK) ── */
+    /* ── SWISS ARCHITECTURAL PAPER THEME OVERRIDES ── */
     html[data-theme="light"] .hero-panel,
     html[data-theme="light"] .metric-card,
     html[data-theme="light"] .stage-card,
     html[data-theme="light"] .timeline-item,
     html[data-theme="light"] .contact-wrap,
+    html[data-theme="light"] .skill-cat-card,
+    html[data-theme="light"] .thought-card,
     html[data-theme="light"] .dossier-nav a{
       background:var(--surface);
-      border-color:var(--line);
-      box-shadow:0 16px 38px rgba(15,23,42,0.08);
+      border-color:var(--card-border);
+      box-shadow:0 12px 30px rgba(20,20,18,0.06);
+    }
+    html[data-theme="light"] .skill-cat-card:hover,
+    html[data-theme="light"] .thought-card:hover{
+      box-shadow:0 20px 44px rgba(20,20,18,0.10),0 0 20px var(--accent-glow);
     }
     html[data-theme="light"] .dossier-nav a.active{
       background:var(--ink);
@@ -2013,56 +2025,60 @@
     html[data-theme="light"] .hp-tag,
     html[data-theme="light"] .agent-window-bar{color:var(--mid)}
     html[data-theme="light"] .hp-badge{
-      background:rgba(2,132,199,0.1);
-      border-color:rgba(2,132,199,0.3);
-      color:#0369a1;
+      background:rgba(37,78,219,0.08);
+      border-color:rgba(37,78,219,0.28);
+      color:#1e40af;
     }
-    html[data-theme="light"] .hp-badge i{background:#0284c7;box-shadow:0 0 8px rgba(2,132,199,0.6)}
+    html[data-theme="light"] .hp-badge i{background:#254edb;box-shadow:0 0 8px rgba(37,78,219,0.45)}
     html[data-theme="light"] .n8n-node{
       background:#ffffff;
-      border-color:rgba(15,23,42,0.18);
-      color:#0f172a;
+      border-color:rgba(20,20,18,0.16);
+      color:#141412;
     }
     html[data-theme="light"] .n8n-node.active{
-      background:#e0f2fe;
-      border-color:#0284c7;
-      color:#090d16;
-      box-shadow:0 0 14px rgba(2,132,199,0.22);
+      background:#e7ecfb;
+      border-color:#254edb;
+      color:#141412;
+      box-shadow:0 0 14px rgba(37,78,219,0.18);
     }
     html[data-theme="light"] .agent-window{
-      background:#f1f5f9;
-      border-color:rgba(15,23,42,0.12);
+      background:#efece3;
+      border-color:rgba(20,20,18,0.12);
     }
-    html[data-theme="light"] .term-line{color:#1e293b}
-    html[data-theme="light"] .term-line.sys .term-tag{color:#0284c7}
-    html[data-theme="light"] .term-line.act .term-tag{color:#0369a1}
-    html[data-theme="light"] .term-line.res .term-tag{color:#059669}
+    html[data-theme="light"] .term-line{color:#2c2b28}
+    html[data-theme="light"] .term-line.sys .term-tag{color:#254edb}
+    html[data-theme="light"] .term-line.act .term-tag{color:#1d4ed8}
+    html[data-theme="light"] .term-line.res .term-tag{color:#047857}
     html[data-theme="light"] .carousel-section{
-      background:radial-gradient(ellipse at 50% 15%, #e2e8f0 0%, #f1f5f9 70%, #e2e8f0 100%);
-      border-color:rgba(15,23,42,0.14);
-      box-shadow:0 28px 65px -20px rgba(15,23,42,0.18);
+      background:radial-gradient(ellipse at 50% 15%, #e5e0d4 0%, #efece3 70%, #e5e0d4 100%);
+      border-color:rgba(20,20,18,0.14);
+      box-shadow:0 24px 56px -18px rgba(20,20,18,0.14);
     }
     html[data-theme="light"] .cert-btn{
-      background:rgba(15,23,42,0.04);
-      border-color:rgba(15,23,42,0.16);
-      color:#475569;
+      background:rgba(20,20,18,0.04);
+      border-color:rgba(20,20,18,0.15);
+      color:#5c5952;
     }
     html[data-theme="light"] .cert-btn.active{
-      background:#090d16;
-      color:#f8fafc;
-      border-color:#090d16;
+      background:#141412;
+      color:#f4f1ea;
+      border-color:#141412;
     }
-    html[data-theme="light"] .cert-scrubber-track{background:rgba(15,23,42,0.1);border-color:rgba(15,23,42,0.18)}
-    html[data-theme="light"] .cert-status-count{color:#090d16}
+    html[data-theme="light"] .cert-scrubber-track{background:rgba(20,20,18,0.10);border-color:rgba(20,20,18,0.18)}
+    html[data-theme="light"] .cert-scrubber-fill{background:linear-gradient(90deg, rgba(20,20,18,0.18) 0%, rgba(37,78,219,0.75) 100%)}
+    html[data-theme="light"] .cert-scrubber-thumb{background:radial-gradient(circle at 50% 50%, #ffffff 30%, #254edb 100%);box-shadow:0 0 12px rgba(37,78,219,0.55)}
+    html[data-theme="light"] .cert-status-count{color:#141412}
     html[data-theme="light"] .form-group input,
     html[data-theme="light"] .form-group textarea{
-      background:#ffffff;
-      border-color:rgba(15,23,42,0.18);
-      color:#090d16;
+      background:#faf8f3;
+      border-color:rgba(20,20,18,0.18);
+      color:#141412;
     }
+    html[data-theme="light"] #article-modal-overlay{background:rgba(244,241,234,0.80)}
+    html[data-theme="light"] .article-modal-box{box-shadow:0 24px 64px rgba(20,20,18,0.18)}
     html[data-theme="light"] #floating-whatsapp-btn{
-      background:rgba(255,255,255,0.94);
-      box-shadow:0 10px 28px rgba(15,23,42,0.14);
+      background:rgba(250,248,243,0.95);
+      box-shadow:0 10px 28px rgba(20,20,18,0.12);
     }
     html[data-theme="light"] .therma-grain-overlay{opacity:0.015}
 
@@ -2106,9 +2122,9 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-label-long">DARK</span>
         </button>
-        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" title="Platinum White with Black Dots">
+        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" title="Swiss Architectural Paper (Light)">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <span class="theme-label-long">WHITE</span>
+          <span class="theme-label-long">LIGHT</span>
         </button>
       </div>
       <a href="#contact"><i></i>LET'S TALK</a>
@@ -2248,8 +2264,7 @@
     <div class="section-tag">[ 02 / VERIFIED CREDENTIALS ] <span>3D DEPTH FLOW & ACCREDITATIONS</span></div>
     <h2 class="section-title">Certifications & Accreditations</h2>
     <p style="font-size:14px;color:var(--mid);margin-bottom:28px;font-family:'IBM Plex Mono',monospace">
-      <span class="hint-desktop">Click the black showroom backdrop to scroll through all 10 verified credentials with your mouse wheel, or click any card to open full view.</span>
-      <span class="hint-mobile">Swipe left or right to browse all 10 verified credentials, or tap any card to open full view.</span>
+      Scroll and swipe to explore all 10 credentials. Select any card to view details.
     </p>
 
     <!-- LIVE 3D SHOWROOM DISPLAY (CLEAN SINGLE FILTER ROW + CLICK-TO-SCROLL + MOBILE SWIPE) -->

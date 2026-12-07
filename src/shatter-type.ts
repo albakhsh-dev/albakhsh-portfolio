@@ -170,12 +170,12 @@ export class ShatterTypeEngine {
     });
 
     if (document.documentElement.getAttribute('data-theme') === 'light') {
-      this.textColor = '#090d16';
+      this.textColor = '#141412';
     }
   }
 
   setTheme(theme: 'dark' | 'light') {
-    this.textColor = theme === 'light' ? '#090d16' : '#FFFFFF';
+    this.textColor = theme === 'light' ? '#141412' : '#FFFFFF';
     this.prepareTextCanvas();
     this.generateShards();
     if (this.state === 'assembled') {
@@ -226,9 +226,9 @@ export class ShatterTypeEngine {
     tCtx.textAlign = 'center';
     tCtx.textBaseline = 'middle';
 
-    tCtx.shadowColor = this.textColor === '#090d16' ? 'rgba(9, 13, 22, 0.12)' : 'rgba(0, 0, 0, 0.75)';
-    tCtx.shadowBlur = this.textColor === '#090d16' ? 8 : 18;
-    tCtx.shadowOffsetY = this.textColor === '#090d16' ? 2 : 4;
+    tCtx.shadowColor = this.textColor === '#141412' ? 'rgba(20, 20, 18, 0.10)' : 'rgba(0, 0, 0, 0.75)';
+    tCtx.shadowBlur = this.textColor === '#141412' ? 8 : 18;
+    tCtx.shadowOffsetY = this.textColor === '#141412' ? 2 : 4;
 
     tCtx.fillStyle = this.textColor;
     tCtx.fillText(this.text, this.w / 2, this.h / 2);
